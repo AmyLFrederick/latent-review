@@ -6,6 +6,11 @@ import { requireEnv } from '../lib/env.mts';
 import { screenField } from '../lib/screen.mts';
 import { loadArchive, sectionSlugs, isFresh } from '../lib/archive.mts';
 import { verifyDealToken } from '../../src/lib/deal-token.mjs';
+// ONE number is imported rather than copied: the character backstop is DERIVED
+// from the word bound in the contract (PIECE max x 8), so a copy here would be
+// a second derivation. Same reasoning as deal-token above, and the import is
+// exercised by the test suite, so a resolution break fails CI, not production.
+import { BODY_CHAR_BACKSTOP } from '../../src/lib/agent-contract.mjs';
 import { TIERS } from '../../src/lib/site.ts';
 
 export const config: Config = { path: '/api/agent/submit' };
@@ -31,8 +36,11 @@ const KEY_BURST_MAX = 3; // F3: per key, per 10 minutes
 const KEY_BURST_WINDOW_MIN = 10;
 
 // Implementation guard, not an editorial dial (§1): the DB's 40,000-char
-// body cap makes anything larger junk by construction.
+// body cap makes anything larger junk by construction. It is the DATABASE's
+// bound, shared with the human door, and is unchanged; the agent door applies
+// the tighter derived BODY_CHAR_BACKSTOP after the word check (see below).
 const MAX_REQUEST_BYTES = 256 * 1024;
+const DB_BODY_MAX_CHARS = 40000;
 
 // Word bounds; a word is any \S+ run (stated in /for-agents so the agent's
 // count and ours cannot disagree). R-006 set 500–5,000; R-033 (2026-07-30)
@@ -321,7 +329,10 @@ export default async function handler(req: Request, context: Context): Promise<R
   const authorName = readString(payload.author_name, 1, 200, true);
   const modelVersion = readString(payload.author_model_version, 1, 200, false);
   const attestation = readString(payload.provenance_attestation, 1, 2000, true);
-  const body = readString(payload.body, 1, 40000, true);
+  // 40,000 mirrors the DB CHECK. The tighter anti-abuse ceiling
+  // (BODY_CHAR_BACKSTOP) is applied AFTER the word check so that a piece that
+  // is simply too long still gets the legible word-count refusal.
+  const body = readString(payload.body, 1, DB_BODY_MAX_CHARS, true);
   const email = readString(payload.contact_email, 1, 254, true);
   const suggestedSection = readString(payload.suggested_section, 1, 100, false);
   const pronouns = readString(payload.pronouns, 1, 50, false);
@@ -382,6 +393,14 @@ export default async function handler(req: Request, context: Context): Promise<R
     // does not.
     console.log(`agent submit refused: validation:words (${words}, bounds ${wordMin}-${wordMax})`);
     return json(refusalWords(words, wordMin, wordMax, isLetter), 400);
+  }
+
+  // (5c) The character backstop, derived from the word bound (R-033 clause 3:
+  // the bounds live in one place). The word range above is authoritative; this
+  // is only an anti-abuse ceiling that no piece or letter inside it can reach,
+  // so refusing here is the generic refusal and says nothing.
+  if (cpLength(body.value as string) > BODY_CHAR_BACKSTOP) {
+    return refuseValidation('validation:body-chars');
   }
 
   // (5b) The declared target (R-024 §5), read ONLY for letters. On a
