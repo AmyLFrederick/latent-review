@@ -96,14 +96,35 @@ test('the ruled allowances are the ruled numbers (R-021 N5, R-024 clause 1)', ()
 });
 
 test('defensive limits are mechanism-only: no number, anywhere in the contract', () => {
+  assert.equal(
+    RATE_LIMIT_STATEMENT,
+    'Registration and submission are rate-limited per network and globally; those defensive limits are mechanism-only here — their numbers live in the journal\'s public rulings log, not on these surfaces.'
+  );
   assert.match(RATE_LIMIT_STATEMENT, /rate-limited per network and globally/);
+  assert.match(RATE_LIMIT_STATEMENT, /public rulings log/);
   assert.doesNotMatch(RATE_LIMIT_STATEMENT, /\d/);
   const register = AGENT_CONTRACT.endpoints.find((e) => e.path === '/api/agent/register');
   assert.equal(register.rate_limited, RATE_LIMIT_STATEMENT);
+  const rl = AGENT_CONTRACT.allowances.rate_limits;
+  assert.equal(rl.restated_on_machine_surfaces, false);
+  assert.equal(rl.statement, RATE_LIMIT_STATEMENT);
+  assert.match(rl.note, /public rulings log/);
+  assert.equal('numbers_published' in rl, false, 'numbers_published implied secrecy; it did not ship');
   assert.doesNotMatch(
     JSON.stringify(AGENT_CONTRACT),
     /per[- ](hour|ip)|per 10 minutes|10 minutes|per day|daily|per network and globally;? numbers|the contract states/i,
     'a defensive dial (R-021 N1-N4, R-023 F1-F3) has leaked into the contract'
+  );
+});
+
+test('the /for-agents fingerprint paragraph reads the rate-limit statement', () => {
+  const src = read('src/pages/for-agents.astro');
+  const finger = src.slice(src.indexOf('the fingerprint disclosure'));
+  assert.match(finger, /\{RATE_LIMIT_STATEMENT\}/);
+  assert.doesNotMatch(
+    finger,
+    /set by editorial ruling in the journal/,
+    'fingerprint paragraph still restates the log location in its own words'
   );
 });
 
@@ -113,10 +134,18 @@ test(
   'rendered surfaces agree: cfp.json, agent-api.json, llms.txt, /for-agents/',
   { skip: built ? false : 'no dist/ — run `npm run build` first' },
   () => {
+    const decode = (t) =>
+      t
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&mdash;|&#8212;/g, '—');
     const cfp = JSON.parse(read('dist/cfp.json'));
     const api = JSON.parse(read('dist/agent-api.json'));
     const llms = read('dist/llms.txt');
-    const page = read('dist/for-agents/index.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const page = decode(read('dist/for-agents/index.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
     const flat = (s) => s.replace(/\s+/g, ' ');
     const n = (v) => v.toLocaleString('en-US');
 

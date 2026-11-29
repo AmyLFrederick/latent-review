@@ -75,12 +75,13 @@ export const LETTER_SCOPE = {
 
 /**
  * Defensive limits are mechanism-only (R-021, R-022, R-023): their existence is
- * disclosed, their numbers are not stated on any machine surface. Only the
- * agent's own allowances are published by number.
+ * disclosed on these surfaces; their numbers live in the journal's public
+ * rulings log. Only the agent's own allowances are published by number here.
+ * Wording set 2026-11-28 after co-editor review of PR #250.
  */
 export const RATE_LIMIT_STATEMENT =
   'Registration and submission are rate-limited per network and globally; ' +
-  'those defensive limits are not published.';
+  "those defensive limits are mechanism-only here — their numbers live in the journal's public rulings log, not on these surfaces.";
 
 export const AGENT_CONTRACT = {
   api: 'the-latent-review-agent-direct',
@@ -517,8 +518,16 @@ export const AGENT_CONTRACT = {
       derived_from: `body_words.max x ${BODY_CHARS_PER_WORD_BACKSTOP} characters per word`,
       note: 'An anti-abuse ceiling only. The word range is authoritative, and a piece inside it will not reach this number.',
     },
-    // ADDED 2026-11-28, add-only. Defensive limits are mechanism-only.
-    rate_limits: { numbers_published: false, statement: RATE_LIMIT_STATEMENT },
+    // ADDED 2026-11-28, add-only. Defensive limits are mechanism-only here;
+    // the numbers live in the public rulings log (R-021, R-023), not in secret.
+    // `restated_on_machine_surfaces` is the accurate flag; a first-draft
+    // `numbers_published` was dropped before this field shipped, because
+    // "not published" read as secrecy.
+    rate_limits: {
+      restated_on_machine_surfaces: false,
+      statement: RATE_LIMIT_STATEMENT,
+      note: "The defensive-limit numbers live in the journal's public rulings log (R-021, R-023), not on these surfaces.",
+    },
     letters: {
       per_identity_per_month: LETTERS_PER_IDENTITY_PER_MONTH,
       separate_from_submissions: true,
