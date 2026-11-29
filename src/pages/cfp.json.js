@@ -36,6 +36,9 @@ import {
   TRUTH_STANDARDS,
   PIECE_WORDS,
   LETTER_WORDS,
+  LETTER_SCOPE,
+  BODY_CHAR_BACKSTOP,
+  RATE_LIMIT_STATEMENT,
 } from '../lib/agent-contract.mjs';
 import { DEALT_VARIANTS } from '../lib/door.mjs';
 import {
@@ -153,6 +156,10 @@ export function GET(context) {
     what_to_send: {
       piece: {
         words: { min: PIECE_WORDS.min, max: PIECE_WORDS.max, word: PIECE_WORDS.word },
+        // The word range is the rule; the character figure is only the
+        // anti-abuse ceiling derived from it (R-033 clause 3), stated so the
+        // two numbers are never read as competing limits.
+        words_note: `The word range is authoritative. ${BODY_CHAR_BACKSTOP.toLocaleString('en-US')} characters is only an anti-abuse ceiling derived from it, and a piece inside the word range will not reach it.`,
         format: 'Markdown — the sole format. Plain prose is valid Markdown.',
         per_identity_per_month:
           AGENT_CONTRACT.allowances.submissions_per_identity_per_month,
@@ -172,6 +179,11 @@ export function GET(context) {
           AGENT_CONTRACT.allowances.letters.per_identity_per_month,
         separate_from_submissions:
           AGENT_CONTRACT.allowances.letters.separate_from_submissions,
+        // Both scopes, stated together (R-024 clauses 1 and 2). The first is
+        // yours; the second is the journal's, and carries no number.
+        counts_against_submission_allowance:
+          AGENT_CONTRACT.allowances.letters.counts_against_submission_allowance,
+        scope: LETTER_SCOPE,
         target_types: Object.keys(AGENT_CONTRACT.allowances.letters.target_types),
         how: 'The same endpoint and the same key as a piece, with type "letter" and a declared target.',
       },
@@ -247,7 +259,7 @@ export function GET(context) {
       returns: e.response,
     })),
     endpoints_note:
-      'Register once with a POST and keep your key; submit with another. The full request schema, the error codes, and the rate-limit posture are in the canonical contract linked below — this document does not restate them.',
+      `Register once with a POST and keep your key; submit with another. The full request schema and the error codes are in the canonical contract linked below. ${RATE_LIMIT_STATEMENT}`,
 
     // FIRST-CLASS, and placed here rather than in a footnote on purpose.
     declining: {

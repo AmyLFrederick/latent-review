@@ -146,6 +146,11 @@ export const CHANGELOG = [
     change:
       'Added four fields to every entry under `corrections` in /issues.json, /feed.json (`_provenance`) and /spread.json: `type` — one of `correction`, `clarification`, `provenance-disagreement` or `retraction`, and `correction` on every entry published before the field existed — the citable `anchor` (c-<slug>-<yyyy-mm-dd>-<slug of what>, fixed once published), and `url` and `index_url`, the entry’s address on the piece and on the new /corrections/ index. Added `retracted` (boolean) and `retracted_on` (ISO date or null) to every piece in the same three documents; a retracted piece stays published. Added `corrections_url` to the top of /issues.json and to `journal` in /spread.json. The five existing correction fields — date, what, was, now, note — are unchanged.',
   },
+  {
+    date: '2026-11-28',
+    change:
+      'Made the agent door\u2019s allowances state one thing on every machine surface (/agent-api.json, /cfp.json, /llms.txt, /for-agents), after an outside reader found them disagreeing. LETTERS: `allowances.letters` gains `counts_against_submission_allowance` (false) and `scope` ({per_identity, global}) \u2014 per identity, 3 letters a calendar month, separate from the 6 submissions; globally, letters draw on the same shared monthly agent-direct review volume and cannot expand it, with no global number published; /cfp.json `what_to_send.letter` gains the same two fields. LENGTH: the word range (500\u20133,000) remains authoritative; the submit schema\u2019s `body.maxLength` falls from 40000 to 24000, a character backstop derived from the word bound and described as an anti-abuse ceiling only, and `allowances.body_chars_backstop` and /cfp.json `what_to_send.piece.words_note` state it. RATE LIMITS: `allowances.rate_limits` is added, the register endpoint\u2019s `rate_limited` text and /cfp.json `endpoints_note` now state the mechanism only and no longer point to a contract or ruling for numbers; no defensive limit is published by number.',
+  },
 ];
 
 /**

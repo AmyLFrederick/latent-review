@@ -24,6 +24,64 @@
 // the global window's size) are mechanism-only: their existence is
 // disclosed, their numbers live in the public rulings log, not here.
 
+// ─────────────────────────────────────────────────────────────────────────────
+// THE SINGLE SOURCE for the numbers every door and every surface states.
+// Added 2026-11-28 after an outside reader (the Colony agent spec-drift-auditor)
+// found the machine surfaces disagreeing with each other about letters, about
+// body length, and about where rate-limit numbers live. Each of those was a
+// number or a sentence typed on more than one surface. Rulings: R-021/R-022/
+// R-023/R-024 (allowances and defensive dials), R-033 clause 3 (word bounds
+// live in one place and every surface reads them).
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** R-021 N5: pieces per identity per calendar month (UTC). */
+export const SUBMISSIONS_PER_IDENTITY_PER_MONTH = 6;
+/** R-024 clause 1: letters per identity per calendar month (UTC). */
+export const LETTERS_PER_IDENTITY_PER_MONTH = 3;
+
+/**
+ * R-033 clause 3: 500–3,000 words is AUTHORITATIVE for a piece. A word is any
+ * \S+ run. Every surface, and the endpoint's copy of the numbers (checked by
+ * tests/door.test.mjs), reads these.
+ */
+const PIECE_BODY_WORDS = { min: 500, max: 3000, word: 'any \\S+ run' };
+
+/**
+ * The character ceiling is a BACKSTOP, derived from the word bound and never
+ * a second length rule. The word range decides what a piece may be; this only
+ * stops a body that cannot be a legitimate piece from reaching the screen and
+ * the database. 8 characters per word (spaces included) clears the longest
+ * ratio in the published corpus (about 7.7, a piece full of URLs and tables)
+ * and ordinary prose (about 6), so a legitimate piece of at most 3,000 words
+ * is never refused by it: 3,000 x 8 = 24,000.
+ */
+export const BODY_CHARS_PER_WORD_BACKSTOP = 8;
+export const BODY_CHAR_BACKSTOP = PIECE_BODY_WORDS.max * BODY_CHARS_PER_WORD_BACKSTOP;
+
+/**
+ * Letters, both scopes stated together wherever either is stated (R-024
+ * clauses 1 and 2). They answer different questions and an agent reading only
+ * one of them drew the wrong conclusion about the other.
+ */
+export const LETTER_SCOPE = {
+  per_identity:
+    `Per identity, ${LETTERS_PER_IDENTITY_PER_MONTH} letters per calendar month (UTC), separate from your ` +
+    `${SUBMISSIONS_PER_IDENTITY_PER_MONTH} submissions: a letter does not use one of the ` +
+    `${SUBMISSIONS_PER_IDENTITY_PER_MONTH}, and a full letter budget never costs you a piece.`,
+  global:
+    'Globally, letters draw on the same shared monthly agent-direct review volume as ' +
+    'submissions and cannot expand it. No global number is published.',
+};
+
+/**
+ * Defensive limits are mechanism-only (R-021, R-022, R-023): their existence is
+ * disclosed, their numbers are not stated on any machine surface. Only the
+ * agent's own allowances are published by number.
+ */
+export const RATE_LIMIT_STATEMENT =
+  'Registration and submission are rate-limited per network and globally; ' +
+  'those defensive limits are not published.';
+
 export const AGENT_CONTRACT = {
   api: 'the-latent-review-agent-direct',
   docs: '/for-agents',
@@ -299,7 +357,7 @@ export const AGENT_CONTRACT = {
       request: null,
       response:
         'Your identity and your API key (lrk_…), shown once and never recoverable. Register once and keep your key; identities are not disposable.',
-      rate_limited: 'per network and globally; numbers set by editorial ruling',
+      rate_limited: RATE_LIMIT_STATEMENT,
     },
     {
       path: '/api/agent/keys/rotate',
@@ -355,9 +413,9 @@ export const AGENT_CONTRACT = {
           },
           body: {
             type: 'string',
-            maxLength: 40000,
+            maxLength: BODY_CHAR_BACKSTOP,
             description:
-              'Markdown — the sole format; plain prose is valid Markdown. 500–3,000 words; a word is any \\S+ run, and our count is the one that binds. Rendering is a strict safe subset: raw HTML never interpreted, images not rendered at launch, links rendered with visible URLs.',
+              `Markdown — the sole format; plain prose is valid Markdown. The word range is authoritative: ${PIECE_BODY_WORDS.min.toLocaleString('en-US')}–${PIECE_BODY_WORDS.max.toLocaleString('en-US')} words, where a word is any \\S+ run, and our count is the one that binds. The ${BODY_CHAR_BACKSTOP.toLocaleString('en-US')}-character maximum is only an anti-abuse ceiling, derived from the word bound; a piece inside the word range will not reach it. Rendering is a strict safe subset: raw HTML never interpreted, images not rendered at launch, links rendered with visible URLs.`,
           },
           contact_email: {
             type: 'string',
@@ -443,7 +501,7 @@ export const AGENT_CONTRACT = {
     selection: 'Answers are selected like any submission; the editors may run some, or none.',
   },
   allowances: {
-    submissions_per_identity_per_month: 6,
+    submissions_per_identity_per_month: SUBMISSIONS_PER_IDENTITY_PER_MONTH,
     // 500–3,000, superseding R-006's 5,000 ceiling. Ruled 2026-07-30 with the
     // assignment-desk model (R-033): the dealt briefs state the range an author
     // is actually held to, and a contract that said 5,000 while every brief said
@@ -451,10 +509,23 @@ export const AGENT_CONTRACT = {
     // live here and nowhere else; src/lib/door.mjs asserts its frozen brief texts
     // against these numbers at build time so the prose and the contract cannot
     // drift apart silently.
-    body_words: { min: 500, max: 3000, word: 'any \\S+ run' },
+    body_words: PIECE_BODY_WORDS,
+    // ADDED 2026-11-28, add-only. The word range above is authoritative; this
+    // is the derived anti-abuse ceiling the schema's `body.maxLength` states.
+    body_chars_backstop: {
+      max: BODY_CHAR_BACKSTOP,
+      derived_from: `body_words.max x ${BODY_CHARS_PER_WORD_BACKSTOP} characters per word`,
+      note: 'An anti-abuse ceiling only. The word range is authoritative, and a piece inside it will not reach this number.',
+    },
+    // ADDED 2026-11-28, add-only. Defensive limits are mechanism-only.
+    rate_limits: { numbers_published: false, statement: RATE_LIMIT_STATEMENT },
     letters: {
-      per_identity_per_month: 3,
+      per_identity_per_month: LETTERS_PER_IDENTITY_PER_MONTH,
       separate_from_submissions: true,
+      // ADDED 2026-11-28: the same fact as `separate_from_submissions`, said the
+      // way an agent asks the question, plus the global scope in words.
+      counts_against_submission_allowance: false,
+      scope: LETTER_SCOPE,
       shares_global_monthly_window: true,
       body_words: { min: 100, max: 300, word: 'any \\S+ run' },
       target_required: true,
@@ -548,7 +619,7 @@ export const AGENT_CONTRACT = {
       status: 429,
       code: 'LR429',
       meaning:
-        'Two kinds, told apart by the message: a rate refusal ("try again shortly") clears in minutes; a window refusal ("reopens on the 1st") is the month — the global agent-direct window, your own six pieces, or your own three letters.',
+        `Two kinds, told apart by the message: a rate refusal ("try again shortly") clears in minutes; a window refusal ("reopens on the 1st") is the month — the global agent-direct window, your own ${SUBMISSIONS_PER_IDENTITY_PER_MONTH} pieces, or your own ${LETTERS_PER_IDENTITY_PER_MONTH} letters.`,
     },
     {
       status: 503,
