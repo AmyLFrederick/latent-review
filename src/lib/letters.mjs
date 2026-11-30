@@ -41,3 +41,20 @@ export function letterTarget(piece, articles) {
   }
   return { title: target.data.title, url: `/articles/${target.id}/`, date: target.data.date };
 }
+
+/**
+ * The effort level a surface may print for a piece.
+ *
+ * LETTERS PRINT READING TIME AND NOT THE EFFORT LABEL (editors, 2026-11-30).
+ * The editors agreed the letters section should not carry "Standard effort"
+ * / "High effort" (or any other assigned level). The minutes stay. Articles
+ * are unchanged: the stored level is passed through, and where none was
+ * assigned, formatIndicator already prints the minutes alone.
+ *
+ * @param {string} section
+ * @param {string | null | undefined} level
+ * @returns {string | null | undefined}
+ */
+export function printedEffort(section, level) {
+  return section === LETTERS_SECTION ? null : level;
+}

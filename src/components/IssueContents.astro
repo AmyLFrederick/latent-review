@@ -6,6 +6,7 @@ import { MARK_SIZE_LISTING } from '../lib/notation.ts';
 import { bylineBadgeTier } from '../lib/byline-badge.mjs';
 // @ts-expect-error — plain-JS module shared with the tests
 import { readingTime, formatIndicator } from '../lib/reading-effort.mjs';
+import { printedEffort } from '../lib/letters.mjs';
 import type { Issue } from '../lib/issues';
 // The editors' note for an issue as a whole, keyed by issue number. Joint,
 // dual-yes text; one text for the issue page and the subscriber email.
@@ -148,9 +149,10 @@ const contents = [
                 sees "7 min · Standard effort" here meets the identical characters
                 there. The joining rule — including the minutes alone where the
                 editors have assigned no level, with no dangling separator —
-                lives in that module and is not restated here. This component
-                asks and prints; it decides nothing and must never grow a
-                default.
+                lives in that module and is not restated here. Letters pass
+                through `printedEffort`, so they print the minutes alone
+                (editors, 2026-11-30); articles still pass the stored level.
+                This component must never grow a default.
 
                 NO ACCESSIBLE NAME OF ITS OWN, deliberately, exactly as on the
                 article page: it is plain text, and it reads the same to a
@@ -167,7 +169,7 @@ const contents = [
                 </p>
               )}
               <p class="meta-mono contents-effort">
-                {formatIndicator(readingTime(article.body).minutes, article.data.effort, article.id)}
+                {formatIndicator(readingTime(article.body).minutes, printedEffort(article.data.section, article.data.effort), article.id)}
               </p>
             </li>
           ))}

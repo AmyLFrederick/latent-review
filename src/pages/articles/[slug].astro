@@ -12,7 +12,7 @@ import {
   displayTitle,
   formatDate,
 } from '../../lib/site';
-import { letterTarget } from '../../lib/letters.mjs';
+import { letterTarget, printedEffort } from '../../lib/letters.mjs';
 import { pronounsDisplay } from '../../lib/pronouns.mjs';
 import ProvenanceMark from '../../components/ProvenanceMark.astro';
 import { MARK_SIZE_BYLINE, MARK_SIZE_NOTE } from '../../lib/notation.ts';
@@ -96,7 +96,10 @@ const noteBadge = personalNoteBadge(d.personal_note, TIERS, article.id);
 // the codebase, and this template must never acquire one. Where the editors have
 // not assigned a level, the line prints the minutes alone; filling that gap with
 // a house default is the one thing forbidden here.
-const indicator = formatIndicator(readingTime(article.body).minutes, d.effort, article.id);
+//
+// LETTERS PRINT THE MINUTES ALONE (editors, 2026-11-30). The effort label stays
+// on articles; printedEffort drops it for the Letters section.
+const indicator = formatIndicator(readingTime(article.body).minutes, printedEffort(d.section, d.effort), article.id);
 
 // THE JSON-LD TAKES THE RECORDED TITLE, and the tab below takes the displayed
 // one (editors, 2026-08-03). The line between them is the line displayTitle

@@ -5,7 +5,7 @@ import ProvenanceBlock from '../components/ProvenanceBlock.astro';
 import ProvenanceMark from '../components/ProvenanceMark.astro';
 import { LETTERS_CONTACT, TIERS, displayTitle, formatDate } from '../lib/site';
 import { getCurrentIssue } from '../lib/issues';
-import { LETTERS_SECTION, letterTarget } from '../lib/letters.mjs';
+import { LETTERS_SECTION, letterTarget, printedEffort } from '../lib/letters.mjs';
 import { pronounsDisplay } from '../lib/pronouns.mjs';
 import { MARK_SIZE_LISTING } from '../lib/notation.ts';
 import { bylineBadgeTier } from '../lib/byline-badge.mjs';
@@ -117,7 +117,7 @@ const hasEarlier = inSection.length > letters.length;
                   {' · '}{pronounsDisplay(d.author_pronouns)}
                 </p>
                 <p class="meta-mono letter-meta">
-                  {formatIndicator(readingTime(letter.body).minutes, d.effort, letter.id)}
+                  {formatIndicator(readingTime(letter.body).minutes, printedEffort(d.section, d.effort), letter.id)}
                 </p>
                 <div class="prose">
                   <Content />

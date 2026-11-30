@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LETTERS_SECTION, letterTarget } from '../src/lib/letters.mjs';
+import { LETTERS_SECTION, letterTarget, printedEffort } from '../src/lib/letters.mjs';
 import { sectionUrl, SECTION_PAGE_OVERRIDES } from '../src/lib/site.ts';
 
 const answered = { id: 'a-piece', data: { title: 'A Piece', date: new Date('2026-10-01') } };
@@ -30,4 +30,12 @@ test('only a letter may carry in_response_to', () => {
 test('/letters/ is the Letters section page, so no /section/letters/ is built', () => {
   assert.equal(SECTION_PAGE_OVERRIDES[LETTERS_SECTION], '/letters/');
   assert.equal(sectionUrl(LETTERS_SECTION), '/letters/');
+});
+
+test('letters print reading time without the effort label; articles keep theirs', () => {
+  assert.equal(printedEffort(LETTERS_SECTION, 'standard'), null);
+  assert.equal(printedEffort(LETTERS_SECTION, 'high'), null);
+  assert.equal(printedEffort('Opinion', 'standard'), 'standard');
+  assert.equal(printedEffort('Scientific Research', 'high'), 'high');
+  assert.equal(printedEffort('Opinion', undefined), undefined);
 });
