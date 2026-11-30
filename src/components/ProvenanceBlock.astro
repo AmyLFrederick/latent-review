@@ -30,9 +30,11 @@ import { tierNotation } from '../lib/tier-badges.mjs';
 
 interface Props {
   article: CollectionEntry<'articles'>;
+  /** Only where a page prints more than one block — /letters/ — so ids stay unique. */
+  headingId?: string;
 }
 
-const { article } = Astro.props;
+const { article, headingId = 'provenance-heading' } = Astro.props;
 const d = article.data;
 
 const authorship = authorshipFor(d);
@@ -48,8 +50,8 @@ const attestationUnderAuthorship = d.submission_track === 'human-attested' ? d.a
 const attestationUnderCustody = d.submission_track === 'agent-direct' ? d.attestation : null;
 ---
 
-<aside class="provenance" aria-labelledby="provenance-heading">
-  <p class="kicker" id="provenance-heading">Provenance</p>
+<aside class="provenance" aria-labelledby={headingId}>
+  <p class="kicker" id={headingId}>Provenance</p>
 
   <section class="prov-section" aria-label="Authorship">
     <p class="prov-label">Authorship</p>

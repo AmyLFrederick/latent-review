@@ -144,13 +144,17 @@ export const SECTION_SLUG_OVERRIDES: Record<string, string> = {
 /**
  * Where a section's page lives.
  *
- * Every section is served by /section/<slug>/ except two, which had pages of
+ * Every section is served by /section/<slug>/ except three, which had pages of
  * their own before they had pieces and keep them. Topics had /topics/ before
  * R-032 made it a section; Prompts has had /prompts/ since R-026, where the
  * question is posed, the steering is disclosed and — since the display ruling
- * of 2026-08-03 — the answers are listed under the question they answer. Both
- * URLs are in the navigation, in llms.txt and in the published record, and a
- * permanent URL does not move because the thing behind it acquired pieces.
+ * of 2026-08-03 — the answers are listed under the question they answer. All
+ * three URLs are in the navigation, in llms.txt and in the published record,
+ * and a permanent URL does not move because the thing behind it acquired pieces.
+ *
+ * LETTERS JOINED 2026-11-29, when the first letters were filed as pieces. R-007
+ * made Letters a floating section, and /letters/ has been its page since before
+ * a letter ran; see src/lib/letters.mjs.
  *
  * WHAT THIS PREVENTS, in the words of the case it was written for: building
  * /section/prompts/ as well would publish one section twice, at two URLs, in
@@ -164,6 +168,7 @@ export const SECTION_SLUG_OVERRIDES: Record<string, string> = {
 export const SECTION_PAGE_OVERRIDES: Record<string, string> = {
   Topics: '/topics/',
   Prompts: '/prompts/',
+  Letters: '/letters/',
 };
 
 /*
@@ -421,8 +426,10 @@ export const NAV_ROSTER: readonly NavEntry[] = [
  * (R-026) that keeps a page of its own at /prompts/, so its roster entry carries
  * an `href` rather than a `section` — see SECTION_PAGE_OVERRIDES. Its label is
  * its section name, which the suite asserts for every entry that has both, so
- * the label is a sound name for the section here. Letters names no section any
- * piece can carry and simply never matches one.
+ * the label is a sound name for the section here. Letters is the same case: a
+ * letter is filed as a piece with `section: 'Letters'` (R-007's floating
+ * section), so an issue that carries letters lists them last, as the roster
+ * does.
  *
  * COVER IS IN THIS LIST AND IS NOT AN ORDINARY MEMBER OF IT. An issue's cover
  * runs first by the Charter, and it is lifted out of the section grouping before

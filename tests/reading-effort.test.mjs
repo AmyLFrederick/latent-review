@@ -500,6 +500,9 @@ const INDICATOR_SURFACES = [
   'src/pages/articles/[slug].astro',
   'src/pages/corpus.jsonl.js',
   'src/pages/issues.json.js',
+  // /letters/ prints each letter whole under the contents list's lines, the
+  // indicator row included (2026-11-29, for the editors' review).
+  'src/pages/letters.astro',
 ];
 
 test('every surface reads the indicator from the one module', () => {

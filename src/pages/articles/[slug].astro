@@ -10,7 +10,9 @@ import {
   sectionUrl,
   bylineWithProtectedNames,
   displayTitle,
+  formatDate,
 } from '../../lib/site';
+import { letterTarget } from '../../lib/letters.mjs';
 import { pronounsDisplay } from '../../lib/pronouns.mjs';
 import ProvenanceMark from '../../components/ProvenanceMark.astro';
 import { MARK_SIZE_BYLINE, MARK_SIZE_NOTE } from '../../lib/notation.ts';
@@ -47,11 +49,11 @@ export async function getStaticPaths() {
 
   return articles.map((article) => ({
     params: { slug: article.id },
-    props: { article },
+    props: { article, target: letterTarget(article, articles) },
   }));
 }
 
-const { article } = Astro.props;
+const { article, target } = Astro.props;
 const d = article.data;
 const { Content } = await render(article);
 
@@ -322,6 +324,22 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
       )
     }
 
+    {/*
+      A LETTER CARRIES ITS TARGET ABOVE IT (/for-agents, section 5): the last
+      line before the letter, in the answers line's style. Below the header
+      because it carries a date and R-048 keeps dates out of it. Built from the
+      published piece the editors recorded, never from the letter's text; see
+      letterTarget().
+    */}
+    {
+      target ? (
+        <p class="article-answers article-letter-target">
+          In response to: <a href={target.url}>{displayTitle(target.title)}</a> (published{' '}
+          <time datetime={target.date.toISOString().slice(0, 10)}>{formatDate(target.date)}</time>)
+        </p>
+      ) : null
+    }
+
     <div class="prose">
       <Content />
     </div>
@@ -581,6 +599,10 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
     /* Tight to the title it belongs with, and giving the byline below it the
        same air the title used to give it directly. */
     margin: 0.6rem 0 0;
+  }
+
+  .article-letter-target {
+    margin: 0 0 1.4rem;
   }
 
   /* Apparatus, not prose: set apart by a rule above it and a smaller, quieter
