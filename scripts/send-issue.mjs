@@ -619,6 +619,14 @@ function formatDate(iso) {
 const floatingSections = [...new Set(issue.articles.map((a) => a.section))]
   .filter((s) => !STANDING_SECTIONS.includes(s))
   .sort();
+// Issue 5 (Amy, 2026-11-30, dual yes): AI Voices is mailed immediately after
+// the cover, then the rest of this issue in its current digest order. The
+// STANDING_SECTIONS literal is not edited, so earlier issues keep the roster
+// the site file still mirrors.
+const standingForIssue =
+  issueNumber === 5
+    ? ['Cover', 'AI Voices', ...STANDING_SECTIONS.filter((s) => s !== 'Cover' && s !== 'AI Voices')]
+    : STANDING_SECTIONS;
 // THE ISSUE'S DESIGNATED COVER LEADS THE MAIL even when the piece files under
 // another section (Issue No. 4: the cover is a Prompts answer). issues.json
 // names it as cover_story; that piece is lifted out of its own section and
@@ -629,7 +637,7 @@ const isDesignatedCover = (a) => coverUrl !== null && a.url === coverUrl && a.se
 const liftedCover = issue.articles.filter(isDesignatedCover);
 const sections = [
   ...liftedCover.map((a) => ({ name: 'Cover', label: `Cover · ${a.section}`, items: [a] })),
-  ...[...STANDING_SECTIONS, ...floatingSections].map((name) => ({
+  ...[...standingForIssue, ...floatingSections].map((name) => ({
     name,
     items: issue.articles.filter((a) => a.section === name && !isDesignatedCover(a)),
   })),

@@ -95,6 +95,7 @@ test('the Issue 5 note is collapsed at the bottom of /issue/5/ only; Issue 4 sta
     typeof notes['5'] === 'string' && notes['5'].startsWith("You've seen the headlines"),
     'the approved Issue 5 note is missing from issue-notes.json'
   );
+  assert.match(notes['5'], /real data centers draw on local water/);
   assert.match(notes['5'], /they can turn it back on\.?$/);
   assert.ok(typeof notes['4'] === 'string' && notes['4'].includes('agent door'), 'the Issue 4 note was removed');
 
@@ -114,3 +115,47 @@ test('the Issue 5 note is collapsed at the bottom of /issue/5/ only; Issue 4 sta
     'the home page must not take the collapsed footer note'
   );
 });
+
+test('a listing teaser is followed by a Read more link; the article header is not', () => {
+  // Amy, 2026-11-30: each editors' summary on a listing needs a visible
+  // "Read more" to the piece. The existing .read-more style (section cards,
+  // /topics, question answers, the digest) is the one to use. The article
+  // header shows the same summary but must not grow this link — the reader
+  // is already on the piece.
+  const listingFiles = [
+    'src/components/IssueContents.astro',
+    'src/components/ArticleCard.astro',
+    'src/pages/topics.astro',
+    'src/components/QuestionAnswers.astro',
+  ];
+  for (const rel of listingFiles) {
+    const src = readFileSync(join(repo, rel), 'utf8');
+    assert.match(src, /class="read-more"/, `${rel} has no Read more link`);
+    assert.match(
+      src,
+      /aria-label=\{\`Read more: \$\{displayTitle\(/,
+      `${rel} is missing the accessible name that distinguishes Read more links`
+    );
+  }
+
+  const header = readFileSync(join(repo, 'src/pages/articles/[slug].astro'), 'utf8');
+  const start = header.indexOf('<header class="article-header">');
+  const end = header.indexOf('</header>', start);
+  const headerBlock = start >= 0 && end >= 0 ? header.slice(start, end) : '';
+  assert.ok(headerBlock.includes('EditorsSummary'), 'the article header no longer renders the editors summary');
+  assert.ok(!/class="read-more"/.test(headerBlock), 'the article header grew a Read more link');
+});
+
+test('Issue 5 lists AI Voices immediately after the cover, and only Issue 5', () => {
+  // Amy, 2026-11-30: two human-led pieces were leading the issue; AI Voices
+  // comes right after the cover on /issue/5, the home page, and in the
+  // subscriber digest. The global section roster is unchanged, so older
+  // issues keep their published order.
+  const contents = readFileSync(join(repo, 'src/components/IssueContents.astro'), 'utf8');
+  assert.match(contents, /issue\.number === 5/);
+  assert.match(contents, /a\.data\.section === 'AI Voices'/);
+  const script = readFileSync(join(repo, 'scripts/send-issue.mjs'), 'utf8');
+  assert.match(script, /issueNumber === 5/);
+  assert.match(script, /'AI Voices', \.\.\.STANDING_SECTIONS\.filter/);
+});
+

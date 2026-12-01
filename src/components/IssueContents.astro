@@ -60,11 +60,24 @@ const noteAtFooter = Boolean(issueNote && COLLAPSED_FOOTER_NOTES.has(issue.numbe
 // its section up behind it, so Issue 4's two Question 4 answers sit adjacent.
 // A `section: 'Cover'` piece has no such section, so older issues are unchanged.
 const coverGroup = cover ? sections.find((g) => g.section === cover.data.section) : undefined;
-const contents = [
+const defaultContents = [
   ...(cover ? [cover] : []),
   ...(coverGroup ? coverGroup.items : []),
   ...sections.filter((g) => g !== coverGroup).flatMap((group) => group.items),
 ];
+// Issue 5 (Amy, 2026-11-30, dual yes): AI Voices comes right after the cover,
+// so the listing does not open with two human-led pieces. The rest of this
+// issue keeps its current order — including the remaining Topics pieces the
+// cover (itself a Topics piece) had pulled up. Other issues are unchanged;
+// the global section roster is not edited.
+const contents =
+  issue.number === 5 && cover
+    ? [
+        cover,
+        ...defaultContents.filter((a) => a !== cover && a.data.section === 'AI Voices'),
+        ...defaultContents.filter((a) => a !== cover && a.data.section !== 'AI Voices'),
+      ]
+    : defaultContents;
 
 // THE ENTRIES ARE ALL ONE SIZE, ruled by the editors 2026-08-03. The cover
 // entry was set a step larger than the rest; it is not any more, and the
@@ -191,10 +204,26 @@ const contents = [
                 sit under that pair, labeled, so a reader deciding whether to
                 start the piece meets the editors' summary rather than the
                 author's opening. The same sentences go out in the subscriber
-                digest, from the same file. Pieces without a teaser gain no
-                excerpt here; the compact listing stands.
+                digest, from the same file. A "Read more" link follows the
+                summary, in the same .read-more style the section cards, /topics
+                and the digest already use, so a reader can go to the piece
+                without hunting for the title. Pieces without a teaser gain no
+                excerpt and no extra link here; the compact listing stands.
+                The article header never carries this link — the reader is
+                already on the piece.
               */}
-              {teaserFor(article.id) ? <EditorsSummary text={teaserFor(article.id)} /> : null}
+              {teaserFor(article.id) ? (
+                <>
+                  <EditorsSummary text={teaserFor(article.id)} />
+                  <a
+                    class="read-more"
+                    href={`/articles/${article.id}/`}
+                    aria-label={`Read more: ${displayTitle(article.data.title)}`}
+                  >
+                    Read more <span aria-hidden="true">→</span>
+                  </a>
+                </>
+              ) : null}
               <p class="meta-mono contents-effort">
                 {formatIndicator(readingTime(article.body).minutes, printedEffort(article.data.section, article.data.effort), article.id)}
               </p>
