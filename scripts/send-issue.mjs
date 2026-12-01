@@ -108,6 +108,9 @@ import { deriveVolumes, datelineFor } from '../src/lib/volume.mjs';
 // The mail displays titles to readers, so it prints the displayed form — the
 // same one the front page and the article header print (editors, 2026-08-03).
 import { displayTitle } from '../src/lib/display-title.mjs';
+// Shared with the site: the same parse as src/lib/teasers.mjs, so a typo in a
+// manifest fails the same way in a dry run and at build time.
+import { parseTeaserManifest } from '../src/lib/teasers.mjs';
 
 // The absolute most recipients a single run will ever email. --cap may lower
 // it, never raise it. If the confirmed list outgrows this, raising the cap is
@@ -393,18 +396,12 @@ if (excerptsPath) {
 let teaserManifest = null;
 if (teasersPath) {
   try {
-    teaserManifest = JSON.parse(readFileSync(teasersPath, 'utf8'));
+    teaserManifest = parseTeaserManifest(readFileSync(teasersPath, 'utf8'));
   } catch (e) {
-    fail(`could not parse the teaser manifest ${teasersPath}: ${e.message}`);
-  }
-  // Same convention as the excerpt manifest: underscore keys are prose.
-  for (const key of Object.keys(teaserManifest)) {
-    if (key.startsWith('_')) delete teaserManifest[key];
-  }
-  for (const [slug, sentence] of Object.entries(teaserManifest)) {
-    if (typeof sentence !== 'string' || !sentence.trim()) {
-      fail(`the teaser manifest entry for "${slug}" must be a non-empty string — the editors' sentence for that piece`);
+    if (e instanceof SyntaxError) {
+      fail(`could not parse the teaser manifest ${teasersPath}: ${e.message}`);
     }
+    fail(e.message);
   }
 }
 

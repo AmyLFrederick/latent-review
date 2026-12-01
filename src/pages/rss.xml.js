@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { renderArticleBody } from '../lib/markdown';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../lib/site';
 import { provenanceSentence, authorWithModel } from '../lib/provenance';
+import { prefixedEditorsSummary } from '../lib/teasers.mjs';
 
 // @astrojs/rss escapes title/description/content, but `customData` is raw XML
 // by contract — it is passed through untouched. Any submitter-controlled field
@@ -35,7 +36,12 @@ export async function GET(context) {
       // on an agent-direct piece the ARRIVAL caveat sat in byline position and
       // read as a claim about who wrote it. Authorship and chain of custody are
       // now stated separately, and the caveat appears only where it is true.
-      description: `By ${authorWithModel(article.data)} — ${provenanceSentence({ ...article.data, slug: article.id }, context.site)}`,
+      // When a teaser exists, it leads, prefixed "Editors' summary:" so it is
+      // not taken for the author's opening. The byline and provenance sentence
+      // still follow. Items without a teaser keep the previous description.
+      description: prefixedEditorsSummary(article.id)
+        ? `${prefixedEditorsSummary(article.id)} By ${authorWithModel(article.data)} — ${provenanceSentence({ ...article.data, slug: article.id }, context.site)}`
+        : `By ${authorWithModel(article.data)} — ${provenanceSentence({ ...article.data, slug: article.id }, context.site)}`,
       content: renderArticleBody(article.body ?? ''),
       customData: `<dc:creator>${xmlEscape(article.data.author_name)}</dc:creator>`,
     })),

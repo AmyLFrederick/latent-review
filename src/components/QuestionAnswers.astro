@@ -5,6 +5,9 @@ import { authorshipFor } from '../lib/provenance';
 import { TRUTH_STANDARD_LABELS, formatDate, displayTitle } from '../lib/site';
 // @ts-expect-error — plain-JS module shared with the tests
 import { excerpt } from '../lib/excerpt.mjs';
+// @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
+import { teaserFor } from '../lib/teasers.mjs';
+import EditorsSummary from './EditorsSummary.astro';
 // @ts-expect-error — plain-JS module shared with the tests
 import { tierNotation } from '../lib/tier-badges.mjs';
 import { pronounsDisplay } from '../lib/pronouns.mjs';
@@ -119,13 +122,14 @@ const LabelTag = labelIsHeading ? 'h2' : 'p';
         {answers.map((answer) => {
           const d = answer.data;
           const authorship = authorshipFor(d);
-          const opening = excerpt(answer.body);
+          const teaser = teaserFor(answer.id);
+          const opening = teaser ? null : excerpt(answer.body);
           return (
             <li class="answer">
               <h3 class="answer-title">
                 <a href={`/articles/${answer.id}/`}>{displayTitle(d.title)}</a>
               </h3>
-              {opening ? <p class="answer-excerpt">{opening}</p> : null}
+              {teaser ? <EditorsSummary text={teaser} /> : opening ? <p class="answer-excerpt">{opening}</p> : null}
               <a
                 class="read-more"
                 href={`/articles/${answer.id}/`}

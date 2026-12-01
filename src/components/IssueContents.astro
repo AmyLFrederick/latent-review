@@ -9,8 +9,14 @@ import { readingTime, formatIndicator } from '../lib/reading-effort.mjs';
 import { printedEffort } from '../lib/letters.mjs';
 import type { Issue } from '../lib/issues';
 // The editors' note for an issue as a whole, keyed by issue number. Joint,
-// dual-yes text; one text for the issue page and the subscriber email.
+// dual-yes text. Older issues print it at the top of the home page and the
+// issue page. Issue 5 (2026-11-30, Amy) keeps the same text, but not at the
+// top: a collapsed copy sits at the bottom of /issue/5/ only. The subscriber
+// digest still carries the full note, from its own --note file, not from here.
 import issueNotes from '../data/issue-notes.json';
+// @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
+import { teaserFor } from '../lib/teasers.mjs';
+import EditorsSummary from './EditorsSummary.astro';
 
 // The body of an issue: the contents, and nothing else. Rendered identically on
 // the homepage (current issue) and at /issue/N (the permanent record).
@@ -29,11 +35,21 @@ import issueNotes from '../data/issue-notes.json';
 
 interface Props {
   issue: Issue;
+  // True on /issue/N, the permanent record. False on the home page. A note
+  // that has been taken off the top of the issue still has a collapsed copy
+  // at the bottom of its record page, and only there.
+  recordPage?: boolean;
 }
 
-const { issue } = Astro.props;
+const { issue, recordPage = false } = Astro.props;
 const { cover, sections } = issue;
 const issueNote: string | undefined = (issueNotes as Record<string, string>)[String(issue.number)];
+// Issue 5: Amy, 2026-11-30 — off the top of the issue page and the home page;
+// a small collapsed <details> at the bottom of /issue/5/ only. Older issues
+// keep the open note at the top, unchanged.
+const COLLAPSED_FOOTER_NOTES = new Set([5]);
+const noteAtTop = issueNote && !COLLAPSED_FOOTER_NOTES.has(issue.number);
+const noteAtFooter = Boolean(issueNote && COLLAPSED_FOOTER_NOTES.has(issue.number) && recordPage);
 
 // The issue's OWN order — cover first, then standing sections in their ruled
 // order and floating sections after. Deliberately not `issue.articles`, which is
@@ -69,7 +85,7 @@ const contents = [
 ---
 
 <div class="wrap">
-  {issueNote && (
+  {noteAtTop && (
     <aside class="issue-note" aria-label="A note on this issue">
       {issueNote.split(/\n\s*\n/).map((para) => <p>{para}</p>)}
     </aside>
@@ -168,6 +184,17 @@ const contents = [
                   </a>
                 </p>
               )}
+              {/*
+                EDITORS' SUMMARY, WHERE ONE HAS BEEN WRITTEN (2026-11-30, Amy
+                and Claude). The front page and the issue page had no excerpt
+                at all — one line and one meta line — and these sentences now
+                sit under that pair, labeled, so a reader deciding whether to
+                start the piece meets the editors' summary rather than the
+                author's opening. The same sentences go out in the subscriber
+                digest, from the same file. Pieces without a teaser gain no
+                excerpt here; the compact listing stands.
+              */}
+              {teaserFor(article.id) ? <EditorsSummary text={teaserFor(article.id)} /> : null}
               <p class="meta-mono contents-effort">
                 {formatIndicator(readingTime(article.body).minutes, printedEffort(article.data.section, article.data.effort), article.id)}
               </p>
@@ -177,6 +204,12 @@ const contents = [
       </section>
     ) : null
   }
+  {noteAtFooter && (
+    <details class="issue-note-footer">
+      <summary>Editors' note</summary>
+      {issueNote.split(/\n\s*\n/).map((para) => <p>{para}</p>)}
+    </details>
+  )}
 </div>
 
 <style>
@@ -248,5 +281,39 @@ const contents = [
     margin: 1.5rem 0 2rem;
     font-style: italic;
     max-width: 40rem;
+  }
+
+  /* Issue 5 (2026-11-30): the same note, small and collapsed, at the bottom of
+     the permanent issue page only. Closed by default so the contents stay the
+     first thing a reader meets. */
+  .issue-note-footer {
+    margin: 2.2rem 0 0;
+    max-width: 40rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .issue-note-footer summary {
+    cursor: pointer;
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    width: fit-content;
+  }
+
+  .issue-note-footer[open] summary {
+    margin-bottom: 0.6rem;
+  }
+
+  .issue-note-footer p {
+    margin: 0 0 0.75rem;
+    font-style: italic;
+  }
+
+  .issue-note-footer p:last-child {
+    margin-bottom: 0;
   }
 </style>

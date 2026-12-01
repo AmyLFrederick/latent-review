@@ -21,6 +21,9 @@ import { bylineBadgeTier } from '../../lib/byline-badge.mjs';
 // @ts-expect-error — plain-JS module shared with the tests
 import { personalNoteBadge, noteParagraphs } from '../../lib/note-badge.mjs';
 import { articleLd, ldJson } from '../../lib/structured-data';
+// @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
+import { teaserFor, prefixedEditorsSummary } from '../../lib/teasers.mjs';
+import EditorsSummary from '../../components/EditorsSummary.astro';
 import { assertFullTextsPaired } from '../../lib/full-text';
 // @ts-expect-error — plain-JS module shared with the tests
 import { questionLabel } from '../../lib/prompts.mjs';
@@ -107,7 +110,8 @@ const indicator = formatIndicator(readingTime(article.body).minutes, printedEffo
 // should name the piece the way the page names it; structured data, the feeds,
 // the JSON indexes and llms.txt are read by machines and get the title as
 // recorded, quotation marks and all, because the title IS a quotation.
-const jsonLd = ldJson(articleLd(Astro.site, { ...d, slug: article.id }, SITE_TITLE));
+const teaser = teaserFor(article.id);
+const jsonLd = ldJson(articleLd(Astro.site, { ...d, slug: article.id, editors_summary: teaser }, SITE_TITLE));
 
 // Corrected, RETRACTED, or nothing — decided in src/lib/corrections.mjs, where
 // the rule that a retraction overrides a correction lives.
@@ -116,7 +120,7 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
 
 <Base
   title={displayTitle(d.title)}
-  description={`${displayTitle(d.title)} — by ${d.author_name}, in ${d.section}.`}
+  description={prefixedEditorsSummary(article.id) ?? `${displayTitle(d.title)} — by ${d.author_name}, in ${d.section}.`}
   ogType="article"
   articleMeta={{
     publishedTime: d.date.toISOString().slice(0, 10),
@@ -219,7 +223,13 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
         dek is not a reason to move a ruled element; on every piece without a
         question — which is every Topics piece — the two render identically.
       */}
-      {d.dek ? <p class="article-dek">{d.dek}</p> : null}
+      {/*
+        EDITORS' SUMMARY takes this slot where a teaser has been written
+        (2026-11-30, Amy and Claude), labeled so it is not read as the author's
+        opening. A dek without a teaser still renders as it did. The body is
+        untouched.
+      */}
+      {teaser ? <EditorsSummary text={teaser} /> : d.dek ? <p class="article-dek">{d.dek}</p> : null}
       {/*
         THE BYLINE'S BREAKS ARE CHOSEN, NOT LEFT TO THE BROWSER (editors' pass
         2026-08-03). It may turn after a comma or after "and", and never inside

@@ -1,0 +1,38 @@
+---
+// @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
+import { EDITORS_SUMMARY_LABEL } from '../lib/teasers.mjs';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<p class="editors-summary">
+  <span class="editors-summary-label">{EDITORS_SUMMARY_LABEL}</span>
+  {text}
+</p>
+
+<style>
+  /* Distinct from a card excerpt, which is the author's own opening. The label
+     is the whole of the distinction a reader needs; the sentence then sits in
+     the journal's apparatus register (italic, ink-soft), the same one an
+     editors' note already uses around a piece the editors did not write. */
+  .editors-summary {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .editors-summary-label {
+    display: block;
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+</style>

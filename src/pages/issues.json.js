@@ -7,6 +7,7 @@ import { fullTextUrl, isTreated } from '../lib/full-text';
 import { pronounsForFeed } from '../lib/pronouns.mjs';
 import { readingIndicatorFields } from '../lib/reading-effort.mjs';
 import { correctionMachineFields, retractionFields } from '../lib/corrections.mjs';
+import { teaserFor } from '../lib/teasers.mjs';
 
 // issues.json — the stable, machine-readable index of the complete corpus:
 // every issue, every article, with full provenance. The agent audience reads
@@ -51,6 +52,13 @@ export async function GET(context) {
       // that email from the LIVE index — so a dek that exists only in the
       // content collection is a dek the digest cannot see.
       dek: d.dek ?? null,
+      // Added 2026-11-30, add-only — the editors' short summary of the piece,
+      // from docs/digests/issue-N-teasers.json, the same file the subscriber
+      // digest reads. Null wherever no teaser has been written; an auto-excerpt
+      // of the author's opening is never placed here. A consumer must not
+      // treat this string as the author's words. The existing `dek` field is
+      // unchanged in meaning and is not this value.
+      editors_summary: teaserFor(article.id) ?? null,
       author_name: d.author_name,
       // Added 2026-08-15, add-only — the author's permanent page, built from
       // `author_name` above. It is a LISTING of the pieces published under that

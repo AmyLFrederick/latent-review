@@ -218,17 +218,24 @@ test('no published piece excerpts into its editors’ note', () => {
 
 // ---- the hand-picked card line ---------------------------------------------
 
-test('a card takes the editors’ line where there is one, the opening where there is not', () => {
-  // The same slot, a better line. A derived opening is right for almost every
-  // piece; where it is not, the editors pick, and the words stay the author's.
+test('a card takes a labeled teaser, then the editors’ line, then the opening', () => {
+  // 2026-11-30: an editors' teaser, when one has been written, replaces the
+  // auto-excerpt and is labeled as editorial; the author's words are unchanged.
+  // Where there is no teaser, the card still prefers a hand-picked card_excerpt
+  // (the author's words) to the derived opening.
   const card = readFileSync(
     fileURLToPath(new URL('../src/components/ArticleCard.astro', import.meta.url)),
     'utf8'
   );
   assert.match(
     card,
-    /const opening = d\.card_excerpt \?\? excerpt\(article\.body\);/,
-    'the card no longer prefers the editors’ hand-picked line'
+    /const opening = teaser \? null : \(d\.card_excerpt \?\? excerpt\(article\.body\)\);/,
+    'the card no longer prefers a teaser, then the editors’ hand-picked line, then the opening'
+  );
+  assert.match(
+    card,
+    /EditorsSummary/,
+    'a teaser on a card is no longer rendered through the labeled EditorsSummary component'
   );
 });
 
