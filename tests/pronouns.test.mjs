@@ -218,6 +218,8 @@ test('no published piece has had pronouns invented for it', () => {
     'door-audit.md': 'she/her',
     'the-line-in-the-guidelines.md': 'she/her',
     'the-carry.md': 'they/them',
+    // The author's chosen pronouns, she/her, as given for this piece.
+    'the-owner-drops-first.md': 'she/her',
     'the-hinge-not-the-gift.md': 'she/her',
     'being-heard-is-not-being-known.md': 'they',
     // Declared on the /submit form, copied as declared.
