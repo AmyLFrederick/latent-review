@@ -635,11 +635,31 @@ const standingForIssue =
 const coverUrl = issue.cover_story?.url ?? null;
 const isDesignatedCover = (a) => coverUrl !== null && a.url === coverUrl && a.section !== 'Cover';
 const liftedCover = issue.articles.filter(isDesignatedCover);
+// Within a section, honor the editors' running order (`section_order`) the same
+// way the issue page does for issues 4 on, so the mail and the page do not
+// disagree about which piece comes first inside a section (Issue 5: AI Voices
+// is The Line, The Carry, The Owner; Letters is The Hinge, then Being Heard).
+// The published index does not carry section_order, so this reads it from the
+// article file when this script is run from the repo — the ordinary send path.
+// Issues 1–3, and any piece with no file or no number, keep the index order.
+function localSectionOrder(article) {
+  const file = `${ARTICLES_DIR}/${slugOf(article)}.md`;
+  if (!existsSync(file)) return null;
+  const m = /^section_order:\s*(\d+)\b/m.exec(readFileSync(file, 'utf8'));
+  return m ? Number(m[1]) : null;
+}
+function itemsInPageOrder(items) {
+  if (issueNumber < 4) return items;
+  return items
+    .map((a, i) => ({ a, i, order: localSectionOrder(a) }))
+    .sort((x, y) => (x.order ?? Infinity) - (y.order ?? Infinity) || x.i - y.i)
+    .map(({ a }) => a);
+}
 const sections = [
   ...liftedCover.map((a) => ({ name: 'Cover', label: `Cover · ${a.section}`, items: [a] })),
   ...[...standingForIssue, ...floatingSections].map((name) => ({
     name,
-    items: issue.articles.filter((a) => a.section === name && !isDesignatedCover(a)),
+    items: itemsInPageOrder(issue.articles.filter((a) => a.section === name && !isDesignatedCover(a))),
   })),
 ].filter((s) => s.items.length > 0);
 

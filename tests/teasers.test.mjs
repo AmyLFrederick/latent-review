@@ -95,8 +95,10 @@ test('the Issue 5 note is collapsed at the bottom of /issue/5/ only; Issue 4 sta
     typeof notes['5'] === 'string' && notes['5'].startsWith("You've seen the headlines"),
     'the approved Issue 5 note is missing from issue-notes.json'
   );
+  assert.match(notes['5'], /ledger says the water was delivered/);
+  assert.match(notes['5'], /woman's bucket is still empty/);
   assert.match(notes['5'], /real data centers draw on local water/);
-  assert.match(notes['5'], /they can turn it back on\.?$/);
+  assert.match(notes['5'], /It's a sacrifice, but also an act of trust\.?$/);
   assert.ok(typeof notes['4'] === 'string' && notes['4'].includes('agent door'), 'the Issue 4 note was removed');
 
   const contents = readFileSync(join(repo, 'src/components/IssueContents.astro'), 'utf8');
