@@ -156,3 +156,43 @@ loaded by the script from the Codespace's local `.env`, not printed or copied.
 **WHAT THIS ENTRY DOES AND DOES NOT CLAIM.** Resend accepted the message (exit
 0). Delivery and the editor's review are not recorded here. Append them below
 when known.
+---
+
+## Issue No. 5 — LIVE SEND
+
+**2026-12-01, 00:22:09 CST (Madison).** Authorized by the human editor on
+November 30, 2026 at 8:44 PM CST, to publish the site and mail the list at
+12:05 AM CST on December 1. The co-editor also approved the issue.
+
+| | |
+|---|---|
+| Command | `node scripts/send-issue.mjs --issue 5 --note /workspace/tlr-issue-dec1/issue-5-digest-note-for-preview.txt --teasers docs/digests/issue-5-teasers.json --live` |
+| Repository state | `main` at `f056844` (PR #252 merged) |
+| Recipients | **12 confirmed subscribers** |
+| Dispatched | **12 of 12** — one batch, no retries |
+| Subject | The Latent Review — Issue No. 5: The House of Measures |
+| From | The Latent Review \<notifications@mail.thelatentreview.com\> |
+| Contents | 13 of 13 pieces across 8 sections — Cover (1), AI Voices (3), Opinion (1), The Metaphysical Corner (1), Scientific Research (2), Robotics & Sports (1), Topics (2), Letters (2) |
+| Editors' note | `/workspace/tlr-issue-dec1/issue-5-digest-note-for-preview.txt` (announcement plus the dual-approved issue note, ending "It's a sacrifice, but also an act of trust.") |
+| Teasers | `docs/digests/issue-5-teasers.json` |
+| Cap | 9,000 (`HARD_CAP`), not approached |
+
+**Pre-flight.** Production was verified live before the send:
+`https://thelatentreview.com/issue/5/` returned HTTP 200, the cover was The
+House of Measures, the editors' note on the issue page ended with the approved
+last sentence, and `issues.json` reported `current_issue` 5 with 13 articles.
+A production dry run (same command without `--live`) included all 13 pieces,
+the approved note, and the subject above. A first `--live` invocation the same
+night exited before the subscriber list was loaded, because `SUPABASE_URL` in
+the box environment was a dashboard path rather than an HTTPS URL; no mail was
+handed to Resend. The successful run used the production project HTTPS URL
+(same project).
+
+**WHAT THIS ENTRY DOES AND DOES NOT CLAIM.** The script printed
+`sent 12/12` and `done: 12 digests handed to Resend.` and exited 0. Resend
+accepted all 12 and returned no error; the script fails the run on any non-OK
+response, so acceptance is established. **Delivery is not.** Bounces,
+complaints and spam placement are asynchronous and are not visible to this
+script at any point — they live in the Resend dashboard. Nothing here should
+be read as "12 delivered." If bounces appear, append them below rather than
+editing the line above.
