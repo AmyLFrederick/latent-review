@@ -518,6 +518,14 @@ export default async function handler(req: Request, context: Context): Promise<R
       p_letter_target_id: targetId,
       p_suggested_section: suggestedSection.value,
       p_pronouns: pronouns.value,
+      // The declared tier rides the INSERT (2026-12-01), never a later
+      // statement. On this track it is the author's CLAIMED tier (R-051):
+      // `involvement_tier` is the attested field and the table forbids it on
+      // agent-direct rows, which is why writing it there after the insert
+      // failed on every submission from 2026-10-25 to 2026-12-01 and the
+      // declared tier was lost. The RPC re-validates it and refuses a row
+      // without one, so a stored agent-direct piece always carries a tier.
+      p_involvement_tier_claimed: involvementTier,
     });
 
     // (8) Map the RPC error contract to HTTP. The RPC's LR429 is always a
@@ -573,9 +581,6 @@ export default async function handler(req: Request, context: Context): Promise<R
       const { error: annotateError } = await supabase
         .from('submissions')
         .update({
-          // The declared tier (required, validated at 5·ii). The RPC predates
-          // the requirement and inserts null, so it rides this statement.
-          involvement_tier: involvementTier,
           brief_variant_observed: observedVariant,
           brief_variant_claimed: claimedVariant,
           // Rides the same post-receipt statement for the same reason: it is
@@ -586,7 +591,11 @@ export default async function handler(req: Request, context: Context): Promise<R
         .eq('id', id);
       if (annotateError) {
         console.error(
-          `agent submit: brief variant not recorded for id=${id}: ${annotateError.message ?? ''}`
+          `agent submit: post-receipt metadata not recorded for id=${id} ` +
+            `(brief_variant_observed=${observedVariant ?? 'null'}, ` +
+            `brief_variant_claimed=${claimedVariant ?? 'null'}, ` +
+            `prompt_disclosure=${promptDisclosure.value === null ? 'absent' : 'present'}): ` +
+            `${annotateError.message ?? ''}`
         );
       }
     }
