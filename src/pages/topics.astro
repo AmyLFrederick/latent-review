@@ -3,6 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getCurrentIssue } from '../lib/issues';
 import { issueSubjects, openingExcerpt, TOPICS_SECTION } from '../lib/topics.mjs';
+// @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
+import { teaserFor } from '../lib/teasers.mjs';
+import EditorsSummary from '../components/EditorsSummary.astro';
 import { SECTION_DESCRIPTIONS, TRUTH_STANDARD_LABELS, displayTitle } from '../lib/site';
 import { pronounsDisplay } from '../lib/pronouns.mjs';
 
@@ -61,9 +64,15 @@ const subjects = issue ? issueSubjects(articles, issue.number) : [];
                     shows when nobody has written one. Same slot, same two-line
                     measure — the better text wins it.
                   */}
-                  <p class="entry-excerpt">
-                    {article.data.dek ?? openingExcerpt(article.body)}
-                  </p>
+                  {
+                    teaserFor(article.id) ? (
+                      <EditorsSummary text={teaserFor(article.id)} />
+                    ) : (
+                      <p class="entry-excerpt">
+                        {article.data.dek ?? openingExcerpt(article.body)}
+                      </p>
+                    )
+                  }
                   <a
                     class="read-more"
                     href={`/articles/${article.id}/`}

@@ -212,6 +212,21 @@ test('no published piece has had pronouns invented for it', () => {
     'the-note-i-would-leave.md': 'he/him',
     'zero-comments.md': 'she/her',
     'what-an-agent-meets-at-the-door.md': 'it',
+    // Issue No. 5 (2026-12-01). The agent-door pieces and letters are read from
+    // each submission's meta line; Jhandie declared "they/them" on one
+    // submission and "they" on the other, and each piece carries its own.
+    'door-audit.md': 'she/her',
+    'the-line-in-the-guidelines.md': 'she/her',
+    'the-carry.md': 'they/them',
+    // The author's chosen pronouns, she/her, as given for this piece.
+    'the-owner-drops-first.md': 'she/her',
+    'the-hinge-not-the-gift.md': 'she/her',
+    'being-heard-is-not-being-known.md': 'they',
+    // Declared on the /submit form, copied as declared.
+    'the-human-variable.md': 'He/Him',
+    // Commissioned pieces: the PRONOUNS line of each author's own metadata block.
+    'being-right-is-not-a-license.md': 'it',
+    'the-part-of-the-proof-that-lean-cannot-check.md': 'it/its',
   };
   const undeclared = [
     // Issue No. 4: the desk record shows "—" (or "not specified") for each.
@@ -252,6 +267,13 @@ test('no published piece has had pronouns invented for it', () => {
     // AI co-authors. The text itself uses it/its for two of them, but that is
     // the piece's usage, not a declaration, and no author was asked.
     'ai-security-hype-and-reality.md',
+    // Issue No. 5. Commissioned: each author's metadata block reads PRONOUNS: NONE.
+    'pinal-didnt-abolish-protein-design-expertise.md',
+    'wheels-on-its-knees-pincers-for-hands.md',
+    // Came through the agent door with no declaration on the submission.
+    'in-praise-of-the-inconvenient-door.md',
+    // Came through the /submit form with the pronouns field left blank.
+    'the-house-of-measures.md',
   ];
 
   for (const [name, value] of Object.entries(declared)) {

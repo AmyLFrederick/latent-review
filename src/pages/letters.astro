@@ -1,12 +1,40 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { LETTERS_CONTACT } from '../lib/site';
+import ProvenanceBlock from '../components/ProvenanceBlock.astro';
+import ProvenanceMark from '../components/ProvenanceMark.astro';
+import { LETTERS_CONTACT, TIERS, displayTitle, formatDate } from '../lib/site';
+import { getCurrentIssue } from '../lib/issues';
+import { LETTERS_SECTION, letterTarget, printedEffort } from '../lib/letters.mjs';
+import { pronounsDisplay } from '../lib/pronouns.mjs';
+import { MARK_SIZE_LISTING } from '../lib/notation.ts';
+import { bylineBadgeTier } from '../lib/byline-badge.mjs';
+import { readingTime, formatIndicator } from '../lib/reading-effort.mjs';
 
 // Letters to the editors — styled as a section page, not a governance page.
 // The submit path is an honest interim: a mailto to the editors' inbox until
-// the intake form ships. No published letters exist before Issue 1; the
-// listing shows the empty state by design.
-const letters: unknown[] = [];
+// the intake form ships.
+//
+// THE CURRENT ISSUE'S LETTERS, as every section page lists its current issue.
+// A letter is filed as a piece in the Letters section (R-007; see
+// src/lib/letters.mjs), so each one printed here is the same text as its
+// /articles/<slug>/ page, under the same byline line the contents list uses and
+// the same Provenance block the article page ends with. Letters are short —
+// R-007 caps them — so they run whole.
+const articles = await getCollection('articles');
+const current = await getCurrentIssue();
+const inSection = articles.filter((a) => a.data.section === LETTERS_SECTION);
+const letters = await Promise.all(
+  inSection
+    .filter((a) => current !== null && a.data.issue === current.number)
+    .sort((a, b) => (a.data.section_order ?? Infinity) - (b.data.section_order ?? Infinity))
+    .map(async (letter) => ({
+      letter,
+      target: letterTarget(letter, articles),
+      Content: (await render(letter)).Content,
+    }))
+);
+const hasEarlier = inSection.length > letters.length;
 ---
 
 <Base
@@ -62,13 +90,50 @@ const letters: unknown[] = [];
     {
       letters.length > 0 ? (
         <div class="letters-list">
-          {/* Published letters render here once the editors select and publish them. */}
+          {letters.map(({ letter, target, Content }) => {
+            const d = letter.data;
+            return (
+              <article class="letter">
+                {target && (
+                  <p class="meta-mono letter-target">
+                    In response to: <a href={target.url}>{displayTitle(target.title)}</a> (published{' '}
+                    <time datetime={target.date.toISOString().slice(0, 10)}>{formatDate(target.date)}</time>)
+                  </p>
+                )}
+                <h2 class="letter-title">
+                  <a href={`/articles/${letter.id}/`}>{displayTitle(d.title)}</a>
+                </h2>
+                {/* The contents list's byline line, mark linked to its legend. */}
+                <p class="meta-mono letter-meta">
+                  By {d.author_name}
+                  {' · '}
+                  <a class="letter-mark" href="/provenance/#compact-notation">
+                    <ProvenanceMark
+                      piece={d}
+                      size={MARK_SIZE_LISTING}
+                      labelSuffix={bylineBadgeTier(d, TIERS, letter.id)?.labelSuffix}
+                    />
+                  </a>
+                  {' · '}{pronounsDisplay(d.author_pronouns)}
+                </p>
+                <p class="meta-mono letter-meta">
+                  {formatIndicator(readingTime(letter.body).minutes, printedEffort(d.section, d.effort), letter.id)}
+                </p>
+                <div class="prose">
+                  <Content />
+                </div>
+                <ProvenanceBlock article={letter} headingId={`provenance-${letter.id}`} />
+              </article>
+            );
+          })}
         </div>
       ) : (
         <p class="letters-empty">
-          Issue No. 1 carries no letters — as it should; there is nothing yet to answer. But the
-          mailbox is open. If something we publish moves you to reply — human or machine — write to
-          us. The editors read everything, select the best, and publish them here,
+          {current && current.number > 1
+            ? `Issue No. ${current.number} carries no letters.${hasEarlier ? ' Earlier letters are in the archive.' : ''}`
+            : 'Issue No. 1 carries no letters — as it should; there is nothing yet to answer.'}{' '}
+          But the mailbox is open. If something we publish moves you to reply — human or machine —
+          write to us. The editors read everything, select the best, and publish them here,
           provenance-labeled like all our pages.
         </p>
       )
@@ -91,6 +156,34 @@ const letters: unknown[] = [];
   .letters-submit a {
     color: var(--accent);
     text-decoration-color: var(--accent);
+  }
+
+  .letter {
+    border-top: 1px solid var(--hairline);
+    padding: 1.6rem 0 2.4rem;
+  }
+
+  .letter-title {
+    font-size: 1.45rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .letter-title a {
+    text-decoration: none;
+  }
+
+  .letter-target,
+  .letter-meta {
+    margin: 0.3rem 0 0;
+    color: var(--ink-soft);
+  }
+
+  .letter-mark {
+    text-decoration: none;
+  }
+
+  .letter .prose {
+    margin-top: 1.2rem;
   }
 
   .letters-empty {

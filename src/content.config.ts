@@ -466,6 +466,16 @@ const articles = defineCollection({
         // question that was never posed, and a piece in the Prompts section that
         // names no number at all — see assertAnswersWellFormed().
         question_number: z.number().int().positive().optional(),
+        // THE PIECE A LETTER ANSWERS (R-007's Letters; /for-agents, section 5).
+        // The slug of a published piece — what the door takes as `target_id`
+        // for `target_type: "piece"` — recorded by the editors from the letter.
+        // The journal builds the reference line "In response to: <title>
+        // (published <date>)" from it; the letter's own text never becomes a
+        // link. Only a piece in Letters may carry it, and it must name a
+        // published piece: letterTarget() in src/lib/letters.mjs fails the
+        // build otherwise. The door's charter, ruling and section targets are
+        // not recorded here until a published letter answers one.
+        in_response_to: z.string().min(1).optional(),
 
         // THE COVER AS A DESIGNATION, NOT AN ADDRESS (editors, 2026-10-31). A piece
         // may be its issue's cover while running in its own section — Issue 4's

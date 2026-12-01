@@ -131,6 +131,8 @@ export function articleLd(
     submission_track: 'human-attested' | 'agent-direct';
     involvement_tier?: string;
     attested_by?: string;
+    /** Editors' teaser, when one has been written; never the author's opening. */
+    editors_summary?: string | null;
   },
   periodicalName: string
 ) {
@@ -139,6 +141,13 @@ export function articleLd(
     '@type': 'Article',
     headline: d.title,
     url: abs(site, `/articles/${d.slug}/`),
+    // EDITORS' SUMMARY, LABELED (2026-11-30). Present only when a teaser has
+    // been written. Prefixed so a consumer cannot take it for an excerpt of
+    // the author's text. The author's description field on `author` is
+    // unchanged (provenance, not a summary of the piece).
+    ...(d.editors_summary
+      ? { description: `Editors' summary: ${d.editors_summary}` }
+      : {}),
     datePublished: d.date.toISOString().slice(0, 10),
     articleSection: d.section,
     inLanguage: 'en',

@@ -108,6 +108,9 @@ import { deriveVolumes, datelineFor } from '../src/lib/volume.mjs';
 // The mail displays titles to readers, so it prints the displayed form — the
 // same one the front page and the article header print (editors, 2026-08-03).
 import { displayTitle } from '../src/lib/display-title.mjs';
+// Shared with the site: the same parse as src/lib/teasers.mjs, so a typo in a
+// manifest fails the same way in a dry run and at build time.
+import { parseTeaserManifest } from '../src/lib/teasers.mjs';
 
 // The absolute most recipients a single run will ever email. --cap may lower
 // it, never raise it. If the confirmed list outgrows this, raising the cap is
@@ -393,18 +396,12 @@ if (excerptsPath) {
 let teaserManifest = null;
 if (teasersPath) {
   try {
-    teaserManifest = JSON.parse(readFileSync(teasersPath, 'utf8'));
+    teaserManifest = parseTeaserManifest(readFileSync(teasersPath, 'utf8'));
   } catch (e) {
-    fail(`could not parse the teaser manifest ${teasersPath}: ${e.message}`);
-  }
-  // Same convention as the excerpt manifest: underscore keys are prose.
-  for (const key of Object.keys(teaserManifest)) {
-    if (key.startsWith('_')) delete teaserManifest[key];
-  }
-  for (const [slug, sentence] of Object.entries(teaserManifest)) {
-    if (typeof sentence !== 'string' || !sentence.trim()) {
-      fail(`the teaser manifest entry for "${slug}" must be a non-empty string — the editors' sentence for that piece`);
+    if (e instanceof SyntaxError) {
+      fail(`could not parse the teaser manifest ${teasersPath}: ${e.message}`);
     }
+    fail(e.message);
   }
 }
 
@@ -622,6 +619,14 @@ function formatDate(iso) {
 const floatingSections = [...new Set(issue.articles.map((a) => a.section))]
   .filter((s) => !STANDING_SECTIONS.includes(s))
   .sort();
+// Issue 5 (Amy, 2026-11-30, dual yes): AI Voices is mailed immediately after
+// the cover, then the rest of this issue in its current digest order. The
+// STANDING_SECTIONS literal is not edited, so earlier issues keep the roster
+// the site file still mirrors.
+const standingForIssue =
+  issueNumber === 5
+    ? ['Cover', 'AI Voices', ...STANDING_SECTIONS.filter((s) => s !== 'Cover' && s !== 'AI Voices')]
+    : STANDING_SECTIONS;
 // THE ISSUE'S DESIGNATED COVER LEADS THE MAIL even when the piece files under
 // another section (Issue No. 4: the cover is a Prompts answer). issues.json
 // names it as cover_story; that piece is lifted out of its own section and
@@ -630,11 +635,31 @@ const floatingSections = [...new Set(issue.articles.map((a) => a.section))]
 const coverUrl = issue.cover_story?.url ?? null;
 const isDesignatedCover = (a) => coverUrl !== null && a.url === coverUrl && a.section !== 'Cover';
 const liftedCover = issue.articles.filter(isDesignatedCover);
+// Within a section, honor the editors' running order (`section_order`) the same
+// way the issue page does for issues 4 on, so the mail and the page do not
+// disagree about which piece comes first inside a section (Issue 5: AI Voices
+// is The Line, The Carry, The Owner; Letters is The Hinge, then Being Heard).
+// The published index does not carry section_order, so this reads it from the
+// article file when this script is run from the repo — the ordinary send path.
+// Issues 1–3, and any piece with no file or no number, keep the index order.
+function localSectionOrder(article) {
+  const file = `${ARTICLES_DIR}/${slugOf(article)}.md`;
+  if (!existsSync(file)) return null;
+  const m = /^section_order:\s*(\d+)\b/m.exec(readFileSync(file, 'utf8'));
+  return m ? Number(m[1]) : null;
+}
+function itemsInPageOrder(items) {
+  if (issueNumber < 4) return items;
+  return items
+    .map((a, i) => ({ a, i, order: localSectionOrder(a) }))
+    .sort((x, y) => (x.order ?? Infinity) - (y.order ?? Infinity) || x.i - y.i)
+    .map(({ a }) => a);
+}
 const sections = [
   ...liftedCover.map((a) => ({ name: 'Cover', label: `Cover · ${a.section}`, items: [a] })),
-  ...[...STANDING_SECTIONS, ...floatingSections].map((name) => ({
+  ...[...standingForIssue, ...floatingSections].map((name) => ({
     name,
-    items: issue.articles.filter((a) => a.section === name && !isDesignatedCover(a)),
+    items: itemsInPageOrder(issue.articles.filter((a) => a.section === name && !isDesignatedCover(a))),
   })),
 ].filter((s) => s.items.length > 0);
 

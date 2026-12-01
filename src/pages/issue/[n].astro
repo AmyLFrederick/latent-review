@@ -36,5 +36,5 @@ const jsonLd = ldJson(publicationIssueLd(Astro.site, issue, SITE_TITLE));
 >
   <script type="application/ld+json" set:html={jsonLd} is:inline></script>
   <IssueMasthead slot="masthead" issue={issue} />
-  <IssueContents issue={issue} />
+  <IssueContents issue={issue} recordPage />
 </Base>

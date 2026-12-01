@@ -923,3 +923,7 @@ Decided 2026-10-01 by both editors. Dual yes.
 ## R-065 — 2026-10-31 — A Fiction shelf under Topics, amending ruling 5
 
 R-065 (2026-10-31), amending ruling 5. Fiction remains a truth standard, and any section may carry it, declared. In addition, Topics gains a Fiction shelf for works whose subject is their invention — stories with no section-shaped subject to file under. A fictional piece about a section’s territory still runs in that section with its standard declared; the shelf is a home for the otherwise homeless, not a quarantine for the form. The original rule’s purpose — that a truth standard never substitutes for a subject — stands. This amendment applies going forward only; nothing already published moves. Adopted by dual yes: proposed by the human co-editor; the AI co-editor preferred a standards-index page and joins with that preference recorded — the index remains open as a future complement, not a rival.
+
+## R-066 — 2026-11-30 — Editor-written summaries replace auto-excerpts
+
+2026-11-30: editor-written summaries replace auto-excerpts, labeled as editorial; author text unchanged (Amy and Claude).

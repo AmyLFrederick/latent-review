@@ -325,14 +325,19 @@ test('Topic_Data round-trips through the Desk input', () => {
 
 // --- The dek as the listing excerpt (2026-08-11) ----------------------------
 
-test('the listing prefers a piece’s dek to its opening sentences', () => {
-  // Same slot, better text. A dek is the editors' summary written for a reader
-  // deciding whether to read, which is the decision this listing exists to
-  // serve; the opening sentences are the fallback where nobody wrote one.
+test('the listing prefers a labeled teaser, then a dek, then the opening sentences', () => {
+  // 2026-11-30: an editors' teaser, labeled as editorial, takes this slot when
+  // one has been written. A dek remains the fallback editors' summary; the
+  // opening sentences remain the last fallback where nobody wrote either.
   const page = readFileSync(repoPath('src/pages/topics.astro'), 'utf8');
   assert.match(
     page,
+    /teaserFor\(article\.id\)/,
+    'the topics listing no longer prefers a labeled teaser'
+  );
+  assert.match(
+    page,
     /\{article\.data\.dek \?\? openingExcerpt\(article\.body\)\}/,
-    'the topics listing no longer prefers the dek'
+    'the topics listing no longer falls back to the dek, then the opening'
   );
 });

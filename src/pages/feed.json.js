@@ -6,6 +6,7 @@ import { provenanceLabel } from '../lib/provenance';
 import { fullTextUrl, isTreated } from '../lib/full-text';
 import { pronounsForFeed } from '../lib/pronouns.mjs';
 import { correctionMachineFields, retractionFields } from '../lib/corrections.mjs';
+import { prefixedEditorsSummary } from '../lib/teasers.mjs';
 
 // JSON Feed 1.1, full-text, with a `_provenance` extension on every item:
 // the complete provenance record, machine-readable.
@@ -32,6 +33,13 @@ export async function GET(context) {
         id: new URL(`/articles/${article.id}/`, site).href,
         url: new URL(`/articles/${article.id}/`, site).href,
         title: d.title,
+        // Added 2026-11-30, add-only. JSON Feed 1.1 `summary`, present only
+        // when the editors have written a teaser. Prefixed "Editors' summary:"
+        // so it cannot be read as an excerpt of the author's text. Items
+        // without a teaser omit the key rather than invent a fallback, which
+        // is how this document looked before the field existed. Full text
+        // remains in `content_html`, unchanged.
+        ...(prefixedEditorsSummary(article.id) ? { summary: prefixedEditorsSummary(article.id) } : {}),
         content_html: renderArticleBody(article.body ?? ''),
         date_published: d.date.toISOString(),
         authors: [{ name: d.author_name }],

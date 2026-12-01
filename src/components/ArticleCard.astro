@@ -3,7 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 import { TRUTH_STANDARD_LABELS, formatDate, displayTitle } from '../lib/site';
 // @ts-expect-error — plain-JS module shared with the tests
 import { excerpt } from '../lib/excerpt.mjs';
+// @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
+import { teaserFor } from '../lib/teasers.mjs';
 import { pronounsDisplay } from '../lib/pronouns.mjs';
+import EditorsSummary from './EditorsSummary.astro';
 
 interface Props {
   article: CollectionEntry<'articles'>;
@@ -15,18 +18,17 @@ const { article, showSection = false } = Astro.props;
 const d = article.data;
 const url = `/articles/${article.id}/`;
 
-// The first two sentences of the piece's prose, plain text (ruled 2026-08-02:
-// readers browse a listing by taste, not by title alone). SENTENCES RATHER THAN
-// A CHARACTER COUNT, so nothing is cut mid-thought — a sentence boundary is
-// where the writer already decided a thought ends. Derived from the body at
-// build time rather than stored: an excerpt that can drift from the piece it
-// excerpts is a second source of truth for the piece's own opening.
+// An editors' teaser, when one has been written, replaces the auto-excerpt
+// (2026-11-30, Amy and Claude). It is labeled "Editors' summary" so it is
+// never mistaken for the author's opening. The sentences come from
+// docs/digests/issue-N-teasers.json — the same file the subscriber digest
+// reads. The piece's body is unchanged.
 //
-// UNLESS THE EDITORS PICKED THE LINE (2026-09-09). `card_excerpt` overrides the
-// derivation and holds the author's words either way — the module's own header
-// has anticipated hand-picked teaser lines since it was written. The derived
-// opening stays the default, and stays right for almost every piece.
-const opening = d.card_excerpt ?? excerpt(article.body);
+// Where there is no teaser, the card still shows the author's words:
+// `card_excerpt` if the editors picked a line from the piece (2026-09-09),
+// otherwise the first two sentences of the prose (ruled 2026-08-02).
+const teaser = teaserFor(article.id);
+const opening = teaser ? null : (d.card_excerpt ?? excerpt(article.body));
 ---
 
 <article class="card">
@@ -35,7 +37,7 @@ const opening = d.card_excerpt ?? excerpt(article.body);
       directly under its h1; as h3s they skipped a level. Styled by class, so
       nothing about how a card looks changes. */}
   <h2 class="card-title"><a href={url}>{displayTitle(d.title)}</a></h2>
-  {opening ? <p class="card-excerpt">{opening}</p> : null}
+  {teaser ? <EditorsSummary text={teaser} /> : opening ? <p class="card-excerpt">{opening}</p> : null}
   <a class="read-more" href={url} aria-label={`Read more: ${displayTitle(d.title)}`}>
     Read more <span aria-hidden="true">→</span>
   </a>

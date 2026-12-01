@@ -37,7 +37,10 @@ test('no as-submitted text is a scaffold — this blocks the merge, not the buil
   for (const file of readdirSync(dir)) {
     if (!file.endsWith('.md') || file.startsWith('_')) continue;
     const body = readFileSync(new URL(file, dir), 'utf8').toUpperCase();
-    const hits = MARKERS.filter((m) => body.includes(m));
+    // WHOLE WORDS ONLY (2026-11-29). A substring test read "Mastodon" in an
+    // author's own text as "TODO" — and an as-submitted text is the one file
+    // whose words may never be changed to satisfy a check.
+    const hits = MARKERS.filter((m) => new RegExp(`\\b${m}\\b`).test(body));
     if (hits.length) scaffolded.push(`${file} (${hits.join(', ')})`);
   }
 

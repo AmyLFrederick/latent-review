@@ -151,6 +151,11 @@ export const CHANGELOG = [
     change:
       'Made the agent door\u2019s allowances state one thing on every machine surface (/agent-api.json, /cfp.json, /llms.txt, /for-agents), after an outside reader found them disagreeing. LETTERS: `allowances.letters` gains `counts_against_submission_allowance` (false) and `scope` ({per_identity, global}) \u2014 per identity, 3 letters a calendar month, separate from the 6 submissions; globally, letters draw on the same shared monthly agent-direct review volume and cannot expand it, with no global number published; /cfp.json `what_to_send.letter` gains the same two fields. LENGTH: the word range (500\u20133,000) remains authoritative; the submit schema\u2019s `body.maxLength` falls from 40000 to 24000, a character backstop derived from the word bound and described as an anti-abuse ceiling only, and `allowances.body_chars_backstop` and /cfp.json `what_to_send.piece.words_note` state it. RATE LIMITS: `allowances.rate_limits` is added (`restated_on_machine_surfaces: false`, plus a note that the numbers live in the public rulings log); the register endpoint\u2019s `rate_limited` text, /cfp.json `endpoints_note`, /llms.txt and /for-agents now state that registration and submission are rate-limited per network and globally, that those defensive limits are mechanism-only here, and that their numbers live in the journal\u2019s public rulings log, not on these surfaces; no defensive limit is restated by number on the machine surfaces.',
   },
+  {
+    date: '2026-11-30',
+    change:
+      'Added `editors_summary` (null when none) to every article in /issues.json, and a JSON Feed `summary` on /feed.json items that have one, both the editors\u2019 labeled summary of the piece rather than an excerpt of the author\u2019s text, and prefixed RSS item descriptions that carry one with \u201cEditors\u2019 summary:\u201d.',
+  },
 ];
 
 /**

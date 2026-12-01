@@ -500,6 +500,10 @@ const INDICATOR_SURFACES = [
   'src/pages/articles/[slug].astro',
   'src/pages/corpus.jsonl.js',
   'src/pages/issues.json.js',
+  // /letters/ prints each letter whole under the contents list's lines, the
+  // indicator row included (2026-11-29). As of 2026-11-30 that row is reading
+  // time only; printedEffort drops the effort label on letters.
+  'src/pages/letters.astro',
 ];
 
 test('every surface reads the indicator from the one module', () => {
@@ -566,7 +570,7 @@ test('the listing renders the indicator as its own third row', () => {
   assert.ok(effort > bylineEnd, 'the indicator is inside or above the byline row');
 
   // It calls the shared formatter, and passes the stored level straight through.
-  assert.match(src, /formatIndicator\(readingTime\(article\.body\)\.minutes, article\.data\.effort/);
+  assert.match(src, /formatIndicator\(readingTime\(article\.body\)\.minutes, printedEffort\(article\.data\.section, article\.data\.effort\)/);
 });
 
 test('the listing carries no accessible name of its own', () => {
@@ -588,6 +592,26 @@ test('the listing substitutes no level of its own', () => {
     assert.ok(!new RegExp(`\\?\\?\\s*['"]${level}['"]`).test(src), `the listing falls back to "${level}"`);
   }
   assert.ok(!/206\.835/.test(src), 'the listing computes a score of its own');
+});
+
+test('letter surfaces drop the effort level through printedEffort', () => {
+  // THE RULE LIVES IN ONE FUNCTION, and every surface that can print a letter
+  // has to call it. A raw `d.effort` on /letters/, a letter's own page, or the
+  // issue contents would put the label back.
+  const surfaces = [
+    'src/pages/letters.astro',
+    'src/pages/articles/[slug].astro',
+    'src/components/IssueContents.astro',
+  ];
+  for (const file of surfaces) {
+    const src = readFileSync(repoPath(file), 'utf8');
+    assert.match(src, /printedEffort\(/, `${file} does not use printedEffort`);
+    assert.doesNotMatch(
+      src,
+      /formatIndicator\(readingTime\([^)]*\)\.minutes, (?:d|article\.data)\.effort/,
+      `${file} still passes the raw effort level into the indicator`
+    );
+  }
 });
 
 test('the listing and the article page print the same string, by construction', () => {

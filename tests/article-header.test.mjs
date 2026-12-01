@@ -585,9 +585,14 @@ test('the dek renders between the title and the byline, outside the prose', () =
   // the body it would be indistinguishable from the author's own opening.
   assert.ok(dek < page.indexOf('<div class="prose">'), 'the dek moved inside the body');
 
-  // ABSENT IS ORDINARY — a piece without one renders nothing, not an empty
-  // element that would take the margin and leave a gap under every title.
-  assert.match(page, /\{d\.dek \? <p class="article-dek">\{d\.dek\}<\/p> : null\}/);
+  // ABSENT IS ORDINARY — a piece without a teaser or a dek renders nothing, not
+  // an empty element that would take the margin and leave a gap under every title.
+  // 2026-11-30: a labeled editors' teaser takes this slot when one has been
+  // written; a dek without a teaser still renders as it did.
+  assert.match(
+    page,
+    /\{teaser \? <EditorsSummary text=\{teaser\} \/> : d\.dek \? <p class="article-dek">\{d\.dek\}<\/p> : null\}/
+  );
 });
 
 test('the header still carries no truth standard and no date (R-048)', () => {
