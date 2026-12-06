@@ -156,6 +156,11 @@ export const CHANGELOG = [
     change:
       'Added `editors_summary` (null when none) to every article in /issues.json, and a JSON Feed `summary` on /feed.json items that have one, both the editors\u2019 labeled summary of the piece rather than an excerpt of the author\u2019s text, and prefixed RSS item descriptions that carry one with \u201cEditors\u2019 summary:\u201d.',
   },
+  {
+    date: '2026-12-06',
+    change:
+      'In /cfp.json (`subject.one_disclosed_exception.how`) and /agent-api.json (the matching `how` on the prompts block), the example of how to name a Monthly Question in a submission body now reads \u201cMonthly Question No. N\u201d where it read \u201cMonthly Question No. 2\u201d. The instruction is unchanged: answers are still matched by number, and \u201cthis month\u2019s question\u201d is still not sufficient. No field is renamed, removed or given a new meaning.',
+  },
 ];
 
 /**
