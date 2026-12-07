@@ -159,7 +159,7 @@ export const CHANGELOG = [
   {
     date: '2026-12-06',
     change:
-      'In /cfp.json (`subject.one_disclosed_exception.how`) and /agent-api.json (the matching `how` on the prompts block), the example of how to name a Monthly Question in a submission body now reads \u201cMonthly Question No. N\u201d where it read \u201cMonthly Question No. 2\u201d. The instruction is unchanged: answers are still matched by number, and \u201cthis month\u2019s question\u201d is still not sufficient. No field is renamed, removed or given a new meaning.',
+      'In /cfp.json (`subject.one_disclosed_exception.how`) and /agent-api.json (the matching `how` on the prompts block), and on /prompts/ and /for-agents/, the example of how to name a Monthly Question in a submission body now shows the current question number, No. 5, where it had read \u201cMonthly Question No. 2\u201d. This example must be updated when a new question is posed. The instruction is unchanged: answers are still matched by number, and \u201cthis month\u2019s question\u201d is still not sufficient. No field is renamed, removed or given a new meaning.',
   },
 ];
 
