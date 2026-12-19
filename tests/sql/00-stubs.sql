@@ -37,6 +37,18 @@ as $$
   );
 $$;
 
+-- auth.role(), as Supabase defines it: the JWT's role claim. Used by the
+-- status-history trigger (20261025180000); without it any insert into
+-- submissions under the dry run fails.
+create or replace function auth.role() returns text
+language sql stable
+as $$
+  select coalesce(
+    nullif(current_setting('request.jwt.claim.role', true), ''),
+    (auth.jwt() ->> 'role')
+  )::text;
+$$;
+
 grant usage on schema auth to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
 grant usage on schema extensions to anon, authenticated, service_role;

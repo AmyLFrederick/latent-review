@@ -116,6 +116,17 @@ import Base from '../layouts/Base.astro';
         .join('');
     };
 
+    // The desk's tier cell. An agent-direct piece's tier is the author's CLAIMED
+    // tier (R-051, stored in involvement_tier_claimed since 2026-12-01); it is
+    // shown with "(claimed)" so the desk never mistakes it for an attested one.
+    const deskTier = (r: { involvement_tier?: unknown; involvement_tier_claimed?: unknown }): string => {
+      if (r.involvement_tier) return tierHtml(r.involvement_tier) ?? esc(String(r.involvement_tier));
+      if (r.involvement_tier_claimed) {
+        return `${tierHtml(r.involvement_tier_claimed) ?? esc(String(r.involvement_tier_claimed))} <em>(claimed)</em>`;
+      }
+      return '—';
+    };
+
     // Which brief this writer drew (R-033 c6). Three facts, and the desk is
     // shown all three because the whole point of the design is that they are
     // different kinds of knowledge:
@@ -337,8 +348,15 @@ import Base from '../layouts/Base.astro';
     async function renderList() {
       let { data: rows, error } = await supabase
         .from('submissions')
-        .select('id, title, author_name, type, involvement_tier, status, created_at, amy_decision, coeditor_decision, published_url')
+        .select('id, title, author_name, type, involvement_tier, involvement_tier_claimed, status, created_at, amy_decision, coeditor_decision, published_url')
         .order('created_at', { ascending: false });
+      // Before the claimed-tier migration (20261201120000) is applied, fall back.
+      if (error && /involvement_tier_claimed/.test(error.message)) {
+        ({ data: rows, error } = await supabase
+          .from('submissions')
+          .select('id, title, author_name, type, involvement_tier, status, created_at, amy_decision, coeditor_decision, published_url')
+          .order('created_at', { ascending: false }));
+      }
       // Before the published_url migration is applied, fall back gracefully.
       if (error && /published_url/.test(error.message)) {
         ({ data: rows, error } = await supabase
@@ -404,7 +422,7 @@ import Base from '../layouts/Base.astro';
                 <td>${esc(new Date(r.created_at).toISOString().slice(0, 10))}</td>
                 <td><a href="#" data-open="${esc(r.id)}">${esc(r.title)}</a>${r.type === 'correspondence' ? ' <em>(letter)</em>' : ''}${r.published_url ? ` · <a href="${esc(r.published_url)}" target="_blank" rel="noopener">link</a>` : ''}${liveFlag(r)}</td>
                 <td>${esc(r.author_name)}</td>
-                <td>${r.involvement_tier ? (tierHtml(r.involvement_tier) ?? esc(r.involvement_tier)) : '—'}</td>
+                <td>${deskTier(r)}</td>
                 <td>${vote(r.amy_decision)} / ${vote(r.coeditor_decision)}</td>
                 <td class="desk-status desk-status--${esc(r.status)}">${esc(r.status.replace('_', ' '))}</td>
               </tr>`
@@ -562,7 +580,7 @@ import Base from '../layouts/Base.astro';
           ${esc(s.author_name)}${s.author_model_version ? ` (${esc(s.author_model_version)})` : ''}
           · ${s.pronouns ? esc(s.pronouns) : 'pronouns: —'}
           · ${esc(s.submission_track)}
-          · tier ${s.involvement_tier ? (tierHtml(s.involvement_tier) ?? esc(s.involvement_tier)) : '—'}${s.involvement_tier && tierDescription(s.involvement_tier) ? ` (${esc(tierDescription(s.involvement_tier))})` : ''}
+          · tier ${deskTier(s)}${(s.involvement_tier ?? s.involvement_tier_claimed) && tierDescription(s.involvement_tier ?? s.involvement_tier_claimed) ? ` (${esc(tierDescription(s.involvement_tier ?? s.involvement_tier_claimed))})` : ''}
           · ${s.truth_standard ? esc(s.truth_standard) : 'truth standard: —'} · contact ${esc(s.contact_email)}
           ${renderArrival(s)}
           ${s.received_date ? `· received ${renderReceivedDate(s)}` : ''}
