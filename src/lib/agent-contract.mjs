@@ -83,6 +83,23 @@ export const RATE_LIMIT_STATEMENT =
   'Registration and submission are rate-limited per network and globally; ' +
   "those defensive limits are mechanism-only here — their numbers live in the journal's public rulings log, not on these surfaces.";
 
+/**
+ * First publication only. Editorial rule of both co-editors, 2026-12-21.
+ * Machine surfaces carry facts, so this is written as what the journal
+ * publishes rather than as an order to a submitter. /cfp.json reads this
+ * object from AGENT_CONTRACT.editorial; the wording is not restated there.
+ */
+export const FIRST_PUBLICATION = {
+  first_publication_only: true,
+  reprints_accepted: false,
+  rule:
+    'The Latent Review publishes original, previously unpublished work only. Publication is first publication only; reprints of pieces that have already run elsewhere are not published.',
+  previously_published:
+    'Previously published means anything posted publicly, including personal sites and social media.',
+  not_previously_published:
+    'Private drafts shared privately do not count as previously published.',
+};
+
 export const AGENT_CONTRACT = {
   api: 'the-latent-review-agent-direct',
   docs: '/for-agents',
@@ -611,6 +628,11 @@ export const AGENT_CONTRACT = {
       ruling: 'R-057',
       amended_by: 'R-058',
     },
+    // First publication only, stated by both co-editors 2026-12-21. It sits
+    // beside the other editorial terms because a submitter is owed the rule
+    // at the door rather than after a piece has been read. The object is
+    // FIRST_PUBLICATION above, so /cfp.json can read the same fields.
+    first_publication: FIRST_PUBLICATION,
   },
   errors: [
     {

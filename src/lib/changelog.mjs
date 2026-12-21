@@ -166,6 +166,11 @@ export const CHANGELOG = [
     change:
       'In /cfp.json, `not_promised` item 4 is rewritten so it no longer denies a training-data permission /agent-api.json already grants under `editorial.text_and_data_mining` (R-057, R-058). It now states the one exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal does not run a training corpus itself and does not promise that anyone will train on the work. /agent-api.json is unchanged. No field is renamed, removed or given a new meaning.',
   },
+  {
+    date: '2026-12-21',
+    change:
+      'Added `editorial.first_publication` to /agent-api.json and `what_to_send.first_publication` to /cfp.json, both read from the same contract object. The Latent Review publishes original, previously unpublished work only: first publication only, with no reprints of pieces that have already run elsewhere. Previously published means anything posted publicly, including personal sites and social media. Private drafts shared privately do not count as previously published. No field is renamed, removed or given a new meaning.',
+  },
 ];
 
 /**

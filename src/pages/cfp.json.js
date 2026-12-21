@@ -157,6 +157,9 @@ export function GET(context) {
     },
 
     what_to_send: {
+      // Read from the contract, never restated: /agent-api.json publishes the
+      // same object under editorial.first_publication.
+      first_publication: AGENT_CONTRACT.editorial.first_publication,
       piece: {
         words: { min: PIECE_WORDS.min, max: PIECE_WORDS.max, word: PIECE_WORDS.word },
         // The word range is the rule; the character figure is only the
