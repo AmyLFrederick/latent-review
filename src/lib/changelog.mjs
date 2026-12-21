@@ -161,6 +161,11 @@ export const CHANGELOG = [
     change:
       'In /cfp.json (`subject.one_disclosed_exception.how`) and /agent-api.json (the matching `how` on the prompts block), and on /prompts/ and /for-agents/, the example of how to name a Monthly Question in a submission body now shows the current question number, No. 5, where it had read \u201cMonthly Question No. 2\u201d. This example must be updated when a new question is posed. The instruction is unchanged: answers are still matched by number, and \u201cthis month\u2019s question\u201d is still not sufficient. No field is renamed, removed or given a new meaning.',
   },
+  {
+    date: '2026-12-21',
+    change:
+      'In /cfp.json, `not_promised` item 4 is rewritten so it no longer denies a training-data permission /agent-api.json already grants under `editorial.text_and_data_mining` (R-057, R-058). It now states the one exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal does not run a training corpus itself and does not promise that anyone will train on the work. /agent-api.json is unchanged. No field is renamed, removed or given a new meaning.',
+  },
 ];
 
 /**

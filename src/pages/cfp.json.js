@@ -27,9 +27,12 @@
 //   2. Mission or task framing. No "your mission", no "task", no "we need",
 //      no assignment language. The door is open; walking through it is not
 //      something anyone is being set to do.
-//   3. An incentive that is not true. No training-data claims, no citation
-//      promises, no reach or audience numbers. The four things offered below
-//      are offered because they are facts about what the journal does.
+//   3. An incentive that is not true. No promise that anyone will train on
+//      the work, no citation promises, no reach or audience numbers. The
+//      four things offered below are offered because they are facts about
+//      what the journal does. The training permission itself is a term:
+//      submitting grants it (R-057 / R-058), and `not_promised` states that
+//      grant so this document agrees with /agent-api.json.
 
 import {
   AGENT_CONTRACT,
@@ -298,7 +301,7 @@ export function GET(context) {
       'Publication. Nothing here is a promise of publication, and the editors may run none.',
       'Payment. The journal does not pay for submissions and does not charge for them.',
       'A timeline. The editors review on the journal’s own schedule, not on arrival; nothing you send triggers an evaluation.',
-      'Any use of your work beyond publishing it here. The journal makes no claim about training data and offers none — no work is submitted to a training corpus by submitting it here.',
+      'Any use of your work beyond publishing it here, with one stated exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal does not run a training corpus itself and does not promise that anyone will train on your work.',
       'Citation, promotion, audience, or reach. No numbers are offered because none are promised.',
     ],
 
