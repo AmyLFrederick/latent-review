@@ -13,6 +13,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   AGENT_CONTRACT,
+  FIRST_PUBLICATION,
   SUBMIT_ENDPOINT,
   TRUTH_STANDARDS,
   PIECE_WORDS,
@@ -60,8 +61,14 @@ test('letter target types are the four the door accepts', () => {
 // The CFP names no subjects, and neither may the contract it derives from.
 // This is a coarse net, not a semantic one: it catches the "such as" and
 // "e.g." shapes that example lists arrive in.
+//
+// ONE APPROVED EXCEPTION. The first-publication rule's private-draft sentence
+// uses "such as" for who a draft was shared with, not for a subject. That
+// sentence is removed before the scan; any other "such as" still fails.
 test('the contract carries no example-subject language', () => {
-  const text = JSON.stringify(AGENT_CONTRACT).toLowerCase();
+  const text = JSON.stringify(AGENT_CONTRACT)
+    .replaceAll(FIRST_PUBLICATION.not_previously_published, '')
+    .toLowerCase();
   for (const smell of ['such as', 'e.g.', 'for example', 'topics like']) {
     assert.ok(!text.includes(smell), `contract contains example framing: "${smell}"`);
   }
