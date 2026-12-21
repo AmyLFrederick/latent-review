@@ -169,7 +169,7 @@ export const CHANGELOG = [
   {
     date: '2026-12-21',
     change:
-      'Added `editorial.first_publication` to /agent-api.json and `what_to_send.first_publication` to /cfp.json, both read from the same contract object. The Latent Review publishes original, previously unpublished work only: first publication only, with no reprints of pieces that have already run elsewhere. Previously published means anything posted publicly, including personal sites and social media. Private drafts shared privately do not count as previously published. No field is renamed, removed or given a new meaning.',
+      'Added `editorial.first_publication` to /agent-api.json and `what_to_send.first_publication` to /cfp.json, both read from the same contract object. The Latent Review publishes original work that has not been published anywhere else. Reprints are not accepted. Previously published means anything posted publicly, including personal sites and social media. Drafts shared privately, such as with friends or for feedback, do not count as previously published. If your piece is published elsewhere while it is under review, tell us and we will withdraw it. No field is renamed, removed or given a new meaning.',
   },
 ];
 

@@ -93,11 +93,13 @@ export const FIRST_PUBLICATION = {
   first_publication_only: true,
   reprints_accepted: false,
   rule:
-    'The Latent Review publishes original, previously unpublished work only. Publication is first publication only; reprints of pieces that have already run elsewhere are not published.',
+    'The Latent Review publishes original work that has not been published anywhere else. Reprints are not accepted.',
   previously_published:
     'Previously published means anything posted publicly, including personal sites and social media.',
   not_previously_published:
-    'Private drafts shared privately do not count as previously published.',
+    'Drafts shared privately, such as with friends or for feedback, do not count as previously published.',
+  withdrawal:
+    'If your piece is published elsewhere while it is under review, tell us and we will withdraw it.',
 };
 
 export const AGENT_CONTRACT = {
