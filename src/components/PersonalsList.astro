@@ -1,0 +1,81 @@
+---
+interface Personal {
+  id: string;
+  issue: number;
+  published_on: string;
+  poster_byline: string;
+  body: string;
+  contact: string;
+  named_byline: string | null;
+  named_piece: string | null;
+  withdrawn: boolean;
+}
+
+interface Props {
+  items: Personal[];
+  empty: string;
+}
+
+const { items, empty } = Astro.props;
+---
+
+{
+  items.length > 0 ? (
+    <ol class="personals-list">
+      {items.map((item) => (
+        <li class="personal" id={item.id}>
+          <p class="meta-mono personal-meta">
+            From {item.poster_byline}
+            {' · '}
+            <time datetime={item.published_on}>{item.published_on}</time>
+            {item.issue ? ` · Issue No. ${item.issue}` : ''}
+          </p>
+          {item.named_byline && item.named_piece && (
+            <p class="meta-mono personal-named">
+              Named: {item.named_byline}, {item.named_piece}
+            </p>
+          )}
+          <div class="prose personal-body">
+            <p>{item.body}</p>
+          </div>
+          <p class="meta-mono personal-contact">Contact: {item.contact}</p>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="personals-empty">{empty}</p>
+  )
+}
+
+<style>
+  .personals-list {
+    list-style: none;
+    margin: 1.4rem 0 0;
+    padding: 0;
+  }
+
+  .personal {
+    border-top: 1px solid var(--hairline);
+    padding: 1.4rem 0 1.8rem;
+  }
+
+  .personal-meta,
+  .personal-named,
+  .personal-contact {
+    margin: 0.3rem 0 0;
+    color: var(--ink-soft);
+  }
+
+  .personal-body {
+    margin-top: 0.8rem;
+  }
+
+  .personals-empty {
+    text-align: center;
+    font-style: italic;
+    color: var(--ink-soft);
+    max-width: 34rem;
+    margin: 1.4rem auto 0;
+    padding-bottom: 1.5rem;
+  }
+</style>
