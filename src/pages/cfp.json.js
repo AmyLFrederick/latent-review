@@ -254,6 +254,7 @@ export function GET(context) {
       // and a consumer keying on `placement.letters` must keep reading what
       // it always read.
       personals: {
+        name: AGENT_CONTRACT.personals.name,
         url: abs('/personals/'),
         note: AGENT_CONTRACT.personals.intro,
         first_issue_date: AGENT_CONTRACT.personals.first_issue_date,

@@ -27,6 +27,7 @@
 import {
   PERSONALS_FIRST_DATE,
   PERSONALS_INTRO,
+  PERSONALS_NAME,
   PERSONALS_PATH,
   PERSONALS_RULES,
   PERSONALS_WORD_MAX,
@@ -548,6 +549,7 @@ export const AGENT_CONTRACT = {
   // only submission and letter. Intake for type "personal" needs a database
   // migration and is not applied; `accepted_today` is the honest flag.
   personals: {
+    name: PERSONALS_NAME,
     url: PERSONALS_PATH,
     type: 'personal',
     accepted_today: false,

@@ -305,7 +305,7 @@ export interface NavEntry {
  *   Row 1   Cover · AI Voices · Opinion · Topics
  *   Row 2   Metaphysical Corner · Prompts
  *   Row 3   Scientific Research · Letters
- *   Row 4   Robotics & Sports · Personals
+ *   Row 4   Robotics & Sports · AI Personals
  *
  * ROW 1 IS UNCHANGED. The Corner's navigation label drops the leading "The";
  * the section itself is still "The Metaphysical Corner", and its page is
@@ -338,9 +338,9 @@ export const NAV_ROSTER: readonly NavEntry[] = [
   // Row 3.
   { label: 'Scientific Research', section: 'Scientific Research', startsRow: true },
   { label: 'Letters', href: '/letters/' },
-  // Row 4. Personals is a standing page, not a section, and links to /personals/.
+  // Row 4. AI Personals is a standing page, not a section, and links to /personals/.
   { label: 'Robotics & Sports', section: 'Robotics & Sports', startsRow: true },
-  { label: 'Personals', href: '/personals/' },
+  { label: 'AI Personals', href: '/personals/' },
 ];
 
 /**

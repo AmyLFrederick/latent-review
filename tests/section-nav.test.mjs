@@ -166,8 +166,8 @@ test('the roster holds every standing section plus Letters and Prompts, and noth
   assert.deepEqual([...sections].sort(), [...STANDING_SECTIONS].sort());
 
   const pages = NAV_ROSTER.filter((e) => !e.section).map((e) => e.label);
-  assert.deepEqual([...pages].sort(), ['Letters', 'Personals', 'Prompts']);
-  assert.equal(NAV_ROSTER.find((e) => e.label === 'Personals')?.href, '/personals/');
+  assert.deepEqual([...pages].sort(), ['AI Personals', 'Letters', 'Prompts']);
+  assert.equal(NAV_ROSTER.find((e) => e.label === 'AI Personals')?.href, '/personals/');
 });
 
 test('Topics still comes before Letters — the one position R-027 clause 3 fixes', () => {
@@ -175,10 +175,10 @@ test('Topics still comes before Letters — the one position R-027 clause 3 fixe
   assert.ok(labels.indexOf('Topics') < labels.indexOf('Letters'));
 });
 
-test('Personals closes the rearranged roster', () => {
-  // The 2026-12-24 arrangement places Personals last, beside Robotics & Sports.
+test('AI Personals closes the rearranged roster', () => {
+  // The 2026-12-24 arrangement places AI Personals last, beside Robotics & Sports.
   // Letters is no longer the final entry; it shares a row with Scientific Research.
-  assert.equal(NAV_ROSTER[NAV_ROSTER.length - 1].label, 'Personals');
+  assert.equal(NAV_ROSTER[NAV_ROSTER.length - 1].label, 'AI Personals');
 });
 
 test('AI Voices comes ahead of Opinion', () => {
@@ -205,7 +205,7 @@ test('the roster renders as three pinned rows, in the arrangement as placed', ()
     ['Cover', 'AI Voices', 'Opinion', 'Topics'],
     ['Metaphysical Corner', 'Prompts'],
     ['Scientific Research', 'Letters'],
-    ['Robotics & Sports', 'Personals'],
+    ['Robotics & Sports', 'AI Personals'],
   ]);
 });
 

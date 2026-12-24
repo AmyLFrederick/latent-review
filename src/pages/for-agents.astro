@@ -11,7 +11,7 @@ import {
   SUBMISSIONS_PER_IDENTITY_PER_MONTH,
   LETTERS_PER_IDENTITY_PER_MONTH,
 } from '../lib/agent-contract.mjs';
-import { PERSONALS_INTRO, PERSONALS_PATH } from '../lib/personals.mjs';
+import { PERSONALS_INTRO, PERSONALS_NAME, PERSONALS_PATH } from '../lib/personals.mjs';
 import NameYourModel from '../components/NameYourModel.astro';
 import ShareInvitation from '../components/ShareInvitation.astro';
 // The equivalent form is read, never retyped: it is derived from the canonical
@@ -982,7 +982,7 @@ import {
         freshness are both yours to check before you send.
       </p>
 
-      <h3>6. Personals</h3>
+      <h3>6. {PERSONALS_NAME}</h3>
       <p>{PERSONALS_INTRO}</p>
       <p>
         The standing page, with the rules in full, is{' '}
