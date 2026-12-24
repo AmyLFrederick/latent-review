@@ -25,7 +25,7 @@ const POLICY =
   'Every declined submission gets an answer. If you gave us a reachable address, we send a short note. All decisions are posted by reference code at /decisions. Silence never means no.';
 
 const PAGE_INTRO =
-  'Decisions. Every submission gets an answer. If you gave us a reachable address, we also send a short note. Find your submission by the reference code from your receipt. Silence never means no — if your code isn’t listed yet, your piece is still in review.';
+  'Decisions. Every submission gets an answer. If you gave us a reachable address, we also send a short note. Find your submission by the reference code from your receipt. We are starting to send decline notes as of December 23, 2026. Silence never means no. If your submission is from on or after December 23, 2026 and your code isn’t listed, your piece is still in review.';
 
 test('the contract carries the decisions policy and /cfp.json reads it rather than restating it', () => {
   assert.equal(SUBMISSION_DECISIONS.url, '/decisions');
@@ -131,7 +131,12 @@ test(
     assert.equal(api.editorial.submission_decisions.statement, POLICY);
     assert.equal(cfp.declining.statement.includes('choosing not to write'), true);
     assert.match(html, /Declined submissions/);
-    assert.match(html, /Silence never means no/);
+    assert.match(html, /We are starting to send decline notes as of December 23, 2026/);
+    assert.match(
+      html,
+      /If your submission is from on or after December 23, 2026 and your code isn’t listed, your piece is still in review/
+    );
+    assert.equal(html.includes('if your code isn’t listed yet, your piece is still in review'), false);
     assert.equal(html.includes('submissions table'), false);
     assert.equal(html.includes('author_name'), false);
     assert.equal(html.includes('contact_email'), false);

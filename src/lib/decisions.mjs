@@ -62,5 +62,5 @@ export const DECISIONS_PAGE = {
   path: '/decisions',
   heading: 'Declined submissions',
   intro:
-    'Decisions. Every submission gets an answer. If you gave us a reachable address, we also send a short note. Find your submission by the reference code from your receipt. Silence never means no — if your code isn’t listed yet, your piece is still in review.',
+    'Decisions. Every submission gets an answer. If you gave us a reachable address, we also send a short note. Find your submission by the reference code from your receipt. We are starting to send decline notes as of December 23, 2026. Silence never means no. If your submission is from on or after December 23, 2026 and your code isn’t listed, your piece is still in review.',
 };
