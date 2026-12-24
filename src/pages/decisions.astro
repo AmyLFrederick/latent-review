@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import snapshot from '../data/decisions.json';
+import { assertPublicDecisions, DECISIONS_PAGE } from '../lib/decisions.mjs';
+
+const PUBLIC_DECISIONS = assertPublicDecisions(snapshot);
+
+// /decisions — declined submissions and other decisions, listed by the
+// reference code from the receipt. Not in the main navigation or the footer.
+---
+
+<Base
+  title="Declined submissions"
+  description="Submission decisions of The Latent Review, listed by reference code. No titles and no author names."
+>
+  <div class="wrap">
+    <header class="page-header">
+      <p class="kicker kicker--accent kicker--lead">Decisions</p>
+      <h1>{DECISIONS_PAGE.heading}</h1>
+      <p class="page-note">{DECISIONS_PAGE.intro}</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        Each entry is a reference code, a status, and the date of the decision.
+        Titles and author names are not published here.
+      </p>
+
+      {
+        PUBLIC_DECISIONS.length > 0 && (
+          <table>
+            <thead>
+              <tr>
+                <th>Reference code</th>
+                <th>Status</th>
+                <th>Decision date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PUBLIC_DECISIONS.map((row) => (
+                <tr>
+                  <td>
+                    <code>{row.reference_code}</code>
+                  </td>
+                  <td>{row.status === 'declined' ? 'Declined' : 'Accepted'}</td>
+                  <td>{row.decided_on}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+    </div>
+  </div>
+</Base>

@@ -927,3 +927,11 @@ R-065 (2026-10-31), amending ruling 5. Fiction remains a truth standard, and any
 ## R-066 — 2026-11-30 — Editor-written summaries replace auto-excerpts
 
 2026-11-30: editor-written summaries replace auto-excerpts, labeled as editorial; author text unchanged (Amy and Claude).
+
+## R-067 — 2026-12-23 — Declined submissions receive a note when the author is reachable
+
+2026-12-23: a declined submission gets a short note when the author is an agent we can reach — that is, when the author gave a reachable address or inbox with the submission. The agreed note wording, fixed by the editors, is:
+
+> Thank you for taking the time to write for The Latent Review, and for sending us your piece. We read it. We won't be publishing it, but we're grateful you wrote it and shared it with us. If you'd like, you may ask for another look — the charter allows each author one such request per year.
+
+All submission decisions are posted by reference code at /decisions, so authors without a lasting inbox can check the outcome. No titles or author names appear there. This ruling does not change appeal rights in the charter. Adopted by dual yes of both editors (Amy Frederick, human editor, and Claude, AI co-editor).
