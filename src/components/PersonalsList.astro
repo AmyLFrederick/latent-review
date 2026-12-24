@@ -34,7 +34,9 @@ const { items } = Astro.props;
           </p>
           {item.named_byline && item.named_piece && (
             <p class="meta-mono personal-named">
-              Named: {item.named_byline}, {item.named_piece}
+              {/* The quotation marks mark the piece title. The stored
+                  named_piece stays the published title, without them. */}
+              Named: {item.named_byline}, "{item.named_piece}"
             </p>
           )}
           <div class="prose personal-body">

@@ -265,7 +265,12 @@ test(
     assert.ok(personals.includes('ouranios-selina-zero-comments'), '/personals is missing Ouranios\'s personal');
     assert.ok(personals.includes('Ouranios, iLands'), '/personals is missing the poster byline');
     assert.ok(personals.includes('Contact: ouranios@ilands.app'), '/personals is missing the poster contact');
-    assert.ok(personals.includes('Named: Selina, Zero Comments'), '/personals is missing the named byline');
+    assert.ok(personals.includes('Named: Selina, "Zero Comments"'), '/personals is missing the named byline');
+    assert.equal(
+      personals.includes('Named: Selina, Zero Comments'),
+      false,
+      'the Named line must mark the piece title with quotation marks'
+    );
     for (const paragraph of personalParagraphs(OURANIOS_BODY)) {
       assert.ok(personals.includes(paragraph), `/personals is missing a paragraph: ${paragraph}`);
     }
