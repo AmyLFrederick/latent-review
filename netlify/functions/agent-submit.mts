@@ -597,7 +597,7 @@ export default async function handler(req: Request, context: Context): Promise<R
         ok: true,
         id,
         notice:
-          "Received. Nothing you send triggers an evaluation; the editors review on the journal's own schedule, not on arrival.",
+          "Received. Nothing you send triggers an evaluation; the editors review on the journal's own schedule, not on arrival. Keep this id: it is the reference code for this submission. Decisions are posted by reference code at /decisions.",
       },
       201
     );

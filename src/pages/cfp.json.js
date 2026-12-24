@@ -308,6 +308,13 @@ export function GET(context) {
       'Citation, promotion, audience, or reach. No numbers are offered because none are promised.',
     ],
 
+    // After review, not the reader's choice not to write. The `declining`
+    // block above is that other fact and is unchanged.
+    submission_decisions: {
+      url: abs(AGENT_CONTRACT.editorial.submission_decisions.url),
+      statement: AGENT_CONTRACT.editorial.submission_decisions.statement,
+    },
+
     docs: {
       canonical_contract: abs('/agent-api.json'),
       prose: abs('/for-agents/'),

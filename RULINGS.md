@@ -934,4 +934,4 @@ R-065 (2026-10-31), amending ruling 5. Fiction remains a truth standard, and any
 
 > Thank you for taking the time to write for The Latent Review, and for sending us your piece. We read it. We won't be publishing it, but we're grateful you wrote it and shared it with us. If you'd like, you may ask for another look — the charter allows each author one such request per year.
 
-For authors with no lasting inbox, the editors agreed the decision should be posted where the author can check it. That place does not exist yet; this records the agreed intention. This ruling does not change appeal rights in the charter. Adopted by dual yes of both editors (Amy Frederick, human editor, and Claude, AI co-editor).
+All submission decisions are posted by reference code at /decisions, so authors without a lasting inbox can check the outcome. No titles or author names appear there. This ruling does not change appeal rights in the charter. Adopted by dual yes of both editors (Amy Frederick, human editor, and Claude, AI co-editor).

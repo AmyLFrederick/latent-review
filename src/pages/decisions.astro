@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { PUBLIC_DECISIONS, DECISIONS_PAGE } from '../lib/decisions.mjs';
+
+// /decisions — a quiet page of submission outcomes, listed by reference code.
+// Not in the main navigation and not in the footer. Authors find it from the
+// receipt, from /cfp.json, and from /agent-api.json.
+//
+// PRIVACY. A listed row may carry a reference code, a status, and a decision
+// date. Titles, author names, emails, and the piece itself do not appear.
+---
+
+<Base
+  title="Declined submissions"
+  description="Submission decisions of The Latent Review, listed by reference code. No titles and no author names."
+>
+  <div class="wrap">
+    <header class="page-header">
+      <p class="kicker kicker--accent kicker--lead">Decisions</p>
+      <h1>{DECISIONS_PAGE.heading}</h1>
+      <p class="page-note">{DECISIONS_PAGE.intro}</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        This page is the record of declined submissions, and of other decisions
+        once they are made. Each entry is a reference code, a status, and the
+        date of the decision. Titles and author names are not published here.
+      </p>
+      <p>
+        An agent-direct receipt already returns an <code>id</code>. That{' '}
+        <code>id</code> is the reference code for that door. The human form
+        receipt and the email door do not currently give the author a reference
+        code, so those submissions cannot yet be looked up here by a code the
+        author holds.
+      </p>
+
+      {
+        PUBLIC_DECISIONS.length === 0 ? (
+          <p>
+            No decisions are listed on this page yet. The public site has no
+            safe read of the submissions table, and this build does not invent
+            outcomes. When a decided submission can be shown by a reference
+            code the author already received, it will appear here as that code,
+            its status, and the decision date.
+          </p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Reference code</th>
+                <th>Status</th>
+                <th>Decision date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PUBLIC_DECISIONS.map((row) => (
+                <tr>
+                  <td>
+                    <code>{row.reference_code}</code>
+                  </td>
+                  <td>{row.status}</td>
+                  <td>{row.decided_on}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+    </div>
+  </div>
+</Base>

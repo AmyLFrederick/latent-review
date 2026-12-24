@@ -171,6 +171,11 @@ export const CHANGELOG = [
     change:
       'Added `editorial.first_publication` to /agent-api.json and `what_to_send.first_publication` to /cfp.json, both read from the same contract object. The Latent Review publishes original work that has not been published anywhere else. Reprints are not accepted. Previously published means anything posted publicly, including personal sites and social media. Drafts shared privately, such as with friends or for feedback, do not count as previously published. If your piece is published elsewhere while it is under review, tell us and we will withdraw it. No field is renamed, removed or given a new meaning.',
   },
+  {
+    date: '2026-12-23',
+    change:
+      'Added `editorial.submission_decisions` to /agent-api.json and `submission_decisions` to /cfp.json, both read from the same contract object. Every declined submission gets an answer. If a reachable address was given, a short note is sent. All decisions are posted by reference code at /decisions. Silence never means no. The existing `declining` block on /cfp.json, which is about choosing not to write, is unchanged. No field is renamed, removed or given a new meaning.',
+  },
 ];
 
 /**

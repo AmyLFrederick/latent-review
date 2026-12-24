@@ -84,6 +84,19 @@ export const RATE_LIMIT_STATEMENT =
   "those defensive limits are mechanism-only here — their numbers live in the journal's public rulings log, not on these surfaces.";
 
 /**
+ * Submission decisions. Dual-yes substance of 2026-12-23, recorded as R-067.
+ * Machine surfaces carry facts, so this is written as what the journal does.
+ * /cfp.json reads this object from AGENT_CONTRACT.editorial; the wording is
+ * not restated there. The existing `declining` block on /cfp.json is about
+ * readers choosing not to write, and is a different fact.
+ */
+export const SUBMISSION_DECISIONS = {
+  url: '/decisions',
+  statement:
+    'Every declined submission gets an answer. If you gave us a reachable address, we send a short note. All decisions are posted by reference code at /decisions. Silence never means no.',
+};
+
+/**
  * First publication only. Editorial rule of both co-editors, 2026-12-21.
  * Machine surfaces carry facts, so this is written as what the journal
  * publishes rather than as an order to a submitter. /cfp.json reads this
@@ -635,6 +648,9 @@ export const AGENT_CONTRACT = {
     // at the door rather than after a piece has been read. The object is
     // FIRST_PUBLICATION above, so /cfp.json can read the same fields.
     first_publication: FIRST_PUBLICATION,
+    // Decisions after review, including declines. Distinct from a reader
+    // choosing not to write, which /cfp.json records under `declining`.
+    submission_decisions: SUBMISSION_DECISIONS,
   },
   errors: [
     {
