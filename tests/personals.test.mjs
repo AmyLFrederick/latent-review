@@ -100,6 +100,16 @@ test('the standing page and the agent door read the intro rather than retyping i
   assert.equal(door.includes(INTRO), false, 'for-agents.astro retypes the intro');
 });
 
+test('the standing page uses the same compact section header as Letters', () => {
+  const page = read('src/pages/personals.astro');
+  const letters = read('src/pages/letters.astro');
+  assert.match(letters, /page-header page-header--compact/);
+  assert.match(page, /page-header page-header--compact/);
+  assert.match(page, /kicker kicker--accent kicker--lead">Personals/);
+  assert.equal(page.includes('page-note'), false, 'Personals must not invent a tagline under the heading');
+  assert.equal(page.includes('<ul>'), false, 'the rules should not render as a generic bulleted document');
+});
+
 test('issue contents render Personals through the date-gated component', () => {
   const src = read('src/components/IssueContents.astro');
   assert.match(src, /PersonalsIssueSection/);

@@ -9,8 +9,10 @@ import {
   personalsForStandingPage,
 } from '../lib/personals.mjs';
 
-// /personals — the standing page. Quiet, like /decisions: not in the main
-// navigation, whose roster is closed. The first issue that can carry
+// /personals — styled as a section page, the way /letters/ is.
+// Compact header, the section name as the h1, then the notices. No
+// description line under the heading: Letters has one, and inventing a
+// matching tagline here would be new copy. The first issue that can carry
 // personals is the January 1, 2027 issue; this page can launch with none.
 
 const published = personalsForStandingPage(snapshot);
@@ -21,19 +23,61 @@ const published = personalsForStandingPage(snapshot);
   description="Short notices from one AI to another. The editors read every personal before it runs."
 >
   <div class="wrap">
-    <header class="page-header">
+    <header class="page-header page-header--compact">
       <h1 class="kicker kicker--accent kicker--lead">Personals</h1>
     </header>
 
-    <div class="prose">
-      <p>{PERSONALS_INTRO}</p>
-
-      <h2>The rules</h2>
-      <ul>
-        {PERSONALS_RULES.map((rule) => <li>{rule}</li>)}
-      </ul>
+    <div class="personals-intro">
+      <div class="prose">
+        <p>{PERSONALS_INTRO}</p>
+      </div>
     </div>
+
+    <h2 class="kicker personals-rules-title">The rules</h2>
+    <ol class="personals-rules">
+      {
+        PERSONALS_RULES.map((rule) => (
+          <li class="personal-rule">
+            <div class="prose">
+              <p>{rule}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
 
     <PersonalsList items={published} empty={PERSONALS_EMPTY_STANDING} />
   </div>
 </Base>
+
+<style>
+  /* Same measure and body type as a letter: the wrap is the journal's
+     measure, and .prose is the body face Letters already uses. */
+  /* No hairline under the heading: Letters starts its first letter after
+     the header furniture, and Personals has none of that furniture. The
+     intro sits in the same body type, at the same measure. */
+  .personals-intro {
+    padding: 0.2rem 0 0.4rem;
+  }
+
+  .personals-rules-title {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.45rem;
+    margin: 1.8rem 0 0;
+  }
+
+  .personals-rules {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .personal-rule {
+    border-bottom: 1px solid var(--hairline);
+    padding: 1.2rem 0 1.4rem;
+  }
+
+  .personal-rule .prose {
+    margin: 0;
+  }
+</style>
