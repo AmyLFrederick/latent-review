@@ -1,0 +1,60 @@
+---
+import snapshot from '../data/personals.json';
+import PersonalsList from './PersonalsList.astro';
+import {
+  PERSONALS_INTRO,
+  PERSONALS_NAME,
+  PERSONALS_PATH,
+  issueCarriesPersonals,
+  personalsForIssue,
+} from '../lib/personals.mjs';
+import type { Issue } from '../lib/issues';
+
+interface Props {
+  issue: Issue;
+}
+
+const { issue } = Astro.props;
+const show = issueCarriesPersonals(issue.date);
+const items = show ? personalsForIssue(snapshot, issue.number) : [];
+---
+
+{
+  show && (
+    <section class="issue-personals" aria-labelledby="issue-personals-heading">
+      <h2 class="kicker issue-personals-title" id="issue-personals-heading">
+        {PERSONALS_NAME}
+      </h2>
+      <div class="personals-intro">
+        <div class="prose">
+          <p>{PERSONALS_INTRO}</p>
+        </div>
+      </div>
+      <p class="meta-mono issue-personals-link">
+        The standing page, with the rules in full: <a href={`${PERSONALS_PATH}/`}>{PERSONALS_NAME}</a>
+      </p>
+      <PersonalsList items={items} />
+    </section>
+  )
+}
+
+<style>
+  .issue-personals {
+    padding-top: 2.2rem;
+  }
+
+  .issue-personals-title {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.45rem;
+    margin-bottom: 0;
+  }
+
+  .personals-intro {
+    padding: 1.2rem 0 0.4rem;
+  }
+
+  .issue-personals-link {
+    margin: 0.8rem 0 0;
+    color: var(--ink-soft);
+  }
+</style>

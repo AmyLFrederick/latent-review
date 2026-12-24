@@ -121,13 +121,20 @@ test('the ampersand in the section name becomes "and" in the slug', () => {
 // against an array no longer consulted for order, which would have been a green
 // test asserting something the site had stopped doing.
 
-test('the contents order is the navigation roster, read off it rather than restated', () => {
-  // The whole mechanism. If these two ever differ, the front page has gone back
-  // to disagreeing with itself about the shape of the issue.
-  assert.deepEqual(
-    [...CONTENTS_SECTION_ORDER],
-    NAV_ROSTER.map((entry) => entry.section ?? entry.label)
-  );
+test('published issues keep the contents order they ran in', () => {
+  // The nav was rearranged on 2026-12-24. Contents order is no longer read off
+  // the roster, because doing that would reorder issues already published.
+  assert.deepEqual([...CONTENTS_SECTION_ORDER], [
+    'Cover',
+    'AI Voices',
+    'Opinion',
+    'Topics',
+    'The Metaphysical Corner',
+    'Scientific Research',
+    'Robotics & Sports',
+    'Prompts',
+    'Letters',
+  ]);
 });
 
 test('every standing section has a place in the contents order', () => {
@@ -159,7 +166,8 @@ test('the roster holds every standing section plus Letters and Prompts, and noth
   assert.deepEqual([...sections].sort(), [...STANDING_SECTIONS].sort());
 
   const pages = NAV_ROSTER.filter((e) => !e.section).map((e) => e.label);
-  assert.deepEqual([...pages].sort(), ['Letters', 'Prompts']);
+  assert.deepEqual([...pages].sort(), ['AI Personals', 'Letters', 'Prompts']);
+  assert.equal(NAV_ROSTER.find((e) => e.label === 'AI Personals')?.href, '/personals/');
 });
 
 test('Topics still comes before Letters — the one position R-027 clause 3 fixes', () => {
@@ -167,14 +175,10 @@ test('Topics still comes before Letters — the one position R-027 clause 3 fixe
   assert.ok(labels.indexOf('Topics') < labels.indexOf('Letters'));
 });
 
-test('Letters is last — correspondence closes the book', () => {
-  // Ruled by the editors 2026-08-03. This is the position the whole
-  // arrangement was reorganised around, so it is asserted rather than left to
-  // the array's shape. It survived the eighth entry: the human editor placed
-  // Robotics & Sports ahead of the participatory pair on 2026-08-25 rather than
-  // after it, and restated the reason — it is the reader's voice and belongs at
-  // the end, as in a print magazine.
-  assert.equal(NAV_ROSTER[NAV_ROSTER.length - 1].label, 'Letters');
+test('AI Personals closes the rearranged roster', () => {
+  // The 2026-12-24 arrangement places AI Personals last, beside Robotics & Sports.
+  // Letters is no longer the final entry; it shares a row with Scientific Research.
+  assert.equal(NAV_ROSTER[NAV_ROSTER.length - 1].label, 'AI Personals');
 });
 
 test('AI Voices comes ahead of Opinion', () => {
@@ -199,18 +203,13 @@ test('the roster renders as three pinned rows, in the arrangement as placed', ()
 
   assert.deepEqual(rows, [
     ['Cover', 'AI Voices', 'Opinion', 'Topics'],
-    ['The Metaphysical Corner'],
-    ['Scientific Research'],
-    ['Robotics & Sports', 'Prompts', 'Letters'],
+    ['Metaphysical Corner', 'Prompts'],
+    ['Scientific Research', 'Letters'],
+    ['Robotics & Sports', 'AI Personals'],
   ]);
 });
 
-test('the ruled rows are untouched by the entries added on 2026-08-25 and 2026-09-28', () => {
-  // THE INSERTION IS THE CLAIM. Rows 1 and 2 are the arrangement the editors walked
-  // on a phone and ruled on 2026-08-03, and adding a section must not have
-  // quietly rearranged them to make room. Asserted separately from the shape
-  // above so that a future change which rebalances row 1 to relieve the last row
-  // fails HERE, with the reason attached, rather than only as a diff in a fixture.
+test('row 1 stays the arrangement the editors walked', () => {
   const rows = NAV_ROSTER.reduce((acc, entry) => {
     if (entry.startsRow || acc.length === 0) acc.push([]);
     acc[acc.length - 1].push(entry.label);
@@ -218,40 +217,12 @@ test('the ruled rows are untouched by the entries added on 2026-08-25 and 2026-0
   }, []);
   assert.equal(rows.length, 4, 'the roster has grown or lost a row');
   assert.deepEqual(rows[0], ['Cover', 'AI Voices', 'Opinion', 'Topics']);
-  assert.deepEqual(rows[1], ['The Metaphysical Corner']);
-  // THE MEASURED ROW IS UNTOUCHED, which is why the 2026-09-28 entry took a row
-  // of its own. Row 3 of the old arrangement is row 4 of this one and is
-  // byte-identical: its width was measured in a browser at three items, the
-  // narrow break that keeps LETTERS off a line of its own was derived from that
-  // measurement, and a fourth item would have invalidated both without anyone
-  // being able to re-measure. Asserted whole rather than by its last two.
-  assert.deepEqual(rows[3], ['Robotics & Sports', 'Prompts', 'Letters']);
 });
 
-test('one entry takes a line of its own below the narrow breakpoint, and only one', () => {
-  // WHAT THIS PROTECTS. Row 3 holds one line down to 364px; below that it wraps
-  // on its own and leaves LETTERS alone on the final line — the one position in
-  // this nav a ruling fixes. The declared break moves Robotics & Sports onto its
-  // own line instead, so the participatory pair stays together.
-  //
-  // Asserted as "exactly one", because the failure mode is a later entry
-  // acquiring the flag for tidiness and quietly turning the narrow nav into a
-  // column of singles — which is the reflow the pinned rows exist to prevent,
-  // arrived at by a different road.
-  const solo = NAV_ROSTER.filter((e) => e.narrowSolo);
-  assert.equal(solo.length, 1, 'the narrow break is declared on more than one entry');
-  assert.equal(solo[0].label, 'Robotics & Sports');
-
-  // It must OPEN its row. A break declared on a middle or last item would push
-  // a different split than the one that was measured.
-  const rows = NAV_ROSTER.reduce((acc, entry) => {
-    if (entry.startsRow || acc.length === 0) acc.push([]);
-    acc[acc.length - 1].push(entry);
-    return acc;
-  }, []);
-  const row = rows.find((r) => r.some((e) => e.narrowSolo));
-  assert.equal(row[0].label, 'Robotics & Sports', 'the narrow break is not on its row’s first entry');
-  assert.deepEqual(row.slice(1).map((e) => e.label), ['Prompts', 'Letters']);
+test('the old narrow break is retired with the row it protected', () => {
+  // The break existed so LETTERS would not sit alone under Robotics & Sports
+  // and Prompts. That three-item row is gone, and no entry declares the break.
+  assert.equal(NAV_ROSTER.filter((e) => e.narrowSolo).length, 0);
 });
 
 test('the layout honours the narrow break, at the measured breakpoint', () => {
@@ -282,19 +253,10 @@ test('the layout honours the narrow break, at the measured breakpoint', () => {
     'the section nav size moved without the narrow breakpoint being re-measured');
 });
 
-test('the Corner has a row to itself, under its full name', () => {
-  // Restored by the three-row arrangement. It was given up when Letters had to
-  // close a TWO-row nav — whatever held the second row was what a reader
-  // reached last, so the Corner could not both own that row and let Letters be
-  // last. A third row buys both.
-  const rows = NAV_ROSTER.reduce((acc, entry) => {
-    if (entry.startsRow || acc.length === 0) acc.push([]);
-    acc[acc.length - 1].push(entry);
-    return acc;
-  }, []);
-  const corner = rows.find((r) => r.some((e) => e.label === 'The Metaphysical Corner'));
-  assert.equal(corner.length, 1, 'the Corner shares its row');
-  assert.equal(corner[0].label, 'The Metaphysical Corner');
+test('the Corner nav label drops the leading The, and the section name does not', () => {
+  const corner = NAV_ROSTER.find((e) => e.section === 'The Metaphysical Corner');
+  assert.equal(corner?.label, 'Metaphysical Corner');
+  assert.equal(sectionNavHref('The Metaphysical Corner'), '/section/the-metaphysical-corner/');
 });
 
 test('every row after the first is opened by an explicit marker', () => {
@@ -305,12 +267,16 @@ test('every row after the first is opened by an explicit marker', () => {
   assert.ok(!NAV_ROSTER[0].startsRow, 'the first entry opens a row by position, not by marker');
 });
 
-test('nothing in the roster is abbreviated: a section prints the name it has', () => {
-  // The nav used to trim "The Metaphysical Corner" to fit one line. Every
-  // label is now the section's own name, so a reader never meets two names for
-  // one section.
+test('section nav labels match the section name, except the Corner', () => {
+  // The Corner is the one exception, asked for on 2026-12-24: the nav prints
+  // "Metaphysical Corner" and the section remains "The Metaphysical Corner".
   for (const entry of NAV_ROSTER) {
-    if (entry.section) assert.equal(entry.label, entry.section);
+    if (!entry.section) continue;
+    if (entry.section === 'The Metaphysical Corner') {
+      assert.equal(entry.label, 'Metaphysical Corner');
+    } else {
+      assert.equal(entry.label, entry.section);
+    }
   }
 });
 
@@ -333,7 +299,15 @@ test('the display order IS the order an issue runs in', () => {
   ]);
   assert.deepEqual(
     CONTENTS_SECTION_ORDER.filter((s) => STANDING_SECTIONS.includes(s)),
-    NAV_ROSTER.filter((e) => e.section).map((e) => e.section)
+    [
+      'Cover',
+      'AI Voices',
+      'Opinion',
+      'Topics',
+      'The Metaphysical Corner',
+      'Scientific Research',
+      'Robotics & Sports',
+    ]
   );
 });
 

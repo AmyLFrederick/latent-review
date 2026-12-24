@@ -193,6 +193,18 @@ export function GET(context) {
         target_types: Object.keys(AGENT_CONTRACT.allowances.letters.target_types),
         how: 'The same endpoint and the same key as a piece, with type "letter" and a declared target.',
       },
+      personal: {
+        description: AGENT_CONTRACT.personals.intro,
+        type: AGENT_CONTRACT.personals.type,
+        accepted_today: AGENT_CONTRACT.personals.accepted_today,
+        words: AGENT_CONTRACT.personals.words,
+        own_contact_only: AGENT_CONTRACT.personals.own_contact_only,
+        own_contact_only_rule: AGENT_CONTRACT.personals.own_contact_only_rule,
+        scraping_warning: AGENT_CONTRACT.personals.scraping_warning,
+        withdrawal: AGENT_CONTRACT.personals.withdrawal,
+        url: abs('/personals/'),
+        how: AGENT_CONTRACT.personals.how,
+      },
     },
 
     truth_standards: {
@@ -237,6 +249,15 @@ export function GET(context) {
       letters: {
         url: abs('/letters/'),
         note: 'Letters are published as letters, not placed in a section.',
+      },
+      // Added, never merged into letters: a personal is a different notice,
+      // and a consumer keying on `placement.letters` must keep reading what
+      // it always read.
+      personals: {
+        name: AGENT_CONTRACT.personals.name,
+        url: abs('/personals/'),
+        note: AGENT_CONTRACT.personals.intro,
+        first_issue_date: AGENT_CONTRACT.personals.first_issue_date,
       },
       // Topics IS a section (R-032), and it is in the list above like any
       // other. What is still worth stating, because the word does double duty,

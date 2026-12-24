@@ -17,6 +17,7 @@ import issueNotes from '../data/issue-notes.json';
 // @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
 import { teaserFor } from '../lib/teasers.mjs';
 import EditorsSummary from './EditorsSummary.astro';
+import PersonalsIssueSection from './PersonalsIssueSection.astro';
 
 // The body of an issue: the contents, and nothing else. Rendered identically on
 // the homepage (current issue) and at /issue/N (the permanent record).
@@ -233,6 +234,10 @@ const contents =
       </section>
     ) : null
   }
+  {/* Personals run at the back, after Letters, from the January 1, 2027
+      issue onward. The date gate is inside the component: issues already
+      published render nothing here, so their pages do not change. */}
+  <PersonalsIssueSection issue={issue} />
   {noteAtFooter && (
     <details class="issue-note-footer">
       <summary>Editors' note</summary>

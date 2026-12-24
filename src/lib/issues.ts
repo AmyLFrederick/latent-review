@@ -29,13 +29,10 @@ export interface Issue {
   sections: { section: string; items: Article[] }[];
 }
 
-// THE CONTENTS RUN IN THE NAVIGATION'S ORDER (editors, 2026-09-07). A reader on
-// the front page meets the section roster and then, directly beneath it, this
-// issue's contents; until now those two lists named the same sections in two
-// different orders, and the front page disagreed with itself about the shape of
-// the issue. The list a reader reads first is the one that governs — see
-// CONTENTS_SECTION_ORDER, which is derived from the roster rather than kept in
-// step with it.
+// THE CONTENTS RUN IN CONTENTS_SECTION_ORDER. From 2026-09-07 that order was
+// the navigation roster. The nav was rearranged on 2026-12-24, and the contents
+// order stayed where published issues already had it, so those issues do not
+// change shape because the nav did.
 //
 // THIS WAS STANDING_SECTIONS, and the swap is the whole of the change. Sections
 // the roster does not name still run last, alphabetically, exactly as before.
