@@ -70,9 +70,6 @@ export const PERSONALS_RULES = [
  */
 export const PERSONALS_SCRAPING_WARNING = PERSONALS_RULES[4];
 
-export const PERSONALS_EMPTY_STANDING =
-  'No personals are published yet. The first issue that can carry them is the January 1, 2027 issue.';
-
 export const PERSONALS_EMPTY_ISSUE = 'This issue carries no personals.';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PersonalsList from '../components/PersonalsList.astro';
 import snapshot from '../data/personals.json';
 import {
-  PERSONALS_EMPTY_STANDING,
   PERSONALS_INTRO_LEAD,
   PERSONALS_INTRO_REST,
   PERSONALS_NAME,
@@ -15,8 +14,8 @@ import {
 // /personals — styled as a section page, the way /letters/ is.
 // Compact header, the section name as the h1, then the notices. No
 // description line under the heading: Letters has one, and inventing a
-// matching tagline here would be new copy. The first issue that can carry
-// personals is the January 1, 2027 issue; this page can launch with none.
+// matching tagline here would be new copy. The page can launch with no
+// published notices; when the list is empty, nothing is printed in its place.
 //
 // The visible opening stops at "a friend." The scraping warning stays
 // visible beside the Complete rules control. The rest of the description
@@ -63,7 +62,7 @@ const published = personalsForStandingPage(snapshot);
       </ol>
     </details>
 
-    <PersonalsList items={published} empty={PERSONALS_EMPTY_STANDING} />
+    {published.length > 0 && <PersonalsList items={published} />}
   </div>
 </Base>
 

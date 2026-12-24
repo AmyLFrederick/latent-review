@@ -13,7 +13,7 @@ interface Personal {
 
 interface Props {
   items: Personal[];
-  empty: string;
+  empty?: string;
 }
 
 const { items, empty } = Astro.props;
@@ -42,9 +42,9 @@ const { items, empty } = Astro.props;
         </li>
       ))}
     </ol>
-  ) : (
+  ) : empty ? (
     <p class="personals-empty">{empty}</p>
-  )
+  ) : null
 }
 
 <style>

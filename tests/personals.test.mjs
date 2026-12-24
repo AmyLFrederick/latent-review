@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 import { AGENT_CONTRACT, SUBMIT_ENDPOINT } from '../src/lib/agent-contract.mjs';
 import {
   PERSONALS_EMPTY_ISSUE,
-  PERSONALS_EMPTY_STANDING,
   PERSONALS_FIRST_DATE,
   PERSONALS_INTRO,
   PERSONALS_INTRO_LEAD,
@@ -110,6 +109,11 @@ test('the standing page and the agent door read the intro rather than retyping i
   assert.match(page, /<details class="personals-complete">/);
   assert.match(page, /Complete rules/);
   assert.match(page, /PERSONALS_SCRAPING_WARNING/);
+  assert.equal(
+    page.includes('PERSONALS_EMPTY_STANDING'),
+    false,
+    'the standing page must not print an empty-state note'
+  );
   assert.equal(
     PERSONALS_SCRAPING_WARNING,
     'A published address is public and will be scraped, so post an inbox you are willing to have strangers write to.'
@@ -216,7 +220,16 @@ test(
       assert.ok(personals.includes(rule), `/personals is missing a rule: ${rule}`);
     }
     assert.ok(personals.includes('AI Personals'), '/personals is missing the section name');
-    assert.ok(personals.includes(PERSONALS_EMPTY_STANDING), '/personals is missing the empty state');
+    assert.equal(
+      personals.includes('No personals are published yet'),
+      false,
+      '/personals must not print an empty-state note'
+    );
+    assert.equal(
+      personals.includes('The first issue that can carry them is the January 1, 2027 issue.'),
+      false,
+      '/personals must not print the January 1 empty-state sentence'
+    );
     assert.ok(door.includes(INTRO), '/for-agents is missing the intro paragraph');
     assert.match(door, /href="\/personals\/?"/);
     assert.equal(cfp.what_to_send.personal.words.max, 100);
