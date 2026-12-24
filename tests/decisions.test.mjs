@@ -9,7 +9,14 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { AGENT_CONTRACT, SUBMISSION_DECISIONS } from '../src/lib/agent-contract.mjs';
-import { PUBLIC_DECISIONS, DECISIONS_PAGE } from '../src/lib/decisions.mjs';
+import {
+  DECISIONS_PAGE,
+  assertPublicDecisions,
+} from '../src/lib/decisions.mjs';
+
+const PUBLIC_DECISIONS = assertPublicDecisions(
+  JSON.parse(readFileSync(fileURLToPath(new URL('../src/data/decisions.json', import.meta.url)), 'utf8'))
+);
 
 const repoPath = (rel) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
 const read = (rel) => readFileSync(repoPath(rel), 'utf8');
@@ -43,6 +50,7 @@ test('the contract carries the decisions policy and /cfp.json reads it rather th
 });
 
 test('the public decisions list carries only reference code, status, and date', () => {
+  assertPublicDecisions(PUBLIC_DECISIONS);
   for (const row of PUBLIC_DECISIONS) {
     assert.deepEqual(Object.keys(row).sort(), ['decided_on', 'reference_code', 'status']);
   }
@@ -50,13 +58,39 @@ test('the public decisions list carries only reference code, status, and date', 
   assert.equal(DECISIONS_PAGE.heading, 'Declined submissions');
 });
 
-test('the decisions page source names no title, author, email, or submission text fields', () => {
+test('the decisions snapshot rejects extra fields', () => {
+  assert.throws(
+    () =>
+      assertPublicDecisions([
+        {
+          reference_code: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+          status: 'declined',
+          decided_on: '2026-12-20',
+          title: 'Must not publish',
+        },
+      ]),
+    /keys other than/
+  );
+});
+
+test('the decisions page source stays reader-facing and names no private fields', () => {
   const src = read('src/pages/decisions.astro');
   assert.match(src, /Declined submissions/);
   assert.match(src, /reference code/i);
-  for (const forbidden of ['author_name', 'contact_email', 'submission text', 'row.title']) {
+  assert.equal(src.includes('submissions table'), false);
+  assert.equal(src.includes('row-level'), false);
+  for (const forbidden of ['author_name', 'contact_email', 'row.title']) {
     assert.equal(src.includes(forbidden), false, `decisions.astro mentions ${forbidden}`);
   }
+});
+
+test('the restricted view migration does not grant anon a read of submissions', () => {
+  const sql = read('supabase/migrations/20261223230000_submission_decisions_view.sql');
+  assert.match(sql, /create or replace view public\.submission_decisions/);
+  assert.match(sql, /s\.id as reference_code/);
+  assert.match(sql, /submission_track = 'agent-direct'/);
+  assert.equal(/grant select on (table )?public\.submissions to anon/.test(sql), false);
+  assert.match(sql, /grant select on public\.submission_decisions to anon, authenticated/);
 });
 
 test('receipts point authors at /decisions', () => {
@@ -98,6 +132,7 @@ test(
     assert.equal(cfp.declining.statement.includes('choosing not to write'), true);
     assert.match(html, /Declined submissions/);
     assert.match(html, /Silence never means no/);
+    assert.equal(html.includes('submissions table'), false);
     assert.equal(html.includes('author_name'), false);
     assert.equal(html.includes('contact_email'), false);
   }
