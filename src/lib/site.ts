@@ -217,8 +217,10 @@ export function sectionUrl(section: string): string {
 }
 
 /**
- * THE NAVIGATION ROSTER, IN DISPLAY ORDER — AND, SINCE THE EDITORS' DESKTOP
- * REVIEW OF 2026-09-07, THE ORDER AN ISSUE'S CONTENTS RUN IN TOO.
+ * THE NAVIGATION ROSTER, IN DISPLAY ORDER. From 2026-09-07 until 2026-12-24
+ * this was also the order an issue's contents ran in. The nav has since been
+ * rearranged, and CONTENTS_SECTION_ORDER is pinned to the order already
+ * published issues ran in, so a nav change does not rewrite those issues.
  *
  * THE TWO USED TO PART COMPANY HERE, and the note that stood in this place
  * argued for the split: STANDING_SECTIONS was both the roster and "the order an
@@ -296,153 +298,83 @@ export interface NavEntry {
 }
 
 /**
- * THE NAVIGATION ROSTER — FOUR ROWS SINCE 2026-09-28.
+ * THE NAVIGATION ROSTER — rearranged 2026-12-24 so Personals can sit with
+ * the other sections, and so each remaining row is a pair rather than a
+ * single name on its own line.
  *
  *   Row 1   Cover · AI Voices · Opinion · Topics
- *   Row 2   The Metaphysical Corner          (alone, centred)
- *   Row 3   Scientific Research              (alone, centred)
- *   Row 4   Robotics & Sports · Prompts · Letters
+ *   Row 2   Metaphysical Corner · Prompts
+ *   Row 3   Scientific Research · Letters
+ *   Row 4   Robotics & Sports · Personals
  *
- * ROW 3 IS NEW AND EVERY OTHER ROW IS BYTE-IDENTICAL. NOTHING RULED IS SPENT:
- * rows 1 and 2 are the arrangement ruled on 2026-08-03, the Corner keeps the row
- * it holds alone, Robotics & Sports still opens the row it opened on 2026-08-25,
- * Prompts still precedes Letters, and Letters is still last — the reader's voice
- * at the end, as in a print magazine. The reasoning for taking a new row rather
- * than a seat in an existing one is on the entry itself, with what it costs.
+ * ROW 1 IS UNCHANGED. The Corner's navigation label drops the leading "The";
+ * the section itself is still "The Metaphysical Corner", and its page is
+ * still /section/the-metaphysical-corner/. The nav label is a separate field
+ * and is the only place the shorter name is printed.
  *
- * THE ROWS ARE STILL EXPLICIT, WHICH IS EASY TO MISREAD FROM THE RENDERING.
- * They are not produced by length: each row is its own <ul>, opened by an entry
- * marked `startsRow`, and `nav ul` cannot reflow an item into another list. The
- * four lines a reader sees are four decisions. Within a row the items DO wrap
- * if they outgrow the viewport, and the last row is still the row where that can
- * happen first — see the measurements recorded on the 2026-08-25 PR, which the
- * new row was placed so as not to disturb.
+ * THE ROWS ARE STILL EXPLICIT. Each row is its own <ul>, opened by an entry
+ * marked `startsRow`, and `nav ul` cannot reflow an item into another list.
+ * The narrow break that used to keep LETTERS off a line of its own belonged
+ * to the old last row, Robotics & Sports · Prompts · Letters. That row no
+ * longer exists, so the break is gone with it. Each new row is measured on a
+ * phone before this arrangement ships.
  *
- * FINAL ARRANGEMENT, ruled 2026-08-03 from the editors' phone walk. It is
- * Mustafa Emirbayer's original arrangement from his layout pass, arrived at a
- * second time from the rendering rather than from the plan — recorded because
- * the same instinct producing the same answer twice, by two routes, is worth
- * more than either instance of it.
- *
- * WHAT THE THREE ROWS BUY, each of which a two-row nav gave up something to get:
- *
- *   Letters is still last. It ends the final row, so correspondence still
- *   closes the book — the requirement the two-row version could only satisfy by
- *   putting the Corner beside it.
- *
- *   The Corner has its own centred row back, under its full name. That was the
- *   2026-08-03 design decision, given up when Letters had to close a two-row
- *   nav and now recovered without cost.
- *
- *   Prompts and Letters pair at the close. They are the two participatory
- *   sections — the question a reader may answer, and the letter a reader may
- *   send — and reading them together is the arrangement saying so.
- *
- * THE ROWS ARE PINNED, WHICH IS THE OTHER HALF OF THE RULING. Each row is its
- * own <ul>, so no width can reflow one row's items into another's. The nav's
- * previous shape was two rows on a desk and something else on a phone, which is
- * what sent the editors back to it.
- *
- * MEMBERSHIP IS NINE, AND THE ROSTER WAS REOPENED TO GET THERE. It was closed
- * at seven: R-026 clause 6 reopened it once for Prompts, R-027 clause 3 spent
- * the slot reserved for Topics, and neither was a standing permission — the
- * next addition needed its own ruling, and Robotics & Sports arrived with one
- * (2026-08-25). Nor was that one; Scientific Research arrives with its own
- * (2026-09-28), and the tenth will need the same thing the ninth did. R-027
- * clause 3's one positional requirement, Topics before Letters, holds and is
- * asserted in the suite.
- *
- * THIS IS ALSO AN ISSUE'S ORDER NOW (editors, 2026-09-07). A change to this
- * list is a change to the order every issue's contents run in — including
- * issues already published, since an issue's shape is derived and never stored.
- * See CONTENTS_SECTION_ORDER below, and read this row layout as carrying that
- * consequence: a section moved to fix a line break in the nav moves in the
- * contents too.
+ * THIS LIST NO LONGER SETS AN ISSUE'S CONTENTS ORDER. From 2026-09-07 until
+ * this change, CONTENTS_SECTION_ORDER was read off the roster, so moving a
+ * nav entry moved that section in every issue, including issues already
+ * published. Rearranging the nav must not rewrite those issues. The contents
+ * order is therefore pinned below to the order issues already ran in.
  */
 export const NAV_ROSTER: readonly NavEntry[] = [
-  // Row 1.
+  // Row 1 — unchanged.
   { label: 'Cover', section: 'Cover' },
-  // AI Voices ahead of Opinion, ruled by the editors 2026-08-03.
   { label: 'AI Voices', section: 'AI Voices' },
   { label: 'Opinion', section: 'Opinion' },
   { label: 'Topics', section: 'Topics' },
-  // Row 2 — alone, centred, under the name the section actually has.
-  { label: 'The Metaphysical Corner', section: 'The Metaphysical Corner', startsRow: true },
-  // Row 3 — Scientific Research, placed immediately after the Corner by the
-  // editors (2026-09-28) and given a row of its own rather than a seat in an
-  // existing one.
-  //
-  // A ROW OF ITS OWN IS THE CAUTIOUS READING OF "AFTER THE CORNER", and the
-  // flat ordering does not settle it — exactly the question the 2026-08-25
-  // entry below had to answer for itself. Two arrangements satisfy the
-  // instruction and each spends something:
-  //
-  //   Joining row 2, beside the Corner, takes away the row the Corner holds
-  //   alone. That was ruled on 2026-08-03, given up once, and bought back by a
-  //   third row; it is not available.
-  //
-  //   Opening the row below — ahead of Robotics & Sports, Prompts and Letters —
-  //   would put FOUR items on the row that is already the longest, and that row
-  //   is the one whose width is measured. It holds one line down to 380px at
-  //   0.78rem with three items; a fourth has not been measured in a browser and
-  //   could not be tonight. The narrow break that keeps LETTERS off a line of
-  //   its own is declared on exactly one entry and is asserted as exactly one,
-  //   so the arrangement has no second lever to pull if the row overflows.
-  //
-  // So the new row is taken instead: every measured row stays byte-identical,
-  // the Corner keeps its row, Prompts still precedes Letters, and Letters is
-  // still last. THE COST IS A FOURTH LINE IN THE NAV, and two single-item rows
-  // now sit one above the other. That is a layout the editors have not walked,
-  // and it is flagged on the PR as theirs to confirm or move.
-  { label: 'Scientific Research', section: 'Scientific Research', startsRow: true },
-  // Row 4 — the 2026-08-25 section opens it, then the two participatory sections close
-  // the nav. Placed here by the human editor on 2026-08-25: after the Corner,
-  // before Prompts.
-  //
-  // OPENING ROW 3 RATHER THAN JOINING ROW 2, which is the one thing the editor's
-  // flat ordering does not settle. "After the Corner and before Prompts" is
-  // satisfied either way, and putting it beside the Corner would take away the
-  // row the Corner holds alone — ruled 2026-08-03, and given up once already
-  // before a third row bought it back. So the order is honoured at the head of
-  // this row instead, and nothing ruled is spent.
-  { label: 'Robotics & Sports', section: 'Robotics & Sports', startsRow: true, narrowSolo: true },
+  // Row 2. The nav label is shorter than the section name; the section, the
+  // URL, and every heading outside this roster keep "The Metaphysical Corner".
+  { label: 'Metaphysical Corner', section: 'The Metaphysical Corner', startsRow: true },
   { label: 'Prompts', href: '/prompts/' },
-  // Last, and last on purpose: correspondence closes the book. It is the
-  // reader's voice and it belongs at the end, as in a print magazine.
+  // Row 3.
+  { label: 'Scientific Research', section: 'Scientific Research', startsRow: true },
   { label: 'Letters', href: '/letters/' },
+  // Row 4. Personals is a standing page, not a section, and links to /personals/.
+  { label: 'Robotics & Sports', section: 'Robotics & Sports', startsRow: true },
+  { label: 'Personals', href: '/personals/' },
 ];
 
 /**
- * THE ORDER AN ISSUE'S CONTENTS RUN IN — derived from the nav roster above,
- * never typed out beside it (editors, 2026-09-07).
+ * THE ORDER AN ISSUE'S CONTENTS RUN IN.
  *
- * WHY IT IS DERIVED RATHER THAN DECLARED. The whole of the editors' instruction
- * is that these two orders agree, and two lists that agree today are two lists
- * that disagree the first time one of them is edited. There is no arrangement
- * of the nav that this list can fail to match, because it is that arrangement
- * read off the roster.
+ * Until 2026-12-24 this list was derived from the nav roster, so the front
+ * page and the nav named the same sections in the same order. The nav has
+ * now been rearranged, and deriving the contents from it would reorder
+ * issues already published. Those issues keep the order they ran in:
  *
- * `section ?? label`, AND THE FALLBACK IS DOING REAL WORK. Prompts is a section
- * (R-026) that keeps a page of its own at /prompts/, so its roster entry carries
- * an `href` rather than a `section` — see SECTION_PAGE_OVERRIDES. Its label is
- * its section name, which the suite asserts for every entry that has both, so
- * the label is a sound name for the section here. Letters is the same case: a
- * letter is filed as a piece with `section: 'Letters'` (R-007's floating
- * section), so an issue that carries letters lists them last, as the roster
- * does.
+ *   Cover · AI Voices · Opinion · Topics · The Metaphysical Corner ·
+ *   Scientific Research · Robotics & Sports · Prompts · Letters
+ *
+ * Personals is not in this list. A personal is not filed as a piece with a
+ * section name; from the January 1, 2027 issue it runs as its own block at
+ * the back of the issue, after the contents.
  *
  * COVER IS IN THIS LIST AND IS NOT AN ORDINARY MEMBER OF IT. An issue's cover
  * runs first by the Charter, and it is lifted out of the section grouping before
- * this order is applied (see groupSections in ./issues). It stays here so that
- * this list is the roster's order and nothing else — a list with a hole in it
- * invites the question of what else was left out.
+ * this order is applied (see groupSections in ./issues).
  *
- * A SECTION THAT IS NOT ON THE ROSTER runs after everything here, alphabetically,
- * exactly as it did when this order came from STANDING_SECTIONS.
+ * A SECTION THAT IS NOT IN THIS LIST runs after everything here, alphabetically.
  */
-export const CONTENTS_SECTION_ORDER: readonly string[] = NAV_ROSTER.map(
-  (entry) => entry.section ?? entry.label
-);
+export const CONTENTS_SECTION_ORDER: readonly string[] = [
+  'Cover',
+  'AI Voices',
+  'Opinion',
+  'Topics',
+  'The Metaphysical Corner',
+  'Scientific Research',
+  'Robotics & Sports',
+  'Prompts',
+  'Letters',
+];
 
 export const SECTION_DESCRIPTIONS: Record<string, string> = {
   Cover: 'The piece both editors deem most important in this issue.',
