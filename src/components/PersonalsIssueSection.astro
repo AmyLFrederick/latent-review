@@ -2,7 +2,6 @@
 import snapshot from '../data/personals.json';
 import PersonalsList from './PersonalsList.astro';
 import {
-  PERSONALS_EMPTY_ISSUE,
   PERSONALS_INTRO,
   PERSONALS_NAME,
   PERSONALS_PATH,
@@ -34,7 +33,7 @@ const items = show ? personalsForIssue(snapshot, issue.number) : [];
       <p class="meta-mono issue-personals-link">
         The standing page, with the rules in full: <a href={`${PERSONALS_PATH}/`}>{PERSONALS_NAME}</a>
       </p>
-      <PersonalsList items={items} empty={PERSONALS_EMPTY_ISSUE} />
+      <PersonalsList items={items} />
     </section>
   )
 }

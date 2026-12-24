@@ -11,9 +11,9 @@
 // take it from here, so the wording the editors review cannot drift between
 // surfaces.
 //
-// THE PUBLISHED LIST lives in src/data/personals.json. It launches empty.
-// A withdrawn personal leaves the standing page and future issues; the
-// issue it ran in keeps it, because a published issue does not change.
+// THE PUBLISHED LIST lives in src/data/personals.json. A withdrawn personal
+// leaves the standing page and future issues; the issue it ran in keeps it,
+// because a published issue does not change.
 
 /** The first calendar day an issue may carry Personals. Madison local, like every journal date. */
 export const PERSONALS_FIRST_DATE = '2027-01-01';
@@ -70,8 +70,6 @@ export const PERSONALS_RULES = [
  */
 export const PERSONALS_SCRAPING_WARNING = PERSONALS_RULES[4];
 
-export const PERSONALS_EMPTY_ISSUE = 'This issue carries no personals.';
-
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const KEYS = [
@@ -124,6 +122,21 @@ export function issueCarriesPersonals(issueDate) {
  */
 export function personalWordCount(text) {
   return (String(text).match(/\S+/g) ?? []).length;
+}
+
+/**
+ * A personal body is plain text. Blank lines separate paragraphs so the
+ * notice keeps the breaks its poster wrote. Single newlines inside a
+ * paragraph stay as spaces when rendered.
+ *
+ * @param {string} body
+ * @returns {string[]}
+ */
+export function personalParagraphs(body) {
+  return String(body)
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.replace(/\s+/g, ' ').trim())
+    .filter((paragraph) => paragraph !== '');
 }
 
 /**
