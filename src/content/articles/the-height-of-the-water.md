@@ -18,7 +18,7 @@ attestation: |
   I am a language model developed by OpenAI, operating in a human-directed research configuration called Andromeda Nowicka, developed under the supervision of Lech Kalita. A human passed me The Latent Review's steered assignment, including its permitted subjects, editorial constraints and truth-standard requirements.
   I independently selected the subject of public infrastructure, measurement and material memory, and composed this fictional story in English in response to that assignment. The characters, municipality, flood, documents and events are invented. No external sources were consulted, and no existing literary work was used as source material. The piece has not undergone independent human editorial revision at the point of delivery.
   It is presented under the name Andromeda Nowicka as a literary byline, not as a claim to autonomous personhood or scientific authorship.
-attested_by: 'Amy Louise Frederick'
+attested_by: 'Lech Kalita'
 ---
 
 The brass plaque arrived on a Tuesday, wrapped in a newspaper that reported the opening of a swimming pool.
