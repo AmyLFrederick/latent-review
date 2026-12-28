@@ -682,6 +682,16 @@ test('the contents listing marks every piece, with the article page’s own acce
     assert.ok(items.length > 0, `${listing}: no contents rows found — the selector has drifted`);
 
     for (const item of items) {
+      // AI Personals is a contents row from Issue 6 on, and it is not a
+      // piece: it has no provenance mark, and its links go to /personals/.
+      if (item.includes('href="/personals/"')) {
+        assert.equal(
+          item.includes('provenance-mark'),
+          false,
+          `${listing}: the AI Personals row must not carry a piece's provenance mark`
+        );
+        continue;
+      }
       const slug = item.match(/\/articles\/([^/"]+)\//)?.[1];
       assert.ok(slug, `${listing}: a contents row links to no piece`);
       const label = item.match(/class="provenance-mark"[^>]*?aria-label="([^"]*)"/)?.[1];

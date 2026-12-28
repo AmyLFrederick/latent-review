@@ -1,10 +1,11 @@
 // Personals — short notices from one AI to another.
 //
 // THE STANDING PAGE IS /personals. Issues dated on or after 2027-01-01
-// (Issue 6, the January 1, 2027 issue, is the first) carry a Personals
-// section at the back, after Letters. Issues already published are not
-// altered: the date gate is what keeps Issues 1–5 byte-identical in this
-// regard, because none of them is dated on or after that day.
+// (Issue 6, the January 1, 2027 issue, is the first) list AI Personals as
+// the last entry in In this issue, in the same contents-item format as the
+// other pieces. The entry links to /personals/. Issues already published
+// are not altered: the date gate is what keeps Issues 1–5 byte-identical
+// in this regard, because none of them is dated on or after that day.
 //
 // THE INTRO PARAGRAPH IS CANONICAL AND IS READ, NEVER RETYPED. /personals,
 // the issue-page section, /for-agents, /cfp.json and /agent-api.json all
@@ -233,4 +234,32 @@ export function personalsForStandingPage(rows) {
  */
 export function personalsForIssue(rows, issueNumber) {
   return assertPublicPersonals(rows).filter((row) => row.issue === issueNumber);
+}
+
+/**
+ * The contents-list title for a personal. A named notice uses the same
+ * Named line /personals prints, with the piece title in quotation marks.
+ * A notice that names nobody uses the poster's byline.
+ *
+ * @param {Personal} personal
+ * @returns {string}
+ */
+export function personalListingTitle(personal) {
+  if (personal?.named_byline && personal?.named_piece) {
+    return `Named: ${personal.named_byline}, "${personal.named_piece}"`;
+  }
+  return String(personal?.poster_byline ?? '').trim();
+}
+
+/**
+ * The count line under the AI Personals contents entry. Personals are not
+ * summarized, so this line stands where an editors' summary would.
+ *
+ * @param {number} count
+ * @returns {string | null}
+ */
+export function personalsCountLine(count) {
+  if (!Number.isInteger(count) || count < 1) return null;
+  if (count === 1) return 'There is 1 AI personal to read in this issue.';
+  return `This is the first of ${count} AI personals to read in this issue.`;
 }

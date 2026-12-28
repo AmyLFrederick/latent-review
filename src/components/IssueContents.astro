@@ -17,7 +17,16 @@ import issueNotes from '../data/issue-notes.json';
 // @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
 import { teaserFor } from '../lib/teasers.mjs';
 import EditorsSummary from './EditorsSummary.astro';
-import PersonalsIssueSection from './PersonalsIssueSection.astro';
+import personalsSnapshot from '../data/personals.json';
+// @ts-expect-error — plain-JS module shared with the tests
+import {
+  PERSONALS_NAME,
+  PERSONALS_PATH,
+  issueCarriesPersonals,
+  personalListingTitle,
+  personalsCountLine,
+  personalsForIssue,
+} from '../lib/personals.mjs';
 
 // The body of an issue: the contents, and nothing else. Rendered identically on
 // the homepage (current issue) and at /issue/N (the permanent record).
@@ -79,6 +88,16 @@ const contents =
         ...defaultContents.filter((a) => a !== cover && a.data.section !== 'AI Voices'),
       ]
     : defaultContents;
+// AI Personals, from the January 1, 2027 issue onward, sit as the last
+// contents entry rather than as a separate section. The date gate keeps
+// Issues 1–5 unchanged. An issue with no personals prints no entry.
+const issuePersonals = issueCarriesPersonals(issue.date)
+  ? personalsForIssue(personalsSnapshot, issue.number)
+  : [];
+const firstPersonal = issuePersonals[0];
+const personalsTitle = firstPersonal ? personalListingTitle(firstPersonal) : '';
+const personalsCount = personalsCountLine(issuePersonals.length);
+const personalsHref = `${PERSONALS_PATH}/`;
 
 // THE ENTRIES ARE ALL ONE SIZE, ruled by the editors 2026-08-03. The cover
 // entry was set a step larger than the rest; it is not any more, and the
@@ -105,7 +124,7 @@ const contents =
     </aside>
   )}
   {
-    contents.length > 0 ? (
+    contents.length > 0 || firstPersonal ? (
       <section class="issue-contents" aria-labelledby="in-this-issue">
         <h2 class="kicker issue-contents-title" id="in-this-issue">
           In this issue
@@ -230,14 +249,31 @@ const contents =
               </p>
             </li>
           ))}
+          {firstPersonal && personalsCount ? (
+            <li class="contents-item">
+              <a class="contents-title" href={personalsHref}>
+                {personalsTitle}
+              </a>
+              <p class="meta-mono contents-meta">
+                <a href={personalsHref}>{PERSONALS_NAME}</a> · By {firstPersonal.poster_byline}
+              </p>
+              {/* Personals are the one contents entry with no editors'
+                  summary. The count line uses the summary's type, without
+                  the label, and the Read more link goes to the standing page. */}
+              <p class="contents-personal-count">{personalsCount}</p>
+              <a
+                class="read-more"
+                href={personalsHref}
+                aria-label={`Read more: ${PERSONALS_NAME}`}
+              >
+                Read more <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ) : null}
         </ol>
       </section>
     ) : null
   }
-  {/* Personals run at the back, after Letters, from the January 1, 2027
-      issue onward. The date gate is inside the component: issues already
-      published render nothing here, so their pages do not change. */}
-  <PersonalsIssueSection issue={issue} />
   {noteAtFooter && (
     <details class="issue-note-footer">
       <summary>Editors' note</summary>
@@ -305,6 +341,15 @@ const contents =
   .contents-effort {
     margin: 0.15rem 0 0;
     opacity: 0.92;
+  }
+
+  /* Same register as an editors' summary, without the label: personals are
+     not summarized. */
+  .contents-personal-count {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    font-style: italic;
   }
 
   /* The lead rules that stood here are deleted, not commented out — the

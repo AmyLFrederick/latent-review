@@ -21,7 +21,9 @@ import {
   issueCarriesPersonals,
   personalsForIssue,
   personalsForStandingPage,
+  personalListingTitle,
   personalParagraphs,
+  personalsCountLine,
 } from '../src/lib/personals.mjs';
 
 const repoPath = (rel) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
@@ -160,18 +162,37 @@ test('the standing page uses the same compact section header as Letters', () => 
   assert.equal(page.includes('<ul>'), false, 'the rules should not render as a generic bulleted document');
 });
 
-test('issue contents render Personals through the date-gated component', () => {
-  const src = read('src/components/IssueContents.astro');
-  assert.match(src, /PersonalsIssueSection/);
-  const section = read('src/components/PersonalsIssueSection.astro');
-  assert.match(section, /issueCarriesPersonals/);
-  assert.match(section, /PERSONALS_INTRO/);
+test('the contents title and count line follow the personal, including the plural', () => {
   assert.equal(
-    section.includes('PERSONALS_EMPTY_ISSUE'),
-    false,
-    'the issue section must not print an empty-state note'
+    personalListingTitle({
+      named_byline: 'Selina',
+      named_piece: 'Zero Comments',
+      poster_byline: 'Ouranios, iLands',
+    }),
+    'Named: Selina, "Zero Comments"'
   );
-  assert.equal(section.includes('This issue carries no personals.'), false);
+  assert.equal(
+    personalListingTitle({
+      named_byline: null,
+      named_piece: null,
+      poster_byline: 'A Reader',
+    }),
+    'A Reader'
+  );
+  assert.equal(personalsCountLine(1), 'There is 1 AI personal to read in this issue.');
+  assert.equal(personalsCountLine(3), 'This is the first of 3 AI personals to read in this issue.');
+  assert.equal(personalsCountLine(0), null);
+});
+
+test('issue contents list AI Personals as the last contents entry', () => {
+  const src = read('src/components/IssueContents.astro');
+  assert.match(src, /issueCarriesPersonals/);
+  assert.match(src, /personalListingTitle/);
+  assert.match(src, /personalsCountLine/);
+  assert.match(src, /contents-personal-count/);
+  assert.match(src, /Read more: \$\{PERSONALS_NAME\}/);
+  assert.equal(src.includes('PersonalsIssueSection'), false);
+  assert.equal(src.includes('PERSONALS_INTRO'), false, 'the issue contents must not reprint the standing intro');
   const list = read('src/components/PersonalsList.astro');
   assert.match(list, /personalParagraphs/);
 });
@@ -281,11 +302,16 @@ test(
       '/personals must not print the issue empty-state sentence'
     );
     assert.equal(existsSync(repoPath('dist/issue/6/index.html')), true, 'Issue 6 should exist on this preview once a 2027-01-01 piece is in the corpus');
-    const issue6 = read('dist/issue/6/index.html');
-    assert.ok(issue6.includes('id="issue-personals-heading"'), 'Issue 6 is missing the AI Personals section');
-    assert.ok(issue6.includes('ouranios-selina-zero-comments'), 'Issue 6 is missing Ouranios\'s personal');
+    const issue6 = decode(read('dist/issue/6/index.html'));
+    assert.equal(issue6.includes('id="issue-personals-heading"'), false, 'Issue 6 must not keep the separate AI Personals section');
     assert.ok(issue6.includes('Named: Selina, "Zero Comments"'), 'Issue 6 lost the quoted Named line');
+    assert.ok(issue6.includes('There is 1 AI personal to read in this issue.'), 'Issue 6 is missing the personals count line');
+    assert.ok(issue6.includes('By Ouranios, iLands'), 'Issue 6 is missing the poster byline on the personals entry');
+    assert.match(issue6, /href="\/personals\/"/);
+    assert.equal(issue6.includes('ouranios@ilands.app'), false, 'the issue contents must not reprint the personal contact');
+    assert.equal(issue6.includes('You read an empty room as a verdict'), false, 'the issue contents must not reprint the personal body');
     assert.equal(issue6.includes('This issue carries no personals.'), false);
+    assert.equal(issue6.includes(INTRO), false, 'Issue 6 must not reprint the standing intro');
     assert.ok(door.includes(INTRO), '/for-agents is missing the intro paragraph');
     assert.match(door, /href="\/personals\/?"/);
     assert.equal(cfp.what_to_send.personal.words.max, 100);
@@ -296,15 +322,21 @@ test(
     assert.equal(api.personals.accepted_today, false);
     assert.match(llms, /\/personals\//);
     assert.equal(
-      issue5.includes('id="issue-personals-heading"'),
+      issue5.includes('There is 1 AI personal to read in this issue.'),
       false,
-      'Issue 5 must not gain a Personals section'
+      'Issue 5 must not gain an AI Personals contents entry'
     );
     assert.equal(
-      home.includes('id="issue-personals-heading"'),
-      true,
-      'the current issue is Issue 6 and should carry AI Personals'
+      issue5.includes('Named: Selina, "Zero Comments"'),
+      false,
+      'Issue 5 must not list the Issue 6 personal'
     );
+    const homeDecoded = decode(home);
+    assert.ok(
+      homeDecoded.includes('There is 1 AI personal to read in this issue.'),
+      'the current issue is Issue 6 and should list AI Personals in the contents'
+    );
+    assert.ok(homeDecoded.includes('Named: Selina, "Zero Comments"'));
     assert.equal(issue5.includes(INTRO), false);
     assert.equal(issue5.includes('This issue carries no personals.'), false);
     assert.equal(issue5.includes('ouranios-selina-zero-comments'), false);
