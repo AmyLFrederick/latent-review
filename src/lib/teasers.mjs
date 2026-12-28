@@ -21,11 +21,13 @@ import { fileURLToPath } from 'node:url';
 import issue3Teasers from '../../docs/digests/issue-3-teasers.json' with { type: 'json' };
 import issue4Teasers from '../../docs/digests/issue-4-teasers.json' with { type: 'json' };
 import issue5Teasers from '../../docs/digests/issue-5-teasers.json' with { type: 'json' };
+import issue6Teasers from '../../docs/digests/issue-6-teasers.json' with { type: 'json' };
 
 const BUNDLED_MANIFESTS = [
   ['issue-3-teasers.json', issue3Teasers],
   ['issue-4-teasers.json', issue4Teasers],
   ['issue-5-teasers.json', issue5Teasers],
+  ['issue-6-teasers.json', issue6Teasers],
 ];
 
 function digestsDir() {

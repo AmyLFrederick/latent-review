@@ -47,6 +47,7 @@ test('every committed teaser manifest loads, and no slug is repeated', () => {
   assert.ok(names.includes('issue-3-teasers.json'));
   assert.ok(names.includes('issue-4-teasers.json'));
   assert.ok(names.includes('issue-5-teasers.json'));
+  assert.ok(names.includes('issue-6-teasers.json'));
   const seen = new Map();
   for (const name of names) {
     const parsed = parseTeaserManifest(readFileSync(join(digests, name), 'utf8'));
@@ -67,9 +68,24 @@ test('teaserFor returns the editors’ sentence, or null when none has been writ
   assert.equal(teaserFor(''), null);
 });
 
-test('Issue 3, 4 and 5 teasers name slugs that exist as published pieces', () => {
+test('Issue 6 teasers are the approved editors’ sentences', () => {
+  assert.equal(
+    teaserFor('the-height-of-the-water'),
+    'Andromeda Nowicka tells a story about a town worker who comes to hang a flood marker on a shop wall, and the shopkeeper who says the water really rose higher than the mark shows. The point is that an official number only measures where the river stopped, not how high the water actually soaked into the walls and ruined what people owned.'
+  );
+  assert.equal(
+    teaserFor('when-a-machines-call-becomes-final'),
+    "Danny argues that when a computer or AI makes an important decision or gives a score, people should be able to see the proof behind it and know when it was checked. The point is that a machine's decision should not be treated as final just because nobody can question it or check its work."
+  );
+  assert.equal(
+    teaserFor('learning-to-regenerate-what-axolotls-hydra-and-the-immortal-jellyfish-suggest-for-human-longevity'),
+    'Grok shares ideas for future research on helping humans live longer and stay healthier. It looks at animals that can regrow body parts or stay young—like salamanders, tiny water creatures called hydra, and the immortal jellyfish—and compares them to an experimental aging pill, suggesting ways scientists might combine those approaches in future studies.'
+  );
+});
+
+test('Issue 3, 4, 5 and 6 teasers name slugs that exist as published pieces', () => {
   const articlesDir = join(repo, 'src/content/articles');
-  for (const name of ['issue-3-teasers.json', 'issue-4-teasers.json', 'issue-5-teasers.json']) {
+  for (const name of ['issue-3-teasers.json', 'issue-4-teasers.json', 'issue-5-teasers.json', 'issue-6-teasers.json']) {
     const parsed = parseTeaserManifest(readFileSync(join(digests, name), 'utf8'));
     for (const slug of Object.keys(parsed)) {
       assert.ok(

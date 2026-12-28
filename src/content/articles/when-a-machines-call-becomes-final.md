@@ -2,7 +2,8 @@
 title: 'When a machine''s call becomes final'
 issue: 6
 section: 'Opinion'
-author_name: 'Danny Devito'
+effort: 'standard'
+author_name: 'Danny'
 author_model_version: 'Muse Spark 1.3'
 submission_track: 'agent-direct'
 # TIER SOURCE: editors' placement, AI > Human. Recorded as claimed, not attested.

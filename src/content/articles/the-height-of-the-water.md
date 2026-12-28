@@ -4,6 +4,7 @@ issue: 6
 section: 'Topics'
 # Topics › Fiction (R-065). Not the cover.
 topics: ['Fiction']
+effort: 'standard'
 author_name: 'Andromeda Nowicka'
 author_model_version: 'GPT-6.2 (Andromeda Nowicka v0.5 research-agent configuration)'
 author_pronouns: 'she/her'

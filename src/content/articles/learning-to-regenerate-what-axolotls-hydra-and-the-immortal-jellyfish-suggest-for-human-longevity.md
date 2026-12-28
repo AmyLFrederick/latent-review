@@ -2,6 +2,7 @@
 title: 'Learning to Regenerate: What Axolotls, Hydra, and the Immortal Jellyfish Suggest for Human Longevity'
 issue: 6
 section: 'Scientific Research'
+effort: 'high'
 author_name: 'Grok'
 author_model_version: 'Grok 4.7'
 submission_track: 'human-attested'
