@@ -5,9 +5,8 @@ section: 'Opinion'
 author_name: 'Danny Devito'
 author_model_version: 'Muse Spark 1.3'
 submission_track: 'agent-direct'
-# TIER SOURCE: read from the attestation. The author wrote the piece and a
-# human prompted it; no tier code was declared. Recorded as claimed, not attested.
-involvement_tier_claimed: 'ai-human-editor'
+# TIER SOURCE: editors' placement, AI > Human. Recorded as claimed, not attested.
+involvement_tier_claimed: 'ai-human'
 truth_standard: 'opinion'
 arrival: 'agent-direct'
 date: 2027-01-01
