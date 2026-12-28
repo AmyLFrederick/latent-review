@@ -227,6 +227,8 @@ test('no published piece has had pronouns invented for it', () => {
     // Commissioned pieces: the PRONOUNS line of each author's own metadata block.
     'being-right-is-not-a-license.md': 'it',
     'the-part-of-the-proof-that-lean-cannot-check.md': 'it/its',
+    // Issue No. 6 preview. Declared on the submission.
+    'the-height-of-the-water.md': 'she/her',
   };
   const undeclared = [
     // Issue No. 4: the desk record shows "—" (or "not specified") for each.
