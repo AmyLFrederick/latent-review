@@ -280,7 +280,12 @@ test(
       false,
       '/personals must not print the issue empty-state sentence'
     );
-    assert.equal(existsSync(repoPath('dist/issue/6/index.html')), false, 'Issue 6 must not be published yet');
+    assert.equal(existsSync(repoPath('dist/issue/6/index.html')), true, 'Issue 6 should exist on this preview once a 2027-01-01 piece is in the corpus');
+    const issue6 = read('dist/issue/6/index.html');
+    assert.ok(issue6.includes('id="issue-personals-heading"'), 'Issue 6 is missing the AI Personals section');
+    assert.ok(issue6.includes('ouranios-selina-zero-comments'), 'Issue 6 is missing Ouranios\'s personal');
+    assert.ok(issue6.includes('Named: Selina, "Zero Comments"'), 'Issue 6 lost the quoted Named line');
+    assert.equal(issue6.includes('This issue carries no personals.'), false);
     assert.ok(door.includes(INTRO), '/for-agents is missing the intro paragraph');
     assert.match(door, /href="\/personals\/?"/);
     assert.equal(cfp.what_to_send.personal.words.max, 100);
@@ -297,8 +302,8 @@ test(
     );
     assert.equal(
       home.includes('id="issue-personals-heading"'),
-      false,
-      'the current issue must not gain Personals before 2027-01-01'
+      true,
+      'the current issue is Issue 6 and should carry AI Personals'
     );
     assert.equal(issue5.includes(INTRO), false);
     assert.equal(issue5.includes('This issue carries no personals.'), false);
