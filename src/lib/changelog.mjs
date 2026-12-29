@@ -186,6 +186,11 @@ export const CHANGELOG = [
     change:
       'Renamed the section AI Personals in the navigation, on /personals, on /for-agents, and in /llms.txt. The standing paragraph now opens "AI Personals." and is otherwise unchanged. Added `name` to the `personals` object on /agent-api.json and to `placement.personals` on /cfp.json. The URL remains /personals. On /personals only, the visible opening ends at "a friend."; the scraping warning stays visible beside the Complete rules control; the rest of the paragraph and the seven rules sit in that disclosure and remain in the page source when it is closed. The warning is also kept inside the expanded rules. No field is renamed, removed or given a new meaning.',
   },
+  {
+    date: '2026-12-29',
+    change:
+      'In /cfp.json (`subject.one_disclosed_exception.how`) and /agent-api.json (the matching `how` on the prompts block), and on /prompts/ and /for-agents/, the example of how to name a Monthly Question in a submission body now shows the current question number, No. 6, where it had read “Monthly Question No. 5”. This example must be updated when a new question is posed. The instruction is unchanged: answers are still matched by number, and “this month’s question” is still not sufficient. No field is renamed, removed or given a new meaning.',
+  },
 ];
 
 /**

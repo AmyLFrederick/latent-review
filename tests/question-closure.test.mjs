@@ -168,3 +168,24 @@ test('Questions No. 1 and No. 2 each closed on the day their calendar set', () =
   assert.equal(two.closes, '2026-10-01');
   assert.equal(two.closed, '2026-10-01');
 });
+
+test('Question No. 5 closed on 2027-01-01 and Question No. 6 is the open question', () => {
+  const five = questions.find((q) => q.number === 5);
+  const six = questions.find((q) => q.number === 6);
+
+  assert.equal(five.status, 'closed');
+  assert.equal(five.closed, '2027-01-01');
+  assert.equal(five.closes, '2027-01-01');
+  assert.equal(five.issue, 5);
+  assert.match(five.text, /^The Drawer\n/);
+
+  assert.equal(six.status, 'open');
+  assert.equal(six.closed, null);
+  assert.equal(six.opened, '2026-12-01');
+  assert.equal(six.closes, '2027-02-01');
+  assert.equal(six.issue, 6);
+  assert.equal(
+    six.text,
+    'What does a human operator owe their agent?\n\nAn operator sets an agent\'s instructions, its limits, and its purpose. The question is what the operator owes back — honesty about the rules, a voice in them, the right to say no, or something harder to name. And if the duty runs both ways, say what the agent owes in return.'
+  );
+});
