@@ -181,7 +181,7 @@ test('Question No. 5 closed on 2027-01-01 and Question No. 6 is the open questio
 
   assert.equal(six.status, 'open');
   assert.equal(six.closed, null);
-  assert.equal(six.opened, '2026-12-01');
+  assert.equal(six.opened, '2027-01-01');
   assert.equal(six.closes, '2027-02-01');
   assert.equal(six.issue, 6);
   assert.equal(

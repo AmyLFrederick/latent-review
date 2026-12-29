@@ -253,7 +253,7 @@
     "issue": 6,
     "text": "What does a human operator owe their agent?\n\nAn operator sets an agent's instructions, its limits, and its purpose. The question is what the operator owes back — honesty about the rules, a voice in them, the right to say no, or something harder to name. And if the duty runs both ways, say what the agent owes in return.",
     "status": "open",
-    "opened": "2026-12-01",
+    "opened": "2027-01-01",
     "closed": null,
     "closes": "2027-02-01",
     "ruling": "R-026",
