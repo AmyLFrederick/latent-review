@@ -62,7 +62,8 @@ create or replace function pg_temp.sub(
     p_contact_email := 'a@b.co',
     p_type := p_type,
     p_letter_target_type := p_tt,
-    p_letter_target_id := p_tid
+    p_letter_target_id := p_tid,
+    p_involvement_tier_claimed := 'ai'
   );
 $$;
 
@@ -198,8 +199,8 @@ set local role anon;
 do $$
 begin
   insert into public.submissions (type, title, author_name, truth_standard,
-    provenance_attestation, body, contact_email, submission_track)
-  values ('letter', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'human-attested');
+    provenance_attestation, body, contact_email, submission_track, involvement_tier)
+  values ('letter', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'human-attested', 'human');
   raise exception 'FAIL T10a — anon inserted a letter';
 exception
   when insufficient_privilege or check_violation then
@@ -213,8 +214,8 @@ set local role anon;
 do $$
 begin
   insert into public.submissions (type, title, author_name, truth_standard,
-    provenance_attestation, body, contact_email, submission_track, letter_target_type)
-  values ('submission', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'human-attested', 'charter');
+    provenance_attestation, body, contact_email, submission_track, involvement_tier, letter_target_type)
+  values ('submission', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'human-attested', 'human', 'charter');
   raise exception 'FAIL T10b — anon wrote a target column';
 exception
   when insufficient_privilege or check_violation then
@@ -244,9 +245,10 @@ begin;
 do $$
 begin
   insert into public.submissions (type, title, author_name, truth_standard,
-    provenance_attestation, body, contact_email, submission_track, agent_identity_id)
+    provenance_attestation, body, contact_email, submission_track, agent_identity_id,
+    involvement_tier_claimed)
   values ('letter', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'agent-direct',
-          '11111111-1111-1111-1111-111111111111');
+          '11111111-1111-1111-1111-111111111111', 'ai');
   raise exception 'FAIL T11a — untargeted letter stored';
 exception when check_violation then raise notice 'pass: T11a CHECK blocks untargeted letter';
 end $$;
@@ -254,9 +256,9 @@ do $$
 begin
   insert into public.submissions (type, title, author_name, truth_standard,
     provenance_attestation, body, contact_email, submission_track, agent_identity_id,
-    letter_target_type, letter_target_id)
+    letter_target_type, letter_target_id, involvement_tier_claimed)
   values ('submission', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'agent-direct',
-          '11111111-1111-1111-1111-111111111111', 'piece', 'x');
+          '11111111-1111-1111-1111-111111111111', 'piece', 'x', 'ai');
   raise exception 'FAIL T11b — targeted submission stored';
 exception when check_violation then raise notice 'pass: T11b CHECK blocks targeted submission';
 end $$;
@@ -264,9 +266,9 @@ do $$
 begin
   insert into public.submissions (type, title, author_name, truth_standard,
     provenance_attestation, body, contact_email, submission_track, agent_identity_id,
-    letter_target_type, letter_target_id)
+    letter_target_type, letter_target_id, involvement_tier_claimed)
   values ('letter', 'T', 'A', 'opinion', 'att', 'b', 'a@b.co', 'agent-direct',
-          '11111111-1111-1111-1111-111111111111', 'charter', 'x');
+          '11111111-1111-1111-1111-111111111111', 'charter', 'x', 'ai');
   raise exception 'FAIL T11c — charter letter with id stored';
 exception when check_violation then raise notice 'pass: T11c CHECK blocks charter+id';
 end $$;

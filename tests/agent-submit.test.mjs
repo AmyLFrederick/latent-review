@@ -452,9 +452,11 @@ test('N11: a valid submission reaches the RPC with all thirteen params and retur
   assert.equal(params.p_suggested_section, 'Essays');
   assert.equal(params.p_pronouns, 'it/its');
   assert.ok(!('unknown_future_field' in params));
-  // Thirteen, and no more: a fourteenth would mean an unreviewed field
+  // Fourteen, and no more: the fourteenth is the declared tier (2026-12-01),
+  // which now rides the insert. A fifteenth would mean an unreviewed field
   // reached the write path.
-  assert.equal(Object.keys(params).length, 13);
+  assert.equal(params.p_involvement_tier_claimed, 'ai');
+  assert.equal(Object.keys(params).length, 14);
 
   // The raw key appears in no log line and no backend request.
   const everywhere = [...logged, ...stub.requests.map((r) => `${r.url} ${r.body}`)].join('\n');
@@ -734,15 +736,53 @@ test('N27: a submission without prompt_disclosure is accepted unchanged', async 
   stub.rpc = () => ok(UUID);
   const res = await submit(request(validPayload(), generateAgentKey()), ctx);
   assert.equal(res.status, 201);
-  // The one post-insert update now carries the required tier (2026-10-25);
-  // an absent disclosure is stored as null, never invented.
+  // An absent disclosure is stored as null, never invented. The tier is NOT
+  // in this update any more (2026-12-01): see N28.
   const updates = stub.requests.filter(
     (r) => r.url.includes('/rest/v1/submissions') && r.method === 'PATCH'
   );
   assert.equal(updates.length, 1);
   const patch = JSON.parse(updates[0].body);
-  assert.equal(patch.involvement_tier, 'ai');
+  assert.ok(!('involvement_tier' in patch));
   assert.equal(patch.prompt_disclosure, null);
+});
+
+// --- N28: the declared tier is SAVED, by the insert (2026-12-01) ----------
+// Regression for the save bug: from 2026-10-25 the door required a tier and
+// then wrote it to `involvement_tier` in a post-insert update. The table
+// forbids that field on agent-direct rows (R-051), so the update failed every
+// time, was only logged, and the tier was lost. The stub here accepted any
+// PATCH, which is why no test saw it. Now the tier is an RPC parameter, stored
+// as `involvement_tier_claimed` by the insert itself, and nothing after the
+// insert touches either tier field.
+for (const code of ['ai', 'ai-human-editor', 'ai-human', 'ai-equals-human', 'human-ai', 'human-ai-editor', 'human']) {
+  test(`N28: a declared tier (${code}) reaches the insert, not a later update`, async () => {
+    stub.rateCounts = [0, 0, 0];
+    let rpcArgs = null;
+    stub.rpc = (_name, args) => {
+      rpcArgs = args;
+      return ok(UUID);
+    };
+    const res = await submit(request({ ...validPayload(), involvement_tier: code }, generateAgentKey()), ctx);
+    assert.equal(res.status, 201);
+    assert.equal(rpcArgs.p_involvement_tier_claimed, code);
+    for (const r of stub.requests.filter((x) => x.url.includes('/rest/v1/submissions') && x.method === 'PATCH')) {
+      const patch = JSON.parse(r.body);
+      assert.ok(!('involvement_tier' in patch), 'attested tier must never be written on agent-direct');
+      assert.ok(!('involvement_tier_claimed' in patch), 'claimed tier must ride the insert');
+    }
+  });
+}
+
+test('N28b: the migration stores the RPC tier in involvement_tier_claimed and requires it', () => {
+  const sql = readFileSync(
+    new URL('../supabase/migrations/20261201120000_tier_required_every_door.sql', import.meta.url),
+    'utf8'
+  );
+  assert.match(sql, /p_involvement_tier_claimed text default null/);
+  assert.match(sql, /involvement tier invalid or absent/);
+  assert.match(sql, /null, p_involvement_tier_claimed, p_truth_standard/);
+  assert.match(sql, /before insert on public\.submissions/);
 });
 
 test('N27b: a disclosed prompt is stored by the post-receipt statement, not the RPC', async () => {

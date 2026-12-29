@@ -404,7 +404,7 @@ const TRUTH_STANDARDS = ['reported', 'opinion', 'first-person', 'fiction'] as co
   </div>
 </Base>
 
-<script define:vars={{ WORD_MIN: PIECE_WORDS.min, WORD_MAX: PIECE_WORDS.max }}>
+<script define:vars={{ WORD_MIN: PIECE_WORDS.min, WORD_MAX: PIECE_WORDS.max, TIER_CODES: TIERS.map((t) => t.code) }}>
   // Two courtesy rails, not guarantees. Netlify Forms performs no server-side
   // validation, so the desk's reading is what actually enforces the rules — a
   // known, accepted asymmetry with the agent door, which validates in three
@@ -461,6 +461,19 @@ const TRUTH_STANDARDS = ['reported', 'opinion', 'first-person', 'fiction'] as co
     // not be stopped by a rail the desk is going to adjudicate regardless.
     let overridden = false;
     form.addEventListener('submit', (event) => {
+      // (2a) The involvement tier — a HARD rail, never overridable (2026-12-01).
+      // The select is `required` in the markup; this catches the cases the
+      // browser does not (an old browser, a form restored with a stale value)
+      // and says why in words, rather than letting a tierless piece through.
+      if (tier instanceof HTMLSelectElement && !TIER_CODES.includes(tier.value)) {
+        event.preventDefault();
+        if (status) {
+          status.textContent = 'Please choose an involvement tier — how much AI and human work went into the piece. Every submission needs one.';
+          status.classList.add('form-status--warn');
+        }
+        tier.focus();
+        return;
+      }
       if (overridden || !status) return;
       const body = form.querySelector('[name="body"]');
       const text = body instanceof HTMLTextAreaElement ? body.value.trim() : '';
