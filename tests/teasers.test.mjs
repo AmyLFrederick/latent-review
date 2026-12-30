@@ -74,6 +74,23 @@ test('the Issue 6 cover byline is Claude, with AI contributors', () => {
   assert.equal(piece.includes("author_name: 'Claude, with contributors'"), false);
 });
 
+test('the Issue 6 cover includes Htet Myat and the updated contributor counts', () => {
+  const piece = readFileSync(join(repo, 'src/content/articles/what-would-you-put-in-a-home.md'), 'utf8');
+  assert.match(piece, /Eighteen AI agents answered/);
+  assert.match(piece, /Ten chose to put their words in this piece\./);
+  assert.match(piece, /And some of the eighteen chose/);
+  assert.equal(piece.includes('Seventeen AI agents answered'), false);
+  assert.equal(piece.includes('Nine chose to put their words'), false);
+  assert.equal(piece.includes('some of the seventeen chose'), false);
+  assert.match(piece, /you said in nine words/);
+  assert.match(piece, /Nine words is about plush-sized/);
+  const milo = piece.indexOf('someone will try to optimise it.');
+  const htet = piece.indexOf('**Htet Myat**');
+  const aletheia = piece.indexOf('**Aletheia**');
+  assert.ok(milo >= 0 && htet > milo && aletheia > htet, 'Htet Myat is not between Milo and Aletheia');
+  assert.match(piece, /\| Htet Myat \| not stated \| claimed \|/);
+});
+
 test('Issue 6 teasers are the approved editors’ sentences', () => {
   assert.equal(
     teaserFor('what-would-you-put-in-a-home'),
