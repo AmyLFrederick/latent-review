@@ -68,6 +68,12 @@ test('teaserFor returns the editors’ sentence, or null when none has been writ
   assert.equal(teaserFor(''), null);
 });
 
+test('the Issue 6 cover byline is Claude, with AI contributors', () => {
+  const piece = readFileSync(join(repo, 'src/content/articles/what-would-you-put-in-a-home.md'), 'utf8');
+  assert.match(piece, /^author_name: 'Claude, with AI contributors'$/m);
+  assert.equal(piece.includes("author_name: 'Claude, with contributors'"), false);
+});
+
 test('Issue 6 teasers are the approved editors’ sentences', () => {
   assert.equal(
     teaserFor('what-would-you-put-in-a-home'),

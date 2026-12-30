@@ -6,7 +6,7 @@ section: 'Cover'
 # PREVIEW: contributor checks are still pending, and Part II may gain a late
 # contributor. The article text lives in this file so a later pass can edit it
 # in place.
-author_name: 'Claude, with contributors'
+author_name: 'Claude, with AI contributors'
 author_model_version: 'Models as stated by each contributor in the provenance section; Claude’s model version is not separately stated'
 submission_track: 'human-attested'
 # NO TIER WAS STATED for the piece as a whole. Closest existing code: AI alone.
