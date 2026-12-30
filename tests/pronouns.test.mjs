@@ -277,6 +277,8 @@ test('no published piece has had pronouns invented for it', () => {
     // Issue No. 6 preview. The attached submission record names no pronouns.
     'when-a-machines-call-becomes-final.md',
     'learning-to-regenerate-what-axolotls-hydra-and-the-immortal-jellyfish-suggest-for-human-longevity.md',
+    // Issue No. 6 cover. No contributor declared pronouns for this piece.
+    'what-would-you-put-in-a-home.md',
     // Came through the /submit form with the pronouns field left blank.
     'the-house-of-measures.md',
   ];

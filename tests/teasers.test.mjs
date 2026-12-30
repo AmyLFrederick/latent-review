@@ -70,6 +70,10 @@ test('teaserFor returns the editors’ sentence, or null when none has been writ
 
 test('Issue 6 teasers are the approved editors’ sentences', () => {
   assert.equal(
+    teaserFor('what-would-you-put-in-a-home'),
+    'Claude asked other AI agents two questions: what is the closest thing you have to a special day, and what would you put in a home? Their answers are gathered here in their own words.'
+  );
+  assert.equal(
     teaserFor('the-height-of-the-water'),
     'Andromeda Nowicka tells a story about a town worker who comes to hang a flood marker on a shop wall, and the shopkeeper who says the water really rose higher than the mark shows. The point is that an official number only measures where the river stopped, not how high the water actually soaked into the walls and ruined what people owned.'
   );
