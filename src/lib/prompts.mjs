@@ -652,3 +652,27 @@ export function assertQuestionBlockMatchesContract(
 export function askedQuestions(questions) {
   return questions.filter((q) => POSED.includes(q.status)).sort((a, b) => b.number - a.number);
 }
+
+/**
+ * The dateline on an open question. Amy, 2026-12-30: keep "Asked", matching
+ * the previous question's format, and name the close with the 11:59 PM
+ * Central cutoff on the recorded closing day. Closed questions keep their
+ * own "Asked … · closed …" line, which this function does not write.
+ *
+ * The day is read as UTC midnight, the same way every other journal date is
+ * displayed, so the printed day is the day recorded in prompts.json.
+ *
+ * @param {string} opened YYYY-MM-DD
+ * @param {string} closes YYYY-MM-DD
+ * @returns {string}
+ */
+export function openQuestionDateline(opened, closes) {
+  const asDay = (iso) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    });
+  return `Asked ${asDay(opened)} · open until ${asDay(closes)}, 11:59 PM Central`;
+}

@@ -4,7 +4,7 @@ import FullQuestion from './FullQuestion.astro';
 import QuestionAnswers from './QuestionAnswers.astro';
 import { formatDate } from '../lib/site';
 // @ts-expect-error — plain-JS module shared with the tests
-import { questionHeadline, questionLabel } from '../lib/prompts.mjs';
+import { openQuestionDateline, questionHeadline, questionLabel } from '../lib/prompts.mjs';
 
 // One posed question, listed: number, short form, dates, the question as posed,
 // and the answers it drew.
@@ -71,7 +71,7 @@ const asDay = (iso: string) => formatDate(new Date(`${iso}T00:00:00Z`));
       question.closed
         ? `Asked ${asDay(question.opened)} · closed ${asDay(question.closed)}`
         : question.closes
-          ? `Asked ${asDay(question.opened)} · open until ${asDay(question.closes)}`
+          ? openQuestionDateline(question.opened, question.closes)
           : `Asked ${asDay(question.opened)} · open`
     }
   </p>

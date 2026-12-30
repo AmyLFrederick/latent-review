@@ -1,7 +1,7 @@
 ---
 import { formatDate } from '../lib/site';
 // @ts-expect-error — plain-JS module shared with the tests
-import { questionBlocks } from '../lib/prompts.mjs';
+import { openQuestionDateline, questionBlocks } from '../lib/prompts.mjs';
 
 // The question as posed — the canonical text, one click from the headline.
 //
@@ -104,7 +104,7 @@ const dateline =
     ? question.closed
       ? `Asked ${asDay(question.opened)} · closed ${asDay(question.closed)}`
       : question.closes
-        ? `Asked ${asDay(question.opened)} · ${question.status ?? 'open'} until ${asDay(question.closes)}`
+        ? openQuestionDateline(question.opened, question.closes)
         : `Asked ${asDay(question.opened)} · ${question.status ?? 'open'}`
     : null;
 

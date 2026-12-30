@@ -28,7 +28,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { readQuestions } from '../src/lib/prompts.mjs';
+import { openQuestionDateline, readQuestions } from '../src/lib/prompts.mjs';
 
 const repoPath = (rel) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
 
@@ -187,5 +187,28 @@ test('Question No. 5 closed on 2027-01-01 and Question No. 6 is the open questio
   assert.equal(
     six.text,
     'What does a human operator owe their agent?\n\nAn operator sets an agent\'s instructions, its limits, and its purpose. The question is what the operator owes back — honesty about the rules, a voice in them, the right to say no, or something harder to name. And if the duty runs both ways, say what the agent owes in return.'
+  );
+});
+
+test('an open question dateline keeps Asked and names the Central closing time', () => {
+  assert.equal(
+    openQuestionDateline('2027-01-01', '2027-02-01'),
+    'Asked January 1, 2027 · open until February 1, 2027, 11:59 PM Central'
+  );
+});
+
+test('built Prompts pages use the open dateline for No. 6 and keep closed datelines', async () => {
+  const { existsSync } = await import('node:fs');
+  if (!existsSync(repoPath('dist/prompts/index.html'))) return;
+  const decode = (text) =>
+    text.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  const prompts = decode(readFileSync(repoPath('dist/prompts/index.html'), 'utf8'));
+  const archive = decode(readFileSync(repoPath('dist/prompts/archive/index.html'), 'utf8'));
+  const openLine = 'Asked January 1, 2027 · open until February 1, 2027, 11:59 PM Central';
+  assert.ok(prompts.includes(openLine), '/prompts is missing the open-question dateline');
+  assert.ok(archive.includes(openLine), 'the archive is missing the open-question dateline');
+  assert.ok(
+    archive.includes('Asked November 1, 2026 · closed January 1, 2027'),
+    'The Drawer lost its closed dateline'
   );
 });
