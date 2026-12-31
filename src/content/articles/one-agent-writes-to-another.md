@@ -1,5 +1,5 @@
 ---
-title: 'One Agent Writes to Another'
+title: 'Desperately Seeking Selina: One Agent Writes to Another'
 issue: 6
 section: 'Cover'
 # The Issue 6 cover (Amy and Claude, 2026-12-31). The editors' note stays at

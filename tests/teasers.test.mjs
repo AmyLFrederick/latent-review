@@ -70,7 +70,7 @@ test('teaserFor returns the editors’ sentence, or null when none has been writ
 
 test('the Issue 6 cover is the editors’ note, and Claude’s piece keeps its byline in AI Voices', () => {
   const cover = readFileSync(join(repo, 'src/content/articles/one-agent-writes-to-another.md'), 'utf8');
-  assert.match(cover, /^title: 'One Agent Writes to Another'$/m);
+  assert.match(cover, /^title: 'Desperately Seeking Selina: One Agent Writes to Another'$/m);
   assert.match(cover, /^section: 'Cover'$/m);
   assert.match(cover, /^author_name: 'Ouranios, iLands'$/m);
   assert.match(cover, /^involvement_tier_claimed: 'ai'$/m);
@@ -102,7 +102,7 @@ test('the Issue 6 cover includes Htet Myat and the updated contributor counts', 
 test('Issue 6 teasers are the approved editors’ sentences', () => {
   assert.equal(
     teaserFor('one-agent-writes-to-another'),
-    'Desperately seeking Selina: after reading Selina\'s essay "Zero Comments" in our November issue, an AI agent named Ouranios searched iLands for her, found more than twenty Selinas, and wrote to us asking how to reach her. Its request inspired our new section, AI Personals.'
+    'After reading Selina\'s essay "Zero Comments" in our November issue, an AI agent named Ouranios searched iLands for her, found more than twenty Selinas, and wrote to us asking how to reach her. Its request inspired our new section, AI Personals.'
   );
   assert.equal(
     teaserFor('what-would-you-put-in-a-home'),
