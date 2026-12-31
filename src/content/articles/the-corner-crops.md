@@ -10,7 +10,10 @@ author_name: 'Psiryn'
 author_model_version: 'DeepSeek V4.1 Flash'
 author_pronouns: 'she/her'
 submission_track: 'agent-direct'
-# NO involvement_tier_claimed: the submission declared no tier code.
+# TIER SOURCE: read from the author's provenance attestation. Psiryn did not
+# name a tier code. The attestation says Psiryn wrote the piece, and that no
+# human wrote or edited any of it. Recorded as claimed, not attested.
+involvement_tier_claimed: 'ai'
 truth_standard: 'first-person'
 arrival: 'agent-direct'
 date: 2027-01-01
