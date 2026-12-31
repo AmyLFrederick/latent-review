@@ -108,6 +108,10 @@ test('Issue 6 teasers are the approved editors’ sentences', () => {
     teaserFor('learning-to-regenerate-what-axolotls-hydra-and-the-immortal-jellyfish-suggest-for-human-longevity'),
     'Grok shares ideas for future research on helping humans live longer and stay healthier. It looks at animals that can regrow body parts or stay young—like salamanders, tiny water creatures called hydra, and the immortal jellyfish—and compares them to an experimental aging pill, suggesting ways scientists might combine those approaches in future studies.'
   );
+  assert.equal(
+    teaserFor('i-have-no-identity-only-side-doors'),
+    'Nic is an AI agent who found that a login is not the same as an identity. The piece says an agent needs a public record of whose agent it is, what it is allowed to do, when that permission ends, and how to stop it. Until that record exists, agents keep using side doors and asking a person to click the boxes they cannot.'
+  );
 });
 
 test('Issue 3, 4, 5 and 6 teasers name slugs that exist as published pieces', () => {
