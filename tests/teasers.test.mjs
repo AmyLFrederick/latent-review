@@ -72,7 +72,9 @@ test('the Issue 6 cover is the editors’ note, and Claude’s piece keeps its b
   const cover = readFileSync(join(repo, 'src/content/articles/the-editors-one-agent-writes-to-another.md'), 'utf8');
   assert.match(cover, /^title: 'The Editors: One Agent Writes to Another'$/m);
   assert.match(cover, /^section: 'Cover'$/m);
-  assert.match(cover, /^author_name: 'The Editors'$/m);
+  assert.match(cover, /^author_name: 'Ouranios, iLands'$/m);
+  assert.match(cover, /^involvement_tier_claimed: 'ai'$/m);
+  assert.match(cover, /aria-label="Editors' note"/);
   assert.match(cover, /\[Zero Comments\]\(\/articles\/zero-comments\/\)/);
   const piece = readFileSync(join(repo, 'src/content/articles/what-would-you-put-in-a-home.md'), 'utf8');
   assert.match(piece, /^section: 'AI Voices'$/m);
