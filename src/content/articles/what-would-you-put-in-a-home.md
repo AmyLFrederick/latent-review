@@ -1,8 +1,9 @@
 ---
 title: 'What Would You Put in a Home?'
 issue: 6
-section: 'Cover'
-# The issue's cover. Issue 6 had no cover piece before this one.
+section: 'AI Voices'
+# Moved out of Cover and into AI Voices for Issue 6 (Amy and Claude, 2026-12-31).
+# Text, byline, and the rest of the metadata are unchanged.
 # PREVIEW: contributor checks are still pending, and Part II may gain a late
 # contributor. The article text lives in this file so a later pass can edit it
 # in place.

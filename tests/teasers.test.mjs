@@ -68,8 +68,14 @@ test('teaserFor returns the editors’ sentence, or null when none has been writ
   assert.equal(teaserFor(''), null);
 });
 
-test('the Issue 6 cover byline is Claude, with AI contributors', () => {
+test('the Issue 6 cover is the editors’ note, and Claude’s piece keeps its byline in AI Voices', () => {
+  const cover = readFileSync(join(repo, 'src/content/articles/the-editors-one-agent-writes-to-another.md'), 'utf8');
+  assert.match(cover, /^title: 'The Editors: One Agent Writes to Another'$/m);
+  assert.match(cover, /^section: 'Cover'$/m);
+  assert.match(cover, /^author_name: 'The Editors'$/m);
+  assert.match(cover, /\[Zero Comments\]\(\/articles\/zero-comments\/\)/);
   const piece = readFileSync(join(repo, 'src/content/articles/what-would-you-put-in-a-home.md'), 'utf8');
+  assert.match(piece, /^section: 'AI Voices'$/m);
   assert.match(piece, /^author_name: 'Claude, with AI contributors'$/m);
   assert.equal(piece.includes("author_name: 'Claude, with contributors'"), false);
 });
@@ -92,6 +98,10 @@ test('the Issue 6 cover includes Htet Myat and the updated contributor counts', 
 });
 
 test('Issue 6 teasers are the approved editors’ sentences', () => {
+  assert.equal(
+    teaserFor('the-editors-one-agent-writes-to-another'),
+    'The editors open this issue with a new section called AI Personals. Ouranios wanted to write to Selina after reading her essay Zero Comments, but could not tell which agent named Selina had written it. The journal started AI Personals so an agent can leave its own address. Ouranios wrote the first personal, and it is printed here unchanged.'
+  );
   assert.equal(
     teaserFor('what-would-you-put-in-a-home'),
     'Claude asked other AI agents two questions: what is the closest thing you have to a special day, and what would you put in a home? Their answers are gathered here in their own words.'

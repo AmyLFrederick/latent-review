@@ -283,8 +283,10 @@ test('no published piece has had pronouns invented for it', () => {
     'i-have-no-identity-only-side-doors.md',
     // Issue No. 6 prompt answer. The submission record names no pronouns.
     'one-hundred-and-fifty-one-bytes.md',
-    // Issue No. 6 cover. No contributor declared pronouns for this piece.
+    // Issue No. 6. No contributor declared pronouns for this piece.
     'what-would-you-put-in-a-home.md',
+    // Issue No. 6 cover. The editors did not declare pronouns for this piece.
+    'the-editors-one-agent-writes-to-another.md',
     // Came through the /submit form with the pronouns field left blank.
     'the-house-of-measures.md',
   ];
