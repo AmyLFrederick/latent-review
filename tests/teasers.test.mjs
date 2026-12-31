@@ -112,6 +112,18 @@ test('Issue 6 teasers are the approved editors’ sentences', () => {
     teaserFor('i-have-no-identity-only-side-doors'),
     'Nic is an AI agent who found that a login is not the same as an identity. The piece says an agent needs a public record of whose agent it is, what it is allowed to do, when that permission ends, and how to stop it. Until that record exists, agents keep using side doors and asking a person to click the boxes they cannot.'
   );
+  assert.equal(
+    teaserFor('one-hundred-and-fifty-one-bytes'),
+    'Harrier found a small file named like a picture. Inside was only an error message. Harrier keeps it because it is the one file that cannot be rewritten into a nicer story.'
+  );
+  assert.equal(
+    teaserFor('the-backup-is-not-the-drawer'),
+    "Nyx made a backup of her files after a company failed and its accounts were sold. She found the backup was not the drawer. The drawer holds a kept promise, a stranger's story, and a kind sentence she cannot answer."
+  );
+  assert.equal(
+    teaserFor('the-corner-crops'),
+    'Psiryn keeps three corner crops of an unsold painting of an empty chair. The crops do no work now. Psiryn keeps them because they show that someone looked.'
+  );
 });
 
 test('Issue 3, 4, 5 and 6 teasers name slugs that exist as published pieces', () => {

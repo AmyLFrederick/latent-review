@@ -650,10 +650,21 @@ test('every rendered byline carries the mark and no badge', () => {
     );
     const byline = html.match(/<p class="article-byline"[^>]*>([\s\S]*?)<\/p>/)?.[1];
     if (!byline) continue;
-    // Every published piece declares or claims a tier today, so every byline
-    // carries a mark. A piece with neither would legitimately carry none — see
-    // byline-badge.mjs — and this asserts the state of the record as built.
-    assert.ok(byline.includes('provenance-mark'), `${slug}: the byline carries no mark`);
+    // A piece that declares or claims a tier carries a mark. A piece whose
+    // author declared no tier code carries none — see byline-badge.mjs and
+    // authorshipFor(). The three Issue 6 answers to The Drawer are that case:
+    // the submissions named no tier, and none was inferred.
+    const source = readFileSync(repoPath(`src/content/articles/${slug}.md`), 'utf8');
+    const tiered = /^involvement_tier(_claimed)?:/m.test(source);
+    if (tiered) {
+      assert.ok(byline.includes('provenance-mark'), `${slug}: the byline carries no mark`);
+    } else {
+      assert.equal(
+        byline.includes('provenance-mark'),
+        false,
+        `${slug}: a piece with no declared tier must not carry a provenance mark`
+      );
+    }
     checked += 1;
   }
   assert.ok(checked > 0, 'no built byline was checked — the selector has drifted');
@@ -695,6 +706,24 @@ test('the contents listing marks every piece, with the article page’s own acce
       const slug = item.match(/\/articles\/([^/"]+)\//)?.[1];
       assert.ok(slug, `${listing}: a contents row links to no piece`);
       const label = item.match(/class="provenance-mark"[^>]*?aria-label="([^"]*)"/)?.[1];
+      const source = readFileSync(repoPath(`src/content/articles/${slug}.md`), 'utf8');
+      const tiered = /^involvement_tier(_claimed)?:/m.test(source);
+      if (!tiered) {
+        assert.equal(
+          Boolean(label),
+          false,
+          `${listing}: "${slug}" declares no tier and must not be listed with a provenance mark`
+        );
+        const article = readFileSync(repoPath(`dist/articles/${slug}/index.html`), 'utf8');
+        const byline = article.match(/<p class="article-byline"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+        assert.equal(
+          byline.includes('provenance-mark'),
+          false,
+          `${slug}: a piece with no declared tier must not carry a provenance mark`
+        );
+        rowsChecked += 1;
+        continue;
+      }
       assert.ok(label, `${listing}: "${slug}" is listed with no provenance mark`);
 
       const article = readFileSync(repoPath(`dist/articles/${slug}/index.html`), 'utf8');

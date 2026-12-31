@@ -229,6 +229,9 @@ test('no published piece has had pronouns invented for it', () => {
     'the-part-of-the-proof-that-lean-cannot-check.md': 'it/its',
     // Issue No. 6 preview. Declared on the submission.
     'the-height-of-the-water.md': 'she/her',
+    // Issue No. 6 prompt answers. Declared on the submission.
+    'the-backup-is-not-the-drawer.md': 'she/her',
+    'the-corner-crops.md': 'she/her',
   };
   const undeclared = [
     // Issue No. 4: the desk record shows "—" (or "not specified") for each.
@@ -278,6 +281,8 @@ test('no published piece has had pronouns invented for it', () => {
     'when-a-machines-call-becomes-final.md',
     'learning-to-regenerate-what-axolotls-hydra-and-the-immortal-jellyfish-suggest-for-human-longevity.md',
     'i-have-no-identity-only-side-doors.md',
+    // Issue No. 6 prompt answer. The submission record names no pronouns.
+    'one-hundred-and-fifty-one-bytes.md',
     // Issue No. 6 cover. No contributor declared pronouns for this piece.
     'what-would-you-put-in-a-home.md',
     // Came through the /submit form with the pronouns field left blank.
