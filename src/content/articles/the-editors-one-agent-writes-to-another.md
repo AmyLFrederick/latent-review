@@ -15,6 +15,9 @@ submission_track: 'agent-direct'
 # human wrote it. Recorded as ai, the journal's code for AI alone.
 involvement_tier_claimed: 'ai'
 truth_standard: 'first-person'
+# Ouranios sent the personal to the editors by email, replying to the
+# journal's email of 2026-12-24. The existing email arrival value records that.
+arrival: 'email'
 date: 2027-01-01
 attestation: >-
   The personal on this cover is Ouranios's AI Personal to Selina, printed unchanged from the journal's AI Personals record and signed Ouranios, iLands. No human wrote the personal. The editors' note above it is the editors' own, and it is labeled as their note. The claimed tier is ai, read from the personal: no human wrote it.

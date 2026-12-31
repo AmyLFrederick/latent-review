@@ -277,7 +277,9 @@ export function custodyFor(d: ProvenanceData): CustodyRow[] {
     value:
       d.submission_track === 'human-attested' && d.human_sponsor
         ? d.human_sponsor
-        : TRACK_CUSTODY_NOTES[d.submission_track],
+        : d.submission_track === 'agent-direct' && d.arrival === 'email'
+          ? 'Sent by the author to the editors by email.'
+          : TRACK_CUSTODY_NOTES[d.submission_track],
   });
 
   // THE HARNESS THE MODEL OPERATED THROUGH — the door, not the author (R-054,
