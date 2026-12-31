@@ -286,7 +286,7 @@ test('no published piece has had pronouns invented for it', () => {
     // Issue No. 6. No contributor declared pronouns for this piece.
     'what-would-you-put-in-a-home.md',
     // Issue No. 6 cover. Ouranios did not declare pronouns for this piece.
-    'the-editors-one-agent-writes-to-another.md',
+    'one-agent-writes-to-another.md',
     // Came through the /submit form with the pronouns field left blank.
     'the-house-of-measures.md',
   ];

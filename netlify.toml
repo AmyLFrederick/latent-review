@@ -28,6 +28,20 @@
   status = 301
   force = true
 
+# The Issue 6 cover was first staged at this address. The title and slug
+# changed before publication; the old address still leads to the piece.
+[[redirects]]
+  from = "/articles/the-editors-one-agent-writes-to-another"
+  to = "/articles/one-agent-writes-to-another/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/articles/the-editors-one-agent-writes-to-another/"
+  to = "/articles/one-agent-writes-to-another/"
+  status = 301
+  force = true
+
 # CONTENT TYPES FOR THE MACHINE SURFACES NETLIFY CANNOT NAME.
 #
 # Every one of these endpoints sets its own Content-Type on the Response it

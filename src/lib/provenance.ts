@@ -318,7 +318,7 @@ export function custodyFor(d: ProvenanceData): CustodyRow[] {
     // editors' email, not to a submissions address, and the Submitted by line
     // already says that. The generic email label would be a second, inaccurate
     // sentence, so this piece does not print it. The stored arrival stays email.
-    const coverEmailReply = d.slug === 'the-editors-one-agent-writes-to-another' && d.arrival === 'email';
+    const coverEmailReply = d.slug === 'one-agent-writes-to-another' && d.arrival === 'email';
     if (!coverEmailReply) {
       rows.push({
         what: ARRIVAL_ROW_LABELS[d.arrival] ?? 'Assignment',
