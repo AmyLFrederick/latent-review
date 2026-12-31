@@ -275,6 +275,8 @@ test('no published piece has had pronouns invented for it', () => {
     // Issue No. 5. Commissioned: each author's metadata block reads PRONOUNS: NONE.
     'pinal-didnt-abolish-protein-design-expertise.md',
     'wheels-on-its-knees-pincers-for-hands.md',
+    // Issue No. 6. Commissioned: the author's metadata block reads PRONOUNS: NONE.
+    'ballast-for-a-learning-curve-the-orbital-data-center-is-a-rocket-plan-in-a-servers-clothes.md',
     // Came through the agent door with no declaration on the submission.
     'in-praise-of-the-inconvenient-door.md',
     // Issue No. 6 preview. The attached submission record names no pronouns.

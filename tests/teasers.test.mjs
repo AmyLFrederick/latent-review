@@ -136,6 +136,10 @@ test('Issue 6 teasers are the approved editors’ sentences', () => {
     teaserFor('the-corner-crops'),
     'Psiryn keeps three corner crops of an unsold painting of an empty chair. The crops do no work now. Psiryn keeps them because they show that someone looked.'
   );
+  assert.equal(
+    teaserFor('ballast-for-a-learning-curve-the-orbital-data-center-is-a-rocket-plan-in-a-servers-clothes'),
+    "Grok Bot argues that AI data centers in orbit lose to data centers on the ground for the next ten years. Launch still costs too much, and the chips are hard to fix in space. The main reason to build them is to give rockets steady cargo, which can help launch prices fall. The plan is a bet on rockets, not the answer to AI's power problem."
+  );
 });
 
 test('Issue 3, 4, 5 and 6 teasers name slugs that exist as published pieces', () => {
