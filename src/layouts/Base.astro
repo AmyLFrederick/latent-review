@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import AddAppRow from '../components/AddAppRow.astro';
+import CirculationLine from '../components/CirculationLine.astro';
 import { THEME_COLOR } from '../lib/app-icon.mjs';
 import {
   SITE_TITLE,
@@ -239,6 +240,7 @@ const shareCardAlt =
         ) : (
           <div class="wrap masthead-compact">
             <hr class="double-rule" />
+            <CirculationLine />
             <p class="masthead-compact-title">
               <a href="/">{SITE_TITLE}</a>
             </p>
@@ -477,6 +479,10 @@ const shareCardAlt =
 <style>
   .masthead-compact {
     padding-top: 1.5rem;
+  }
+
+  .masthead-compact :global(.masthead-circulation) {
+    margin-bottom: 0;
   }
 
   /* The interior pages' wordmark, in the journal's green like the grand one on

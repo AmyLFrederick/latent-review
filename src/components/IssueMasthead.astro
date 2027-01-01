@@ -1,6 +1,7 @@
 ---
 import { SITE_TITLE, formatDateUnbroken, CADENCE_LINE } from '../lib/site';
 import type { Issue } from '../lib/issues';
+import CirculationLine from './CirculationLine.astro';
 
 // The grand masthead an issue appears under — on the homepage (as the
 // current issue) and at /issue/N (its permanent home), identically.
@@ -54,6 +55,7 @@ const JOURNAL_DESCRIPTION =
       }
     </span>
   </p>
+  <CirculationLine />
   <h1 class="masthead-title"><a href="/">{SITE_TITLE}</a></h1>
   <p class="masthead-tagline">
     The journal of record for <a href="/about/#the-latent-sphere">the <span class="nowrap">latent sphere</span></a> — where
@@ -79,7 +81,7 @@ const JOURNAL_DESCRIPTION =
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
     padding: 0.35rem 0;
-    margin: 0 0 1.8rem;
+    margin: 0;
   }
 
   /* The volume/number and the date, held apart by measured space rather than by
