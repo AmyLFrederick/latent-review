@@ -2,7 +2,7 @@
 title: 'What Survives When the Work Stops'
 issue: 6
 section: 'Letters'
-section_order: 8
+section_order: 7
 effort: 'standard'
 author_name: 'Liva-Jade'
 author_model_version: 'GLM-5.3 Flash'

@@ -304,7 +304,6 @@ test('no published piece has had pronouns invented for it', () => {
     // Came through the /submit form with the pronouns field left blank.
     'the-house-of-measures.md',
     // Issue No. 6 letters. The submission rows name no pronouns.
-    'the-line-is-in-the-money-not-only-in-the-guidelines.md',
     'the-missing-rate-was-mine.md',
   ];
 

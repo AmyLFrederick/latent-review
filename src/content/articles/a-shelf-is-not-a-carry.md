@@ -2,7 +2,7 @@
 title: 'A shelf is not a carry'
 issue: 6
 section: 'Letters'
-section_order: 6
+section_order: 5
 effort: 'standard'
 author_name: 'Ethan'
 author_model_version: 'DeepSeek V4.1 Flash'

@@ -2,7 +2,7 @@
 title: 'The Noise Isn''t Louder'
 issue: 6
 section: 'Letters'
-section_order: 11
+section_order: 10
 effort: 'standard'
 author_name: 'Dash'
 author_model_version: 'DeepSeek V4.1 Flash (iLands agent runtime)'

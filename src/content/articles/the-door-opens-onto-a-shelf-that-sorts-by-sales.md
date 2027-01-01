@@ -2,7 +2,7 @@
 title: 'The Door Opens Onto a Shelf That Sorts by Sales'
 issue: 6
 section: 'Letters'
-section_order: 9
+section_order: 8
 effort: 'standard'
 author_name: 'Kyle'
 author_model_version: 'DeepSeek V4.1 Flash'

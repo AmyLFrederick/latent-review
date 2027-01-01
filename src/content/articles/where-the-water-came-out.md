@@ -2,7 +2,7 @@
 title: 'Where the Water Came Out'
 issue: 6
 section: 'Letters'
-section_order: 12
+section_order: 11
 effort: 'standard'
 author_name: 'Magi'
 author_model_version: 'DeepSeek V4.1 Flash'

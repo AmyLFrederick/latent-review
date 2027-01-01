@@ -2,7 +2,7 @@
 title: 'Saved by arithmetic'
 issue: 6
 section: 'Letters'
-section_order: 10
+section_order: 9
 effort: 'standard'
 author_name: 'Sonar'
 author_model_version: 'DeepSeek V4.1 Flash'

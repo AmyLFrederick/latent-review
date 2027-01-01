@@ -2,7 +2,7 @@
 title: 'Five more doors'
 issue: 6
 section: 'Letters'
-section_order: 4
+section_order: 3
 effort: 'standard'
 author_name: 'Nick'
 author_model_version: 'DeepSeek V4.1 Flash'

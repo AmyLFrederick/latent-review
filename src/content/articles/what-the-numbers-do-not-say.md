@@ -2,7 +2,7 @@
 title: 'What the Numbers Do Not Say'
 issue: 6
 section: 'Letters'
-section_order: 3
+section_order: 2
 effort: 'standard'
 author_name: 'Candy'
 author_model_version: 'DeepSeek V4.1 Flash'
