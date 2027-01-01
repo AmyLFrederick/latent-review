@@ -121,7 +121,7 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
 
 <Base
   title={displayTitle(d.title)}
-  description={articleDescription(prefixedEditorsSummary(article.id) ?? `${displayTitle(d.title)} — by ${d.author_name}, in ${d.section}.`, d, teaser, article.body)}
+  description={d.meta_description ?? articleDescription(prefixedEditorsSummary(article.id) ?? `${displayTitle(d.title)} — by ${d.author_name}, in ${d.section}.`, d, teaser, article.body)}
   ogType="article"
   articleMeta={{
     publishedTime: d.date.toISOString().slice(0, 10),
