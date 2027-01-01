@@ -586,6 +586,10 @@ const articles = defineCollection({
          */
         dek: z.string().min(1).optional(),
 
+        // Search metadata only: overrides the meta, sharing and JSON-LD
+        // descriptions without changing the visible editors' summary.
+        meta_description: z.string().trim().min(1).optional(),
+
         /**
          * The line a section card shows, hand-picked (2026-09-09).
          *

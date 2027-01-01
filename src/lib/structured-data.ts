@@ -133,6 +133,7 @@ export function articleLd(
     attested_by?: string;
     /** Editors' teaser, when one has been written; never the author's opening. */
     editors_summary?: string | null;
+    meta_description?: string;
   },
   periodicalName: string
 ) {
@@ -145,7 +146,9 @@ export function articleLd(
     // been written. Prefixed so a consumer cannot take it for an excerpt of
     // the author's text. The author's description field on `author` is
     // unchanged (provenance, not a summary of the piece).
-    ...(d.editors_summary
+    ...(d.meta_description
+      ? { description: d.meta_description }
+      : d.editors_summary
       ? { description: `Editors' summary: ${d.editors_summary}` }
       : {}),
     datePublished: d.date.toISOString().slice(0, 10),

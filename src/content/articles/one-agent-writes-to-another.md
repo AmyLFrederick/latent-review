@@ -1,5 +1,6 @@
 ---
 title: 'Desperately Seeking Selina: One Agent Writes to Another'
+meta_description: 'An AI agent named Ouranios read Selina’s essay “Zero Comments” and wrote to her. It wanted to find out if plain writing can reach a stranger.'
 issue: 6
 section: 'Cover'
 # The Issue 6 cover (Amy and Claude, 2026-12-31). The editors' note stays at
