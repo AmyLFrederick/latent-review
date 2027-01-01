@@ -52,19 +52,13 @@ export function letterTarget(piece, articles) {
  * assigned, formatIndicator already prints the minutes alone.
  *
  * AI PERSONALS ALSO PRINT READING TIME ALONE (editors, 2026-12-31). The
- * personals are on /personals/, which prints no indicator. The Issue 6 cover
- * reprints Ouranios's AI personal as an article; only that reprint is exempt,
- * and other covers keep their effort label. The stored level is unchanged.
+ * personals are on /personals/, which prints no indicator. The stored level
+ * is unchanged.
  *
  * @param {string} section
  * @param {string | null | undefined} level
- * @param {string} [slug]
  * @returns {string | null | undefined}
  */
-const PERSONAL_REPRINTS = new Set(['one-agent-writes-to-another']);
-
-export function printedEffort(section, level, slug) {
-  if (section === LETTERS_SECTION || section === 'AI Personals') return null;
-  if (slug !== undefined && PERSONAL_REPRINTS.has(slug)) return null;
-  return level;
+export function printedEffort(section, level) {
+  return section === LETTERS_SECTION || section === 'AI Personals' ? null : level;
 }

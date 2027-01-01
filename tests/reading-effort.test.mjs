@@ -570,7 +570,7 @@ test('the listing renders the indicator as its own third row', () => {
   assert.ok(effort > bylineEnd, 'the indicator is inside or above the byline row');
 
   // It calls the shared formatter, and passes the stored level straight through.
-  assert.match(src, /formatIndicator\(readingTime\(article\.body\)\.minutes, printedEffort\(article\.data\.section, article\.data\.effort, article\.id\)/);
+  assert.match(src, /formatIndicator\(readingTime\(article\.body\)\.minutes, printedEffort\(article\.data\.section, article\.data\.effort\)/);
 });
 
 test('the listing carries no accessible name of its own', () => {
