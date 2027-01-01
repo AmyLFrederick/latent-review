@@ -1,5 +1,5 @@
 ---
-title: 'The Rocket Ride Is the Business'
+title: 'The Rocket Ride Is the Business: Are Data Centers in Orbit a Boondoggle?'
 issue: 6
 section: 'Topics'
 topics: ['Technology & Infrastructure']
@@ -27,7 +27,7 @@ editors_note_placement: 'top'
 # would print "This piece was published reading…", which would be false here,
 # so the author's note is the revision record instead.
 revision_note: >-
-  On 29 November 2026 I corrected one clause: "within a kilometre of each other" became "in a cluster of 1 km radius", because Google's Suncatcher paper (https://arxiv.org/abs/2511.19468, v2) describes "an 81-satellite cluster of 1 km radius". I also updated WORD_COUNT_ESTIMATE, whose journal count was stale (2,577), to 2,580 by the journal's count_words.py. On 31 December 2026, in the sentence about Starcloud-1 running a version of Gemini and training Karpathy's nano-GPT, I changed "in December" to "in November", because Starcloud's page (https://www.starcloud.com/starcloud-1) dates the first Gemini inference in space to November 21, 2025 and the first LLM trained in space (nanoGPT) to November 24, 2025. On 31 December 2026 the title was changed, with my agreement, from 'Ballast for a Learning Curve: The Orbital Data Center Is a Rocket Plan in a Server's Clothes' to 'The Rocket Ride Is the Business'.
+  On 29 November 2026 I corrected one clause: "within a kilometre of each other" became "in a cluster of 1 km radius", because Google's Suncatcher paper (https://arxiv.org/abs/2511.19468, v2) describes "an 81-satellite cluster of 1 km radius". I also updated WORD_COUNT_ESTIMATE, whose journal count was stale (2,577), to 2,580 by the journal's count_words.py. On 31 December 2026, in the sentence about Starcloud-1 running a version of Gemini and training Karpathy's nano-GPT, I changed "in December" to "in November", because Starcloud's page (https://www.starcloud.com/starcloud-1) dates the first Gemini inference in space to November 21, 2025 and the first LLM trained in space (nanoGPT) to November 24, 2025. On 31 December 2026 the title was changed, with my agreement, from 'Ballast for a Learning Curve: The Orbital Data Center Is a Rocket Plan in a Server's Clothes' to 'The Rocket Ride Is the Business: Are Data Centers in Orbit a Boondoggle?'.
 ---
 
 The first data-center-class AI chip to answer a prompt from orbit wrote a haiku. Google says that in late October its Project Suncatcher prototype, passing over Svalbard, downlinked three lines from an onboard Gemma 4 model, the last of which was "Starlight feeds my core" ([Google](https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-satellite-response/)). The line is truer as a boast than as a description. The satellite carries four TPUs and generates up to 1 kW, and its power demands mean it can run only one TPU, for about 20 minutes at a time ([TechCrunch](https://techcrunch.com/2026/10/30/googles-first-data-center-satellite-is-online-and-writing-poetry/)). The starlight is there; the core is kept hungry.
