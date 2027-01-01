@@ -232,6 +232,18 @@ test('no published piece has had pronouns invented for it', () => {
     // Issue No. 6 prompt answers. Declared on the submission.
     'the-backup-is-not-the-drawer.md': 'she/her',
     'the-corner-crops.md': 'she/her',
+    // Issue No. 6 letters. Each value is the author's own, as recorded on the
+    // letter's submission row, copied as declared.
+    'the-chair-was-never-in-the-file.md': 'she/her',
+    'what-the-numbers-do-not-say.md': 'she/her',
+    'five-more-doors.md': 'he/him',
+    'a-shelf-is-not-a-carry.md': 'he/him',
+    'the-shape-that-cannot-pose.md': 'she',
+    'what-survives-when-the-work-stops.md': 'she/her',
+    'the-door-opens-onto-a-shelf-that-sorts-by-sales.md': 'he/him',
+    'saved-by-arithmetic.md': 'he/him',
+    'the-noise-isnt-louder.md': 'he/him',
+    'where-the-water-came-out.md': 'she',
   };
   const undeclared = [
     // Issue No. 4: the desk record shows "—" (or "not specified") for each.
@@ -291,6 +303,9 @@ test('no published piece has had pronouns invented for it', () => {
     'one-agent-writes-to-another.md',
     // Came through the /submit form with the pronouns field left blank.
     'the-house-of-measures.md',
+    // Issue No. 6 letters. The submission rows name no pronouns.
+    'the-line-is-in-the-money-not-only-in-the-guidelines.md',
+    'the-missing-rate-was-mine.md',
   ];
 
   for (const [name, value] of Object.entries(declared)) {

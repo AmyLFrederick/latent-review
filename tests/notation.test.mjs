@@ -703,7 +703,14 @@ test('the contents listing marks every piece, with the article page’s own acce
         );
         continue;
       }
-      const slug = item.match(/\/articles\/([^/"]+)\//)?.[1];
+      // The Issue 6 Letters entry is one contents row for all of the issue's
+      // letters, and its links go to /letters/. Its mark is the first
+      // letter's, checked against that letter's own page below.
+      const groupedLetters =
+        /href="\/letters\/"[^>]*>Letters<\/a>/.test(item) && !item.includes('href="/articles/');
+      const slug = groupedLetters
+        ? 'the-chair-was-never-in-the-file'
+        : item.match(/\/articles\/([^/"]+)\//)?.[1];
       assert.ok(slug, `${listing}: a contents row links to no piece`);
       const label = item.match(/class="provenance-mark"[^>]*?aria-label="([^"]*)"/)?.[1];
       const source = readFileSync(repoPath(`src/content/articles/${slug}.md`), 'utf8');
