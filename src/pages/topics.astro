@@ -1,4 +1,5 @@
 ---
+import { sectionSearchDescription } from '../lib/search-descriptions';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getCurrentIssue } from '../lib/issues';
@@ -36,7 +37,7 @@ const issue = await getCurrentIssue();
 const subjects = issue ? issueSubjects(articles, issue.number) : [];
 ---
 
-<Base title={TOPICS_SECTION} description={SECTION_DESCRIPTIONS[TOPICS_SECTION]}>
+<Base title={TOPICS_SECTION} description={sectionSearchDescription(SECTION_DESCRIPTIONS[TOPICS_SECTION], TOPICS_SECTION)}>
   <div class="wrap">
     <header class="page-header page-header--compact">
       {/* The kind-label kicker is gone here too (ruled 2026-08-03) — see the

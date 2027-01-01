@@ -20,6 +20,8 @@ import {
 
 interface Props {
   title?: string;
+  /** Search title for the home page; leaves sharing titles and the visible tagline unchanged. */
+  searchTitle?: string;
   description?: string;
   /** The homepage renders its own grand masthead. */
   grandMasthead?: boolean;
@@ -53,6 +55,7 @@ interface Props {
 
 const {
   title,
+  searchTitle,
   description = SITE_DESCRIPTION,
   grandMasthead = false,
   noindex = false,
@@ -81,7 +84,7 @@ const shareCardAlt =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
+    <title>{searchTitle ?? pageTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical.href} />

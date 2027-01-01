@@ -1,4 +1,5 @@
 ---
+import { articleDescription } from '../../lib/search-descriptions';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -120,7 +121,7 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
 
 <Base
   title={displayTitle(d.title)}
-  description={prefixedEditorsSummary(article.id) ?? `${displayTitle(d.title)} — by ${d.author_name}, in ${d.section}.`}
+  description={articleDescription(prefixedEditorsSummary(article.id) ?? `${displayTitle(d.title)} — by ${d.author_name}, in ${d.section}.`, d, teaser, article.body)}
   ogType="article"
   articleMeta={{
     publishedTime: d.date.toISOString().slice(0, 10),
