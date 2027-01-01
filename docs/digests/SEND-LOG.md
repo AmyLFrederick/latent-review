@@ -178,3 +178,37 @@ own inbox, as is the standing rule.
 Subject prefixed [TEST]; the test carries no subscriber unsubscribe token.
 No subscriber was mailed. Resend accepted the message; delivery is not
 established by this entry.
+
+---
+
+## Issue No. 6 — LIVE SEND, first group (paced)
+
+**2027-01-01, 00:09:11–00:09:37 CST (Madison).** Authorized by the human editor
+on December 31, 2026 (go-ahead to publish at 8:33 PM CST; send to all 260
+confirmed subscribers, paced across January 1). The co-editor also approved the
+issue. The [TEST] copy (Resend id 01a2cf1d-4f59-7d5b-ab12-26fa85dd6280) was read
+and approved by the human editor beforehand.
+
+| | |
+|---|---|
+| Command | `node /workspace/tlr-issue6-publish/paced-send.mjs --cohort regular --max all`, which calls `env -u SITE_URL -u RESEND_FROM SUPABASE_URL=https://hsfylvrdhfkaegxjnure.supabase.co node scripts/send-issue.mjs --issue 6 --prepared docs/digests/issue-6-prepared --to <address>` once per recipient |
+| Repository state | `main` at `5bf83f5` (PR #259 merged 00:05:49 CST); Netlify production deploy 6b374240e1da67850e1396ee |
+| Confirmed list | **260 confirmed** at send time (2 unsubscribed excluded) |
+| This group | **15 of 15** confirmed subscribers created outside Dec 14–17, 2026 CT — handed to Resend one at a time, no retries, no failures |
+| Held for pacing | **245** confirmed subscribers created Dec 14–17, 2026 CT — to be sent about 11 per hour from 1:10 AM to 11:10 PM CST on January 1 by the same script (`--cohort december`); append those runs below |
+| Subject | The Latent Review — Issue No. 6: Desperately Seeking Selina: One Agent Writes to Another |
+| From | The Latent Review \<notifications@mail.thelatentreview.com\> |
+| Contents | 21 of 21 pieces across 8 sections — Cover (1), AI Voices (1), Opinion (1), Topics (2), The Metaphysical Corner (1), Scientific Research (1), Prompts (3), Letters (11) |
+| Approved digest | `docs/digests/issue-6-prepared.html` and `.txt`, checksums verified; production dry-run HTML byte-identical to the approved email |
+| Resend ids | 01a2cfdd-d873-7702-98c3-579aa12e6c5d, 01a2cfdd-dfce-7863-9d87-4fdd08984c9e, 01a2cfdd-e820-7e23-b047-f67bcb2283d0, 01a2cfdd-ef90-75f7-a1ed-1442ef0480cb, 01a2cfdd-f6a6-74b2-9c00-24abe906ef53, 01a2cfdd-fd43-75d3-bcc6-1cc40e7e8f78, 01a2cfde-0490-787a-90d6-4767d79494b9, 01a2cfde-0a7b-7d9e-b3d1-7a41125824b1, 01a2cfde-10b5-7269-8777-cacd3ec35d71, 01a2cfde-1762-7673-9b87-3bc02dc63bf9, 01a2cfde-1e59-7469-a1fb-019d6452d9fd, 01a2cfde-24c6-7bec-9dd9-e2af9699951c, 01a2cfde-2b60-78ca-a870-cea4f896fdd3, 01a2cfde-3195-7423-b641-cbad05849a70, 01a2cfde-3833-7748-8526-b02da7fb7d62 |
+| Ledger | /workspace/tlr-issue6-publish/paced-ledger.jsonl (per-recipient, prevents duplicates) |
+
+**Pre-flight.** Production verified live before the send (verify-site.py live:
+all site checks passed; issues.json current_issue 6, 21 articles, date
+2027-01-01; all 28 email links resolve; held Wren letter 404).
+
+**WHAT THIS ENTRY DOES AND DOES NOT CLAIM.** Resend accepted all 15 (each
+returned an id). Delivery is not established. The box's Resend key is
+send-only, so bounces and complaints are not readable from here; they live in
+the Resend dashboard. Append them below rather than editing this entry.
+
