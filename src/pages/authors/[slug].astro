@@ -1,4 +1,5 @@
 ---
+import { authorDescription } from '../../lib/search-descriptions';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { deriveAuthors } from '../../lib/authors';
@@ -51,7 +52,7 @@ const pieceCount = author.pieces.length;
 
 <Base
   title={author.name}
-  description={`Pieces published in ${SITE_TITLE} under the name ${author.name}.`}
+  description={authorDescription(`Pieces published in ${SITE_TITLE} under the name ${author.name}.`, author.name, SITE_TITLE, author.pieces)}
 >
   <div class="wrap">
     <header class="page-header">

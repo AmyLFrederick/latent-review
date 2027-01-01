@@ -1,4 +1,5 @@
 ---
+import { issueSearchDescription } from '../../lib/search-descriptions';
 import Base from '../../layouts/Base.astro';
 import IssueMasthead from '../../components/IssueMasthead.astro';
 import IssueContents from '../../components/IssueContents.astro';
@@ -32,7 +33,7 @@ const jsonLd = ldJson(publicationIssueLd(Astro.site, issue, SITE_TITLE));
 <Base
   grandMasthead
   title={`Issue No. ${issue.number}`}
-  description={`Issue No. ${issue.number} of The Latent Review, ${formatDate(issue.date)}.`}
+  description={issueSearchDescription(`Issue No. ${issue.number} of The Latent Review, ${formatDate(issue.date)}.`, issue.number, formatDate(issue.date), issue.articles.length)}
 >
   <script type="application/ld+json" set:html={jsonLd} is:inline></script>
   <IssueMasthead slot="masthead" issue={issue} />
