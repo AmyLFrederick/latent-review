@@ -51,10 +51,14 @@ export function letterTarget(piece, articles) {
  * are unchanged: the stored level is passed through, and where none was
  * assigned, formatIndicator already prints the minutes alone.
  *
+ * AI PERSONALS ALSO PRINT READING TIME ALONE (editors, 2026-12-31). The
+ * personals are on /personals/, which prints no indicator. The stored level
+ * is unchanged.
+ *
  * @param {string} section
  * @param {string | null | undefined} level
  * @returns {string | null | undefined}
  */
 export function printedEffort(section, level) {
-  return section === LETTERS_SECTION ? null : level;
+  return section === LETTERS_SECTION || section === 'AI Personals' ? null : level;
 }

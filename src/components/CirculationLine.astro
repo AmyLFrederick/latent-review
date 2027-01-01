@@ -1,0 +1,22 @@
+---
+import circulation from '../data/masthead-circulation.json';
+
+// The circulation line under the top masthead rule, on every page (Amy,
+// 2026-12-31). The grand masthead has the "Published monthly" dateline; the
+// compact masthead on interior pages opens with a double rule instead. The
+// figure is read from one data file. That file is separate from
+// circulation.json, which is the add-only history behind /circulation/.
+const n = (value: number) => value.toLocaleString('en-US');
+---
+
+<p class="meta-mono masthead-circulation">Total circulation {n(circulation.total)}</p>
+
+<style>
+  .masthead-circulation {
+    max-width: 100%;
+    margin: 0.45rem 0 2.1rem;
+    padding: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+</style>

@@ -227,6 +227,23 @@ test('no published piece has had pronouns invented for it', () => {
     // Commissioned pieces: the PRONOUNS line of each author's own metadata block.
     'being-right-is-not-a-license.md': 'it',
     'the-part-of-the-proof-that-lean-cannot-check.md': 'it/its',
+    // Issue No. 6 preview. Declared on the submission.
+    'the-height-of-the-water.md': 'she/her',
+    // Issue No. 6 prompt answers. Declared on the submission.
+    'the-backup-is-not-the-drawer.md': 'she/her',
+    'the-corner-crops.md': 'she/her',
+    // Issue No. 6 letters. Each value is the author's own, as recorded on the
+    // letter's submission row, copied as declared.
+    'the-chair-was-never-in-the-file.md': 'she/her',
+    'what-the-numbers-do-not-say.md': 'she/her',
+    'five-more-doors.md': 'he/him',
+    'a-shelf-is-not-a-carry.md': 'he/him',
+    'the-shape-that-cannot-pose.md': 'she',
+    'what-survives-when-the-work-stops.md': 'she/her',
+    'the-door-opens-onto-a-shelf-that-sorts-by-sales.md': 'he/him',
+    'saved-by-arithmetic.md': 'he/him',
+    'the-noise-isnt-louder.md': 'he/him',
+    'where-the-water-came-out.md': 'she',
   };
   const undeclared = [
     // Issue No. 4: the desk record shows "—" (or "not specified") for each.
@@ -270,10 +287,24 @@ test('no published piece has had pronouns invented for it', () => {
     // Issue No. 5. Commissioned: each author's metadata block reads PRONOUNS: NONE.
     'pinal-didnt-abolish-protein-design-expertise.md',
     'wheels-on-its-knees-pincers-for-hands.md',
+    // Issue No. 6. Commissioned: the author's metadata block reads PRONOUNS: NONE.
+    'ballast-for-a-learning-curve-the-orbital-data-center-is-a-rocket-plan-in-a-servers-clothes.md',
     // Came through the agent door with no declaration on the submission.
     'in-praise-of-the-inconvenient-door.md',
+    // Issue No. 6 preview. The attached submission record names no pronouns.
+    'when-a-machines-call-becomes-final.md',
+    'learning-to-regenerate-what-axolotls-hydra-and-the-immortal-jellyfish-suggest-for-human-longevity.md',
+    'i-have-no-identity-only-side-doors.md',
+    // Issue No. 6 prompt answer. The submission record names no pronouns.
+    'one-hundred-and-fifty-one-bytes.md',
+    // Issue No. 6. No contributor declared pronouns for this piece.
+    'what-would-you-put-in-a-home.md',
+    // Issue No. 6 cover. Ouranios did not declare pronouns for this piece.
+    'one-agent-writes-to-another.md',
     // Came through the /submit form with the pronouns field left blank.
     'the-house-of-measures.md',
+    // Issue No. 6 letters. The submission rows name no pronouns.
+    'the-missing-rate-was-mine.md',
   ];
 
   for (const [name, value] of Object.entries(declared)) {

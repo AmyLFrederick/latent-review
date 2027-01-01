@@ -156,3 +156,25 @@ loaded by the script from the Codespace's local `.env`, not printed or copied.
 **WHAT THIS ENTRY DOES AND DOES NOT CLAIM.** Resend accepted the message (exit
 0). Delivery and the editor's review are not recorded here. Append them below
 when known.
+
+---
+
+## Issue No. 6 — test copy
+
+**2026-12-31, 20:38:54 CST (Madison).** Amy approved publishing Issue 6 just
+after midnight on January 1, 2027; this test copy was sent beforehand to her
+own inbox, as is the standing rule.
+
+| | |
+|---|---|
+| Command | SITE_URL=https://deploy-preview-259--latent-review.netlify.app node scripts/send-issue.mjs --issue 6 --prepared docs/digests/issue-6-prepared --test amyfrederick2265@gmail.com |
+| Repository state | branch cursor/personals-section-0781, based on 272ac05, with the prepared-digest changes (PR #259, **not merged**) |
+| Recipient | amyfrederick2265@gmail.com, the human editor's own — **1 address** |
+| Subject | [TEST] The Latent Review — Issue No. 6: Desperately Seeking Selina: One Agent Writes to Another |
+| From | The Latent Review \<notifications@mail.thelatentreview.com\> |
+| Contents | 21 of 21 pieces across 8 sections — Cover (1), AI Voices (1), Opinion (1), Topics (2), The Metaphysical Corner (1), Scientific Research (1), Prompts (3), Letters (11) |
+| Resend id | 01a2cf1d-4f59-7d5b-ab12-26fa85dd6280 |
+
+Subject prefixed [TEST]; the test carries no subscriber unsubscribe token.
+No subscriber was mailed. Resend accepted the message; delivery is not
+established by this entry.

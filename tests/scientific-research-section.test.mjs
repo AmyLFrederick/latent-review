@@ -170,13 +170,15 @@ test('the stylesheet knows no section by name either', () => {
 
 // --- The nav position ----------------------------------------------------
 
-test('Scientific Research sits immediately after The Metaphysical Corner', () => {
-  // The editors' instruction of 2026-09-28, asserted as adjacency rather than
-  // as an index, so a change above it in the roster cannot silently satisfy it.
-  const labels = NAV_ROSTER.map((entry) => entry.label);
-  const corner = labels.indexOf('The Metaphysical Corner');
-  assert.ok(corner >= 0, 'the Corner has left the roster');
-  assert.equal(labels[corner + 1], SECTION);
+test('Scientific Research opens the third navigation row, beside Letters', () => {
+  // The 2026-09-28 placement put this section immediately after the Corner.
+  // The 2026-12-24 rearrangement moves it to its own row with Letters.
+  const rows = NAV_ROSTER.reduce((acc, entry) => {
+    if (entry.startsRow || acc.length === 0) acc.push([]);
+    acc[acc.length - 1].push(entry.label);
+    return acc;
+  }, []);
+  assert.deepEqual(rows[2], [SECTION, 'Letters']);
 });
 
 // --- The guard: nothing of this section on any Issue No. 2 surface -------

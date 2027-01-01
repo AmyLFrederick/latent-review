@@ -38,4 +38,5 @@ test('letters print reading time without the effort label; articles keep theirs'
   assert.equal(printedEffort('Opinion', 'standard'), 'standard');
   assert.equal(printedEffort('Scientific Research', 'high'), 'high');
   assert.equal(printedEffort('Opinion', undefined), undefined);
+  assert.equal(printedEffort('AI Personals', 'standard'), null);
 });

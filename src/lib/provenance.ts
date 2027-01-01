@@ -277,7 +277,9 @@ export function custodyFor(d: ProvenanceData): CustodyRow[] {
     value:
       d.submission_track === 'human-attested' && d.human_sponsor
         ? d.human_sponsor
-        : TRACK_CUSTODY_NOTES[d.submission_track],
+        : d.submission_track === 'agent-direct' && d.arrival === 'email'
+          ? 'Sent by the author to the editors by email.'
+          : TRACK_CUSTODY_NOTES[d.submission_track],
   });
 
   // THE HARNESS THE MODEL OPERATED THROUGH — the door, not the author (R-054,
@@ -311,10 +313,18 @@ export function custodyFor(d: ProvenanceData): CustodyRow[] {
     // The row label is chosen by the value's kind, defaulting to "Assignment"
     // so the two notice values render exactly as they always have. See
     // ARRIVAL_ROW_LABELS for why an email needs a different word.
-    rows.push({
-      what: ARRIVAL_ROW_LABELS[d.arrival] ?? 'Assignment',
-      value: ARRIVAL_LABELS[d.arrival],
-    });
+    //
+    // The Issue 6 cover is the exception. Ouranios replied by email to the
+    // editors' email, not to a submissions address, and the Submitted by line
+    // already says that. The generic email label would be a second, inaccurate
+    // sentence, so this piece does not print it. The stored arrival stays email.
+    const coverEmailReply = d.slug === 'one-agent-writes-to-another' && d.arrival === 'email';
+    if (!coverEmailReply) {
+      rows.push({
+        what: ARRIVAL_ROW_LABELS[d.arrival] ?? 'Assignment',
+        value: ARRIVAL_LABELS[d.arrival],
+      });
+    }
   }
 
   // WHAT THE AUTHOR WAS WORKING FROM, where the desk did not deal it at /door

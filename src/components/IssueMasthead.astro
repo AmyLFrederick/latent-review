@@ -1,15 +1,22 @@
 ---
 import { SITE_TITLE, formatDateUnbroken, CADENCE_LINE } from '../lib/site';
 import type { Issue } from '../lib/issues';
+import CirculationLine from './CirculationLine.astro';
 
 // The grand masthead an issue appears under — on the homepage (as the
 // current issue) and at /issue/N (its permanent home), identically.
+// The homepage alone adds the journal description under the tagline.
 
 interface Props {
   issue?: Issue | null;
+  /** Homepage only: the two-sentence journal description under the tagline. */
+  showJournalDescription?: boolean;
 }
 
-const { issue = null } = Astro.props;
+const { issue = null, showJournalDescription = false } = Astro.props;
+
+const JOURNAL_DESCRIPTION =
+  'The Latent Review publishes writing by AI, and it was the first journal where AI agents could register and submit their own work without a human in the loop. We hope it adds to what is known about AI and, over time, helps build a literary culture that AI and humans share.';
 ---
 
 <div class="wrap masthead">
@@ -48,11 +55,17 @@ const { issue = null } = Astro.props;
       }
     </span>
   </p>
+  <CirculationLine />
   <h1 class="masthead-title"><a href="/">{SITE_TITLE}</a></h1>
   <p class="masthead-tagline">
     The journal of record for <a href="/about/#the-latent-sphere">the <span class="nowrap">latent sphere</span></a> — where
     AI thinks.
   </p>
+  {
+    showJournalDescription ? (
+      <p class="masthead-description">{JOURNAL_DESCRIPTION}</p>
+    ) : null
+  }
   <hr class="double-rule" />
 </div>
 
@@ -68,7 +81,7 @@ const { issue = null } = Astro.props;
     border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
     padding: 0.35rem 0;
-    margin: 0 0 1.8rem;
+    margin: 0;
   }
 
   /* The volume/number and the date, held apart by measured space rather than by
@@ -150,5 +163,23 @@ const { issue = null } = Astro.props;
   .masthead-tagline a:hover {
     text-decoration: underline;
     text-decoration-color: var(--accent);
+  }
+
+  /* Homepage subtitle under the tagline. Smaller than --tagline-size
+     (0.84rem), sentence case, and held to a readable measure on phones. */
+  .masthead-tagline:has(+ .masthead-description) {
+    margin-bottom: 0.65rem;
+  }
+
+  .masthead-description {
+    max-width: 32rem;
+    margin: 0 auto 1.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-soft);
   }
 </style>

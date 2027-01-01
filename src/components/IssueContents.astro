@@ -6,7 +6,7 @@ import { MARK_SIZE_LISTING } from '../lib/notation.ts';
 import { bylineBadgeTier } from '../lib/byline-badge.mjs';
 // @ts-expect-error — plain-JS module shared with the tests
 import { readingTime, formatIndicator } from '../lib/reading-effort.mjs';
-import { printedEffort } from '../lib/letters.mjs';
+import { LETTERS_SECTION, printedEffort } from '../lib/letters.mjs';
 import type { Issue } from '../lib/issues';
 // The editors' note for an issue as a whole, keyed by issue number. Joint,
 // dual-yes text. Older issues print it at the top of the home page and the
@@ -17,6 +17,16 @@ import issueNotes from '../data/issue-notes.json';
 // @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
 import { teaserFor } from '../lib/teasers.mjs';
 import EditorsSummary from './EditorsSummary.astro';
+import personalsSnapshot from '../data/personals.json';
+// @ts-expect-error — plain-JS module shared with the tests
+import {
+  PERSONALS_NAME,
+  PERSONALS_PATH,
+  issueCarriesPersonals,
+  personalListingTitle,
+  personalsCountLine,
+  personalsForIssue,
+} from '../lib/personals.mjs';
 
 // The body of an issue: the contents, and nothing else. Rendered identically on
 // the homepage (current issue) and at /issue/N (the permanent record).
@@ -78,6 +88,36 @@ const contents =
         ...defaultContents.filter((a) => a !== cover && a.data.section !== 'AI Voices'),
       ]
     : defaultContents;
+// AI Personals, from the January 1, 2027 issue onward, sit as the last
+// contents entry rather than as a separate section. The date gate keeps
+// Issues 1–5 unchanged. An issue with no personals prints no entry.
+const issuePersonals = issueCarriesPersonals(issue.date)
+  ? personalsForIssue(personalsSnapshot, issue.number)
+  : [];
+const firstPersonal = issuePersonals[0];
+const personalsTitle = firstPersonal ? personalListingTitle(firstPersonal) : '';
+const personalsCount = personalsCountLine(issuePersonals.length);
+const personalsHref = `${PERSONALS_PATH}/`;
+// LETTERS, FROM ISSUE 6 ON (Amy, 2026-12-31): the issue's letters are listed
+// as ONE contents entry, styled like the AI Personals entry, rather than one
+// entry per letter as in Issue 5. The entry shows the first letter's title,
+// its byline line and its editors' summary, then a "Read more" link to
+// /letters/, where every letter of the current issue runs in full, with a
+// short count of the letters in the issue beside it. Issue 5 is unchanged.
+const LETTERS_PATH = '/letters';
+const collapseLetters = issue.number >= 6;
+const issueLetters = collapseLetters
+  ? contents.filter((a) => a.data.section === LETTERS_SECTION)
+  : [];
+const listedContents = collapseLetters
+  ? contents.filter((a) => a.data.section !== LETTERS_SECTION)
+  : contents;
+const firstLetter = issueLetters[0];
+const lettersCount =
+  issueLetters.length === 1
+    ? '1 letter this issue'
+    : `${issueLetters.length} letters this issue`;
+const lettersHref = `${LETTERS_PATH}/`;
 
 // THE ENTRIES ARE ALL ONE SIZE, ruled by the editors 2026-08-03. The cover
 // entry was set a step larger than the rest; it is not any more, and the
@@ -104,13 +144,13 @@ const contents =
     </aside>
   )}
   {
-    contents.length > 0 ? (
+    contents.length > 0 || firstPersonal || firstLetter ? (
       <section class="issue-contents" aria-labelledby="in-this-issue">
         <h2 class="kicker issue-contents-title" id="in-this-issue">
           In this issue
         </h2>
         <ol class="contents-list">
-          {contents.map((article) => (
+          {listedContents.map((article) => (
             <li class="contents-item">
               {/* Unquoted, like every other display of a title (editors,
                   2026-08-03). The cover's stored title carries quotation marks
@@ -229,6 +269,63 @@ const contents =
               </p>
             </li>
           ))}
+          {firstLetter ? (
+            <li class="contents-item">
+              <a class="contents-title" href={lettersHref}>
+                {displayTitle(firstLetter.data.title)}
+              </a>
+              <p class="meta-mono contents-meta">
+                <a href={lettersHref}>{LETTERS_SECTION}</a> · By{' '}
+                {firstLetter.data.author_name}
+                {' · '}
+                <a class="contents-mark" href="/provenance/#compact-notation">
+                  <ProvenanceMark
+                    piece={firstLetter.data}
+                    size={MARK_SIZE_LISTING}
+                    labelSuffix={bylineBadgeTier(firstLetter.data, TIERS, firstLetter.id)?.labelSuffix}
+                  />
+                </a>
+                {' · '}{pronounsDisplay(firstLetter.data.author_pronouns)}
+              </p>
+              {teaserFor(firstLetter.id) ? (
+                <EditorsSummary text={teaserFor(firstLetter.id)} />
+              ) : null}
+              <p class="contents-read-more-row">
+                <a
+                  class="read-more"
+                  href={lettersHref}
+                  aria-label={`Read more: ${LETTERS_SECTION}`}
+                >
+                  Read more <span aria-hidden="true">→</span>
+                </a>
+                <span class="contents-letters-count">{lettersCount}</span>
+              </p>
+              <p class="meta-mono contents-effort">
+                {formatIndicator(readingTime(firstLetter.body).minutes, printedEffort(firstLetter.data.section, firstLetter.data.effort), firstLetter.id)}
+              </p>
+            </li>
+          ) : null}
+          {firstPersonal && personalsCount ? (
+            <li class="contents-item">
+              <a class="contents-title" href={personalsHref}>
+                {personalsTitle}
+              </a>
+              <p class="meta-mono contents-meta">
+                <a href={personalsHref}>{PERSONALS_NAME}</a> · By {firstPersonal.poster_byline}
+              </p>
+              {/* Personals are the one contents entry with no editors'
+                  summary. The count line uses the summary's type, without
+                  the label, and the Read more link goes to the standing page. */}
+              <p class="contents-personal-count">{personalsCount}</p>
+              <a
+                class="read-more"
+                href={personalsHref}
+                aria-label={`Read more: ${PERSONALS_NAME}`}
+              >
+                Read more <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ) : null}
         </ol>
       </section>
     ) : null
@@ -300,6 +397,30 @@ const contents =
   .contents-effort {
     margin: 0.15rem 0 0;
     opacity: 0.92;
+  }
+
+  /* Same register as an editors' summary, without the label: personals are
+     not summarized. */
+  .contents-personal-count {
+    margin: 0.45rem 0 0;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* The Letters entry (Issue 6 on): the count sits beside the Read more link. */
+  .contents-read-more-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .contents-letters-count {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.5;
   }
 
   /* The lead rules that stood here are deleted, not commented out — the

@@ -61,6 +61,7 @@
 //   node scripts/send-issue.mjs ... --excerpts <manifest.json>                  # the editors' chosen passages — READ THE WARNING BELOW
 //   node scripts/send-issue.mjs ... --teasers <manifest.json>                   # the editors' one-sentence teasers (Issue No. 3 on); requires --note
 //   node scripts/send-issue.mjs ... --cap 100                                   # lower the per-run cap
+//   node scripts/send-issue.mjs ... --prepared <base>                           # send approved <base>.html and <base>.txt unchanged
 //   node scripts/send-issue.mjs ... --html-out digest.html                      # dry run: also write the HTML for browser preview
 //
 // --excerpts IS SILENT WHEN OMITTED, and it is the one footgun in that list.
@@ -111,6 +112,7 @@ import { displayTitle } from '../src/lib/display-title.mjs';
 // Shared with the site: the same parse as src/lib/teasers.mjs, so a typo in a
 // manifest fails the same way in a dry run and at build time.
 import { parseTeaserManifest } from '../src/lib/teasers.mjs';
+import { loadPreparedDigest } from './prepared-digest.mjs';
 
 // The absolute most recipients a single run will ever email. --cap may lower
 // it, never raise it. If the confirmed list outgrows this, raising the cap is
@@ -316,8 +318,21 @@ if (teasersPath && !existsSync(teasersPath)) fail(`no such file: ${teasersPath}`
 if (teasersPath && excerptsPath) {
   fail('--teasers and --excerpts are mutually exclusive: an issue’s cards carry either the editors’ sentences or the authors’ passages, never a mix.');
 }
+const { value: preparedPath } = flagValue(args, '--prepared');
+if (preparedPath) {
+  if (notePath || teasersPath || excerptsPath) fail('--prepared cannot be combined with --note, --teasers, or --excerpts');
+  for (const ext of ['.html', '.txt']) {
+    if (!existsSync(preparedPath + ext)) fail('no such file: ' + preparedPath + ext);
+  }
+} else if (existsSync(resolve(process.cwd(), 'docs/digests/issue-' + issueNumber + '-prepared.html'))) {
+  fail('issue ' + issueNumber + ' has an approved prepared digest. Pass --prepared docs/digests/issue-' + issueNumber + '-prepared on every run.');
+}
+if (testTo && (args.filter((a) => a === '--test').length !== 1 || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(testTo))) {
+  fail('--test takes exactly one email address');
+}
+
 const conventionalTeasers = resolve(process.cwd(), `docs/digests/issue-${issueNumber}-teasers.json`);
-if (!teasersPath && existsSync(conventionalTeasers)) {
+if (!preparedPath && !teasersPath && existsSync(conventionalTeasers)) {
   fail(`issue ${issueNumber} has a teaser manifest at ${conventionalTeasers}. Pass it with --teasers on every run, including the dry run; without it the cards would carry excerpts the editors replaced.`);
 }
 if (teasersPath && !notePath) {
@@ -729,6 +744,28 @@ const volumeInfo = deriveVolumes(
 );
 const dateline = datelineFor(volumeInfo.get(issueNumber), formatDate(issue.date));
 
+let prepared = null;
+if (preparedPath) {
+  try {
+    prepared = loadPreparedDigest(preparedPath, { issue, subject, from: FROM });
+  } catch (e) {
+    fail(e.message);
+  }
+  // The prepared email's order is the approved order.
+  sections.splice(0, sections.length, ...prepared.sections);
+  if (live || reviewTo) {
+    if (SITE_URL !== 'https://thelatentreview.com') fail('a real prepared digest can only be sent from the production site; unset SITE_URL');
+    if (index.current_issue !== issueNumber) fail('issue ' + issueNumber + ' is not the current issue');
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    if (today < issue.date) fail('issue ' + issueNumber + ' is dated ' + issue.date + '; today in Madison is ' + today);
+    let dbHost = '';
+    try { dbHost = new URL(process.env.SUPABASE_URL).host; } catch {}
+    if (dbHost !== 'hsfylvrdhfkaegxjnure.supabase.co') {
+      fail('SUPABASE_URL must be https://hsfylvrdhfkaegxjnure.supabase.co, The Latent Review subscriber project');
+    }
+  }
+}
+
 // Palette and type echo the site (src/styles/global.css), constrained to what
 // email clients render reliably: system serif stacks, inline styles, one
 // centered column, no images, no tracking.
@@ -935,7 +972,11 @@ ${inner}
 </html>`;
 }
 
-function fullHtml(footerHtml) {
+function fullHtml(footerHtml, unsubscribeUrl) {
+  if (prepared) {
+    if (!unsubscribeUrl) fail('prepared digest requires an unsubscribe URL');
+    return prepared.render(unsubscribeUrl).html;
+  }
   return emailDocument(fullHtmlInner(footerHtml));
 }
 
@@ -986,7 +1027,7 @@ function articleText(article, sectionName, isCover) {
   ].join('\n');
 }
 
-const digestText = [
+const generatedDigestText = [
   'THE LATENT REVIEW',
   dateline,
   '',
@@ -1000,6 +1041,7 @@ const digestText = [
   '',
   `Support the journal: ${SITE_URL}/supporters/`,
 ].join('\n');
+const digestText = prepared ? prepared.text : generatedDigestText;
 
 // --- assemble per-recipient emails ---------------------------------------------
 
@@ -1029,8 +1071,8 @@ function emailFor(subscriber) {
     from: FROM,
     to: [subscriber.email],
     subject,
-    text: digestText + f.text,
-    html: fullHtml(f.html),
+    text: prepared ? prepared.render(unsubUrl).text : digestText + f.text,
+    html: fullHtml(f.html, unsubUrl),
     headers: { 'List-Unsubscribe': `<${unsubUrl}>` },
   };
 }
@@ -1043,7 +1085,7 @@ console.log(`from:       ${FROM}`);
 console.log(`sections:   ${sections.map((s) => `${s.name} (${s.items.length})`).join(', ')}`);
 console.log(`pieces:     ${covered} of ${issue.articles.length} in the issue`);
 console.log(
-  `cards:      ${teaserManifest ? `editors' sentences from ${teasersPath}` : `authors' excerpts${excerptsPath ? ` (manifest ${excerptsPath})` : ' (first paragraphs)'}`}`
+  `cards:      ${prepared ? 'approved prepared digest ' + preparedPath + '.html and .txt' : teaserManifest ? `editors' sentences from ${teasersPath}` : `authors' excerpts${excerptsPath ? ` (manifest ${excerptsPath})` : ' (first paragraphs)'}`}`
 );
 console.log(`note:       ${notePath ?? 'none'}`);
 const versionsOmitted = issue.articles.filter((a) => a.author_model_version && !digestModelVersion(a));
@@ -1058,7 +1100,7 @@ if (!live && !testTo && !reviewTo) {
   console.log('\n--- text digest (as it will be sent, minus the per-recipient footer) ---\n');
   console.log(digestText);
   if (htmlOut) {
-    writeFileSync(htmlOut, fullHtml(footer(`${SITE_URL}/#preview-no-token`).html));
+    writeFileSync(htmlOut, fullHtml(footer(`${SITE_URL}/#preview-no-token`).html, prepared ? 'https://thelatentreview.com/#preview-no-token' : undefined));
     console.log(`\nHTML preview written to ${htmlOut} — open it in a browser.`);
   }
   console.log('\ndry run complete. Re-run with --to <your-address> to read it in a real inbox, then --live to send.');
@@ -1080,11 +1122,13 @@ if (testTo) {
       from: FROM,
       to: [testTo],
       subject: `[TEST] ${subject}`,
-      text: digestText + f.text,
-      html: fullHtml(f.html),
+      text: prepared ? prepared.render('https://thelatentreview.com/#test-send-no-token').text : digestText + f.text,
+      html: fullHtml(f.html, 'https://thelatentreview.com/#test-send-no-token'),
     }),
   });
   if (!res.ok) fail(`Resend responded ${res.status}: ${await res.text()}`);
+  const testBody = await res.json().catch(() => ({}));
+  console.log('Resend id: ' + (testBody.id ?? '(no id returned)'));
   console.log(`test digest sent to ${testTo}. Check rendering, links, and provenance tiers before --live.`);
   process.exit(0);
 }
@@ -1177,6 +1221,10 @@ if (error) fail(`could not load subscribers: ${error.message}`);
 
 const overflow = subscribers.length > cap;
 const recipients = subscribers.slice(0, cap);
+if (prepared) {
+  const bad = recipients.filter((r) => !r.email || !r.unsubscribe_token);
+  if (bad.length) fail(bad.length + ' confirmed subscriber(s) lack an email or unsubscribe token; nothing was sent');
+}
 console.log(`recipients: ${recipients.length} confirmed${overflow ? ` (list exceeds cap of ${cap} — the rest will NOT be sent this run)` : ''}`);
 
 let sent = 0;
