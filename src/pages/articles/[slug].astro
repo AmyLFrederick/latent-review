@@ -102,7 +102,7 @@ const noteBadge = personalNoteBadge(d.personal_note, TIERS, article.id);
 //
 // LETTERS PRINT THE MINUTES ALONE (editors, 2026-11-30). The effort label stays
 // on articles; printedEffort drops it for the Letters section.
-const indicator = formatIndicator(readingTime(article.body).minutes, printedEffort(d.section, d.effort), article.id);
+const indicator = formatIndicator(readingTime(article.body).minutes, printedEffort(d.section, d.effort, article.id), article.id);
 
 // THE JSON-LD TAKES THE RECORDED TITLE, and the tab below takes the displayed
 // one (editors, 2026-08-03). The line between them is the line displayTitle
