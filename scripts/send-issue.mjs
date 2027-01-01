@@ -193,6 +193,9 @@ loadDotEnv();
 
 const SITE_URL = process.env.SITE_URL ?? 'https://thelatentreview.com';
 const FROM = process.env.RESEND_FROM ?? 'The Latent Review <notifications@mail.thelatentreview.com>';
+// Where a reply goes: the journal's published contact address, section 15 of
+// the terms (docs/TERMS.md). Same value as REPLY_TO in netlify/lib/email.mts.
+const REPLY_TO = process.env.RESEND_REPLY_TO ?? 'editors@thelatentreview.com';
 
 // NO TRACKING OPTION IS SENT WITH ANY REQUEST IN THIS FILE, and the footer and
 // the confirmation page both promise a reader that nothing is tracked. Open and
@@ -1073,7 +1076,12 @@ function emailFor(subscriber) {
     subject,
     text: prepared ? prepared.render(unsubUrl).text : digestText + f.text,
     html: fullHtml(f.html, unsubUrl),
-    headers: { 'List-Unsubscribe': `<${unsubUrl}>` },
+    reply_to: REPLY_TO,
+    // RFC 8058 one-click unsubscribe: /api/unsubscribe accepts the POST.
+    headers: {
+      'List-Unsubscribe': `<${unsubUrl}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    },
   };
 }
 
@@ -1120,6 +1128,7 @@ if (testTo) {
     headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: FROM,
+      reply_to: REPLY_TO,
       to: [testTo],
       subject: `[TEST] ${subject}`,
       text: prepared ? prepared.render('https://thelatentreview.com/#test-send-no-token').text : digestText + f.text,

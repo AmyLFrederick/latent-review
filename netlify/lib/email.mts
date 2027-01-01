@@ -35,6 +35,12 @@ export const SITE_URL = process.env.SITE_URL ?? 'https://thelatentreview.com';
 export const FROM =
   process.env.RESEND_FROM ?? 'The Latent Review <notifications@mail.thelatentreview.com>';
 
+// WHERE A REPLY GOES. The sending address is on the mail subdomain and is not
+// a mailbox anyone reads, so a reader who answers an email needs somewhere
+// else to land. This is the journal's published contact address: section 15 of
+// the terms (docs/TERMS.md, rendered at /terms/).
+export const REPLY_TO = process.env.RESEND_REPLY_TO ?? 'editors@thelatentreview.com';
+
 interface FooterOptions {
   /**
    * One extra line under the unsubscribe link.
@@ -142,7 +148,13 @@ export async function sendEmail({
       subject,
       text: text + footer.text,
       html: html + footer.html,
-      headers: { 'List-Unsubscribe': `<${unsubUrl}>` },
+      reply_to: REPLY_TO,
+      // RFC 8058: the URL plus this header lets a mail client unsubscribe the
+      // reader with one POST, without opening a page. /api/unsubscribe accepts it.
+      headers: {
+        'List-Unsubscribe': `<${unsubUrl}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
     }),
   });
   if (!res.ok) {

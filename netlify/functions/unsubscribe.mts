@@ -52,9 +52,22 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   if (req.method === 'POST') {
+    // TWO KINDS OF POST ARRIVE HERE.
+    //
+    // The button on the page above posts the token in the form body, and that
+    // path is unchanged. A mail client offering one-click unsubscribe (RFC 8058)
+    // instead POSTs to the List-Unsubscribe URL itself, so the token is in the
+    // query string, and its body is `List-Unsubscribe=One-Click`. Both bodies
+    // are form-encoded, so one read serves both. The one-click body is only
+    // honoured when it says exactly that; any other body is read as the form.
     let token = '';
     try {
-      token = String((await req.formData()).get('token') ?? '');
+      const form = await req.formData();
+      if (String(form.get('List-Unsubscribe') ?? '') === 'One-Click') {
+        token = new URL(req.url).searchParams.get('token') ?? '';
+      } else {
+        token = String(form.get('token') ?? '');
+      }
     } catch {
       return invalid();
     }
