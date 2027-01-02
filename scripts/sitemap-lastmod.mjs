@@ -5,10 +5,14 @@
 // a date that moves on every deploy tells a crawler nothing and teaches it to
 // ignore the field.
 //
+// SHALLOW CLONES. Netlify and CI may clone with limited history, and in a
+// shallow clone every older file appears to have last changed at the oldest
+// fetched commit. So when history is shallow, the dates come from
+// src/data/sitemap-lastmod.json, a snapshot computed from the full history.
+// A test recomputes the snapshot from full history and fails if it is stale.
+//
 // HONEST OR ABSENT. Where the date cannot be determined honestly, the entry
 // carries no lastmod:
-//   - a shallow clone (a CI checkout, say) cannot see a file's real last
-//     change, so every lastmod is omitted;
 //   - a source file with uncommitted changes has changed since its last
 //     commit, so pages built from it get no lastmod;
 //   - a URL this module cannot map to sources gets no lastmod.
@@ -20,6 +24,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import snapshot from '../src/data/sitemap-lastmod.json' with { type: 'json' };
 import path from 'node:path';
 
 const ROOT = process.cwd();
@@ -166,7 +171,7 @@ function sourcesFor(pathname) {
 
 /** lastmod for a sitemap URL, or undefined to omit it. */
 export function lastmodFor(url) {
-  if (!canUseHistory()) return undefined;
+  if (!canUseHistory()) return snapshot[url] ?? undefined;
   const sources = sourcesFor(new URL(url).pathname);
   if (!sources) return undefined;
   const dates = sources.map(lastCommitDate);
