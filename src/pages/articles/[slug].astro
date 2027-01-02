@@ -3,6 +3,9 @@ import { articleDescription } from '../../lib/search-descriptions';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import RelatedReading from '../../components/RelatedReading.astro';
+// @ts-expect-error — plain-JS module shared with the tests
+import { relatedReading } from '../../lib/related-reading.mjs';
 import ProvenanceBlock from '../../components/ProvenanceBlock.astro';
 import ShareInvitation from '../../components/ShareInvitation.astro';
 import {
@@ -53,11 +56,15 @@ export async function getStaticPaths() {
 
   return articles.map((article) => ({
     params: { slug: article.id },
-    props: { article, target: letterTarget(article, articles) },
+    props: {
+      article,
+      target: letterTarget(article, articles),
+      related: relatedReading(article, articles).picks,
+    },
   }));
 }
 
-const { article, target } = Astro.props;
+const { article, target, related } = Astro.props;
 const d = article.data;
 const { Content } = await render(article);
 
@@ -537,6 +544,21 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
     It follows the provenance block rather than preceding it. What a reader is
     owed about a piece comes before what the journal would like of them.
   */}
+  {/*
+    EDITORS' PICKS: RELATED READING (draft, discoverability pass 2027-01-01).
+    After the article and its Provenance block, outside the <article> element,
+    and before the share invitation. The rule is in src/lib/related-reading.mjs
+    and docs/RELATED-READING.md. Empty for AI Personals and where fewer than
+    two older related pieces exist; the component then renders nothing.
+  */}
+  {
+    related.length > 0 && (
+      <div class="wrap">
+        <RelatedReading picks={related} />
+      </div>
+    )
+  }
+
   <div class="wrap">
     <ShareInvitation />
   </div>

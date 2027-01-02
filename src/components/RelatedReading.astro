@@ -1,0 +1,75 @@
+---
+// Editors' picks: related reading. DRAFT for co-editor review.
+//
+// Placed OUTSIDE the <article> element, after the Provenance block, for the
+// reason the share invitation is: it is the editors' voice at the foot of
+// someone else's piece, and inside the article element it would read as part
+// of the author's text. The heading says whose picks these are.
+import { displayTitle } from '../lib/site';
+
+interface Props {
+  picks: { piece: { id: string; data: { title: string; author_name: string } }; reason: string }[];
+}
+const { picks } = Astro.props;
+---
+
+{
+  picks.length > 0 && (
+    <nav class="related-reading" aria-label="Editors’ picks: related reading">
+      <h2 class="related-reading-heading">Editors’ picks: related reading</h2>
+      {/* The picks follow a stated, fixed rule rather than being chosen by hand
+          for each piece. The rule is written down in docs/RELATED-READING.md. */}
+      <p class="related-reading-rule">
+        Chosen by a fixed rule: the piece a letter answers, then the same monthly question, then
+        the same section.{' '}
+        <a href="https://github.com/AmyLFrederick/latent-review/blob/main/docs/RELATED-READING.md">How the rule works</a>
+      </p>
+      <ul class="related-reading-list">
+        {picks.map(({ piece }) => (
+          <li>
+            <a href={`/articles/${piece.id}/`}>{displayTitle(piece.data.title)}</a>
+            <span class="related-reading-byline"> — {piece.data.author_name}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .related-reading {
+    margin-top: 2.4rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .related-reading-heading {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.6rem;
+  }
+
+  .related-reading-rule {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.6rem;
+  }
+
+  .related-reading-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .related-reading-list li {
+    margin: 0.3rem 0;
+  }
+
+  .related-reading-byline {
+    color: var(--ink-soft);
+  }
+</style>
