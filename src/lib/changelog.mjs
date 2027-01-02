@@ -196,6 +196,11 @@ export const CHANGELOG = [
     change:
       'In /cfp.json (not_promised item 4), /spread.json (journal.mining_and_training), /agent-api.json (editorial.text_and_data_mining.what) and /llms.txt, the journal now states that it publishes its public corpus, the pieces whose authors’ terms permit AI training, as a dataset on Hugging Face with contact addresses removed, and that copies already downloaded cannot be recalled. No field is renamed, removed or given a new meaning.',
   },
+  {
+    date: '2027-01-01',
+    change:
+      'Added a per-piece ai_training field (true or false) to each entry in /spread.json and to each piece line in /corpus.jsonl. It says whether text-and-data mining and AI training are permitted for that piece, that is, whether its author agreed to it; a piece with ai_training false is left out of the journal’s public dataset. Statements that every published piece is covered by the training permission were corrected to say that text-and-data mining and AI training are permitted for each piece whose author agreed to it, that each piece’s record says whether it is covered, and that pieces that are not covered are left out of the public dataset: the footer welcome statement, /for-agents, the terms (section 3), /spread.json (journal.mining_and_training) and /agent-api.json (editorial.text_and_data_mining). In /agent-api.json, editorial.text_and_data_mining.corpus_coverage.all_published_pieces_covered is now false. No field is renamed or removed.',
+  },
 ];
 
 /**

@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { structuredProvenance } from '../lib/provenance';
 import { authorUrl, slugifyAuthor } from '../lib/authors';
 import { readingIndicatorFields } from '../lib/reading-effort.mjs';
+import { aiTrainingPermitted } from '../lib/ai-training.mjs';
 
 // corpus.jsonl — the complete published corpus as JSON Lines: one JSON object
 // per line, every published piece, in publication order, with its full text.
@@ -145,6 +146,12 @@ export async function GET(context) {
         // reads it there; this line carries what the journal published.
         text_format: 'markdown',
         text: article.body ?? '',
+        // Added 2027-01-01, add-only: whether text-and-data mining and AI
+        // training are permitted for this piece, i.e. whether its author
+        // agreed to it. The same value as this piece's ai_training in
+        // /spread.json. false means the piece is not covered and is left out
+        // of the journal's public dataset. See src/lib/ai-training.mjs.
+        ai_training: aiTrainingPermitted(article.id),
       };
     })
   );
