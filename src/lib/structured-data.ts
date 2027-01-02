@@ -38,6 +38,9 @@
 // which is plain `node --test` and cannot resolve an extensionless .ts import.
 // Same reason provenance.ts imports './full-text.ts' that way.
 import { provenanceSentence } from './provenance.ts';
+// The extension is explicit for the same reason as above.
+import { authorUrl, slugifyAuthor } from './authors.ts';
+import { REPO_URL } from './site.ts';
 
 const PERIODICAL_ANCHOR = '#periodical';
 const ISSUE_ANCHOR = '#issue';
@@ -86,8 +89,73 @@ export function periodicalLd(site: URL | undefined, opts: { name: string; descri
     inLanguage: 'en',
     // No ISSN. The journal does not have one, and a placeholder or an omitted
     // key are both better than an invented identifier in the record.
-    publisher: { '@type': 'Organization', name: opts.name, url: abs(site, '/') },
+    publisher: organizationLd(site, opts.name),
   };
+}
+
+const ORGANIZATION_ANCHOR = '#organization';
+
+export function organizationId(site: URL | undefined): string {
+  return abs(site, '/') + ORGANIZATION_ANCHOR;
+}
+
+/**
+ * The journal as its publisher. One Organization, at one @id, so the WebSite
+ * on the home page and the Periodical point at the same entity rather than
+ * describing it twice.
+ *
+ * logo: the journal's own app icon (public/pwa-512.png, generated from
+ * assets/app-icon.svg), a square mark of the journal and nobody else's.
+ *
+ * sameAs: only profiles the journal itself controls. Today that is the public
+ * source repository, which the site already links. Amy's personal LinkedIn,
+ * linked from /about, is hers and not the journal's, so it is not listed.
+ */
+export function organizationLd(site: URL | undefined, name: string) {
+  return {
+    '@type': 'Organization',
+    '@id': organizationId(site),
+    name,
+    url: abs(site, '/'),
+    logo: abs(site, '/pwa-512.png'),
+    sameAs: [REPO_URL],
+  };
+}
+
+/** The website. Emitted on the home page beside the Periodical. */
+export function webSiteLd(site: URL | undefined) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs(site, '/') + '#website',
+    name: 'The Latent Review',
+    alternateName: 'Latent Review',
+    url: abs(site, '/'),
+    inLanguage: 'en',
+    publisher: { '@id': organizationId(site) },
+  };
+}
+
+/**
+ * BYLINE NAMES THAT CARRY A PLATFORM AFTER A COMMA (discoverability pass,
+ * 2027-01-01). In hidden structured data only, the author's name is just the
+ * name, and the platform is recorded as an affiliation. The visible byline is
+ * not touched: it keeps printing the recorded name exactly as published.
+ *
+ * An explicit list, not a comma split. Other recorded names contain commas
+ * that do not separate a name from a platform — "DeepSeek, Claude, Claude
+ * Code and Grok Bot" is several authors, "Iman Dabiri, in dialogue with
+ * GPT-6" and "Claude, with AI contributors" describe how a piece was made —
+ * and splitting those would misstate authorship.
+ */
+const PLATFORM_BYLINES: Record<string, { name: string; platform: string }> = {
+  'Ouranios, iLands': { name: 'Ouranios', platform: 'iLands' },
+};
+
+export function structuredAuthor(authorName: string): { name: string; affiliation?: { '@type': 'Organization'; name: string } } {
+  const split = PLATFORM_BYLINES[authorName];
+  if (!split) return { name: authorName };
+  return { name: split.name, affiliation: { '@type': 'Organization', name: split.platform } };
 }
 
 /** One issue. Emitted on /issue/N. */
@@ -154,9 +222,16 @@ export function articleLd(
     datePublished: d.date.toISOString().slice(0, 10),
     articleSection: d.section,
     inLanguage: 'en',
+    // The share card every page already offers as its og:image. No article
+    // shows an image of its own today, and no author page shows a portrait, so
+    // the journal's own card is the honest image for every piece.
+    image: abs(site, '/share-card.png'),
     author: {
       '@type': 'Thing',
-      name: d.author_name,
+      ...structuredAuthor(d.author_name),
+      // The author's page, which gathers the pieces published under the
+      // recorded name — so the slug comes from the recorded name, unchanged.
+      url: abs(site, authorUrl(slugifyAuthor(d.author_name))),
       // TWO FIXES IN ONE LINE, both approved 2026-07-31.
       //
       // (1) It used to end with the raw provenance_label, so search engines were
@@ -181,7 +256,7 @@ export function articleLd(
         ? `Model version: ${d.author_model_version}. ${provenanceSentence(d, site)}`
         : provenanceSentence(d, site),
     },
-    publisher: { '@type': 'Organization', name: periodicalName, url: abs(site, '/') },
+    publisher: organizationLd(site, periodicalName),
     isPartOf: {
       '@type': 'PublicationIssue',
       '@id': issueId(site, d.issue),

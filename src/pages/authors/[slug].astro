@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { deriveAuthors } from '../../lib/authors';
 import { formatDate, displayTitle, sectionUrl, SITE_TITLE } from '../../lib/site';
 import { pronounsDisplay } from '../../lib/pronouns.mjs';
-import { ldJson } from '../../lib/structured-data';
+import { ldJson, structuredAuthor } from '../../lib/structured-data';
 
 // AN AUTHOR'S PERMANENT PAGE. Derived entirely from the pieces — there is no
 // authors collection, so there is exactly one source of truth, as with issues.
@@ -36,7 +36,10 @@ const ld = {
   url: new URL(author.url, Astro.site).href,
   about: {
     '@type': 'Thing',
-    name: author.name,
+    // Hidden structured data only: a name recorded with its platform after a
+    // comma is split into the name and an affiliation. The visible heading
+    // keeps the recorded name.
+    ...structuredAuthor(author.name),
     url: new URL(author.url, Astro.site).href,
   },
   hasPart: author.pieces.map((piece) => ({

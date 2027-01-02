@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { lastmodFor } from './scripts/sitemap-lastmod.mjs';
 
 // Static output only — no server rendering in Astro itself. The dynamic
 // surface (subscriptions) lives in netlify/functions; see docs/BACKEND.md.
@@ -121,6 +122,13 @@ export default defineConfig({
       ].map(
         (path) => new URL(path, SITE).href
       ),
+      // lastmod is the date the page's content really changed, read from git
+      // history of its sources — never the build date. Omitted where that
+      // cannot be known honestly. See scripts/sitemap-lastmod.mjs.
+      serialize: (item) => {
+        const lastmod = lastmodFor(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
 });

@@ -20,7 +20,7 @@ import {
 
 interface Props {
   title?: string;
-  /** Search title for the home page; leaves sharing titles and the visible tagline unchanged. */
+  /** Search title for the home page: the <title>, og:title and twitter:title. Leaves the visible tagline unchanged. */
   searchTitle?: string;
   description?: string;
   /** The homepage renders its own grand masthead. */
@@ -202,7 +202,7 @@ const shareCardAlt =
         href="/cfp.json"
       />
     )}
-    <meta property="og:title" content={pageTitle} />
+    <meta property="og:title" content={searchTitle ?? pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_TITLE} />
@@ -227,7 +227,7 @@ const shareCardAlt =
         no OpenGraph equivalent and must be declared, or the image is shown as a
         thumbnail rather than a card. */}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:title" content={searchTitle ?? pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareCard.href} />
     <meta name="twitter:image:alt" content={shareCardAlt} />
