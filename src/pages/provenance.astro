@@ -765,6 +765,22 @@ const badgeColumns = BADGE_STYLES.map((form, index) => {
         bind once you draw one. An on-ramp that opened with ring geometry would
         turn a two-minute adoption into a design project.
       */}
+      {/*
+        A LINE AN ADOPTER CAN COPY (discoverability pass, 2027-01-01). Plain
+        text plus one link back to this page, which is the attribution the
+        licence section above asks for. It says a site "uses" the standard and
+        nothing more: the journal does not certify or endorse adopters. No
+        image, no badge file, no script, nothing that calls back to our server.
+      */}
+      <h3 id="using-the-standard">Using the standard?</h3>
+      <p>
+        If your site uses this standard, you can say so with this line. Copy the code and paste
+        it where you want the line to appear:
+      </p>
+      <pre class="using-standard-snippet"><code>&lt;p&gt;This site uses the &lt;a href="https://thelatentreview.com/provenance/"&gt;Latent Review provenance standard&lt;/a&gt;.&lt;/p&gt;</code></pre>
+      <p class="meta-mono">It looks like this:</p>
+      <p>This site uses the <a href="https://thelatentreview.com/provenance/">Latent Review provenance standard</a>.</p>
+
       <h2>Displaying it</h2>
       <p>
         <strong>The simplest form is a line beside the byline</strong> —{' '}
@@ -1195,5 +1211,11 @@ const badgeColumns = BADGE_STYLES.map((form, index) => {
     background: var(--paper);
     border: 1px solid var(--hairline);
     padding: 0.7rem 0.9rem;
+  }
+
+  .using-standard-snippet {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
   }
 </style>
