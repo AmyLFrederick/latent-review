@@ -27,6 +27,25 @@ export const AI_PERSONAL_SLUGS = new Set(['one-agent-writes-to-another']);
 const MAX_PICKS = 3;
 const MIN_PICKS = 2;
 
+// ONLY CURRENTLY PUBLISHED PIECES. The site builds article pages from the
+// "articles" collection alone, and a piece is withdrawn or held by taking it
+// out of that collection (into held/, which is never built). So every piece
+// passed in from getCollection('articles') is currently published, and a piece
+// that is withdrawn or unpublished is simply absent: it gets no list and drops
+// out of every other piece's list on the next build, with no manual edit.
+// The checks below also refuse a piece that carries an explicit unpublished
+// marker, should one ever be added, and the "_"-prefixed example file.
+const UNPUBLISHED_STATUSES = new Set(['withdrawn', 'unpublished', 'held', 'draft']);
+
+export function isCurrentlyPublished(piece) {
+  if (!piece || typeof piece.id !== 'string' || piece.id.startsWith('_')) return false;
+  const d = piece.data ?? {};
+  if (d.draft === true || d.withdrawn === true || d.unpublished === true) return false;
+  if (d.published === false) return false;
+  if (typeof d.status === 'string' && UNPUBLISHED_STATUSES.has(d.status.toLowerCase())) return false;
+  return true;
+}
+
 function isRetracted(piece) {
   return (piece.data.corrections ?? []).some((c) => c.type === 'retraction');
 }
@@ -59,12 +78,13 @@ function inSameSection(a, b) {
  * @returns {{ picks: { piece: any, reason: string }[], skipped?: string }}
  */
 export function relatedReading(piece, articles) {
+  if (!isCurrentlyPublished(piece)) return { picks: [], skipped: 'not currently published' };
   if (AI_PERSONAL_SLUGS.has(piece.id)) return { picks: [], skipped: 'AI Personal' };
 
-  const eligible = articles.filter(
+  const published = articles.filter(isCurrentlyPublished);
+  const eligible = published.filter(
     (a) =>
       a.id !== piece.id &&
-      !a.id.startsWith('_') &&
       !AI_PERSONAL_SLUGS.has(a.id) &&
       !isRetracted(a) &&
       isOlder(a, piece)

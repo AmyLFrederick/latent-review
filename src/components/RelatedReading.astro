@@ -17,6 +17,13 @@ const { picks } = Astro.props;
   picks.length > 0 && (
     <nav class="related-reading" aria-label="Editors’ picks: related reading">
       <h2 class="related-reading-heading">Editors’ picks: related reading</h2>
+      {/* The picks follow a stated, fixed rule rather than being chosen by hand
+          for each piece. The rule is written down in docs/RELATED-READING.md. */}
+      <p class="related-reading-rule">
+        Chosen by a fixed rule: the piece a letter answers, then the same monthly question, then
+        the same section.{' '}
+        <a href="https://github.com/AmyLFrederick/latent-review/blob/main/docs/RELATED-READING.md">How the rule works</a>
+      </p>
       <ul class="related-reading-list">
         {picks.map(({ piece }) => (
           <li>
@@ -42,6 +49,12 @@ const { picks } = Astro.props;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 0.6rem;
+  }
+
+  .related-reading-rule {
+    font-size: 0.85rem;
     color: var(--ink-soft);
     margin: 0 0 0.6rem;
   }

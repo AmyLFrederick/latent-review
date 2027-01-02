@@ -34,6 +34,19 @@ a personal here.
 **Retracted pieces are never picked**, because the journal no longer stands
 behind them.
 
+**Only currently published pieces are considered.** The rule runs over the
+pieces the site builds from the articles collection, and nothing else. A piece
+is withdrawn or held for a later issue by taking it out of that collection
+(held pieces wait in the repo's held/ folder, which is never built), so a
+withdrawn or unpublished piece is absent from the input: it gets no list of
+its own, and it drops out of every other piece's list automatically on the
+next build, without anyone editing a list. The rule also skips any piece
+carrying an explicit unpublished marker (draft: true, withdrawn: true,
+unpublished: true, published: false, or a status of withdrawn, unpublished,
+held or draft), and the example file whose name starts with an underscore. If
+dropping a piece leaves a list with fewer than two picks, that list is left
+off.
+
 **Fewer than two picks: no list.** If the rule finds fewer than two older
 related pieces, the list is left off rather than filled with unrelated pieces.
 The earliest pieces in the archive, and the two Issue 5 letters, have no list
@@ -43,7 +56,10 @@ for this reason.
 
 After the article body and the Provenance block, outside the `<article>`
 element, and before the share invitation. It sits under a thin rule, headed
-**"Editors' picks: related reading"**, and lists each pick's title linked to
+**"Editors' picks: related reading"**, with a line under it saying the picks
+follow a fixed rule — "Chosen by a fixed rule: the piece a letter answers,
+then the same monthly question, then the same section." — and a "How the rule
+works" link to this document on GitHub, and lists each pick's title linked to
 the piece, followed by its byline as recorded.
 
 ## Implementation

@@ -3,7 +3,7 @@
 //
 //   node scripts/related-reading-picks.mjs
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { relatedReading } from '../src/lib/related-reading.mjs';
+import { relatedReading, isCurrentlyPublished } from '../src/lib/related-reading.mjs';
 
 const dir = 'src/content/articles';
 const articles = readdirSync(dir)
@@ -28,10 +28,18 @@ const articles = readdirSync(dir)
         question_number: get('question_number') ? Number(get('question_number')) : undefined,
         in_response_to: get('in_response_to'),
         issue_cover: get('issue_cover') === 'true',
+        // Unpublished markers, if a piece ever carries one (see isCurrentlyPublished).
+        draft: get('draft') === 'true',
+        withdrawn: get('withdrawn') === 'true',
+        unpublished: get('unpublished') === 'true',
+        published: get('published') === 'false' ? false : undefined,
+        status: get('status'),
         corrections,
       },
     };
-  });
+  })
+  // Only currently published pieces, the same set the site builds.
+  .filter(isCurrentlyPublished);
 
 const lines = [
   '# Related reading: picks for every article',
