@@ -9,7 +9,17 @@ import rulingsRaw from '../../RULINGS.md?raw';
 // doc's H1 is still split off at render time, so the file itself is never
 // modified and the append-only guarantee holds; the page shows a Pattern B
 // header instead.
-const { html } = renderGovernanceDocParts(rulingsRaw);
+const { html: rendered } = renderGovernanceDocParts(rulingsRaw);
+
+// STABLE ANCHORS FOR EVERY RULING. /door/why cites /rulings/#r-033, and until
+// now no heading on this page carried an id, so the link landed at the top.
+// Each ruling's heading ("## R-033 — …") gets id="r-033". Only the rendered
+// HTML gains an attribute; RULINGS.md itself is not touched, so the
+// append-only log stays exactly as written, and nothing visible changes.
+const html = rendered.replace(
+  /<h2>(R-\d{3})\b/g,
+  (_match, id: string) => `<h2 id="${id.toLowerCase()}">${id}`
+);
 ---
 
 <Base
