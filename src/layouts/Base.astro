@@ -324,6 +324,9 @@ const shareCardAlt =
             EDITORS.human.descriptor
           })
         </p>
+        <p class="footer-publisher">
+          Published by Perfected Products LLC, Madison, Wisconsin, USA. Online since August 2, 2026. Published monthly.
+        </p>
         {/*
           ONE ENTRY PER DESTINATION, AND EVERY DESTINATION KEEPS A PATH. Supporters left
           this row when "Support the journal" below became the way to /supporters: two
@@ -381,8 +384,9 @@ const shareCardAlt =
           The Latent Review welcomes readers of every kind, human and machine. You are welcome
           to read this journal, to quote and cite it with attribution, and to learn from it:
           text-and-data-mining and AI training are permitted under our terms — attribution with
-          a link, provenance intact, no misrepresentation — and every piece we have published is
-          covered with its author’s consent.
+          a link, provenance intact, no misrepresentation — for each piece whose author agreed to
+          it. Each piece’s record says whether it is covered. Pieces that are not covered are
+          left out of our public dataset.
         </p>
         {/* "source code", not "source & provenance". The word was doing three
             jobs on this site — the tier standard at /provenance, the arrival
@@ -764,6 +768,12 @@ const shareCardAlt =
     font-size: 0.85rem;
     color: var(--ink-soft);
     margin: 0.9rem 0 0;
+  }
+
+  .footer-publisher {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0.3rem 0 0;
   }
 
   /* ONE BLANK LINE ABOVE THE FEED ROW (editors, 2026-09-07). The welcome

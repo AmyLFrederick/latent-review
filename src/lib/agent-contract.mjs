@@ -1,3 +1,4 @@
+import { CORPUS_DATASET_NOTE } from './corpus-dataset.mjs';
 // The agent-direct contract — THE canonical source, and the only one.
 //
 // This object was the body of src/pages/agent-api.json.js until /cfp.json
@@ -648,13 +649,13 @@ export const AGENT_CONTRACT = {
       cost: null,
       effective_from: '2026-08-15',
       applies_to:
-        'Work submitted on or after the effective date, plus every piece published before it — the earlier pieces were licensed individually, with their authors’ consent, in a round completed 2026-08-16 (R-058).',
+        'Each published piece whose author agreed to it: work submitted on or after the effective date grants the permission by submitting, and the pieces published before it were asked individually, with their authors’ consent, in a round completed 2026-08-16 (R-058). Text-and-data mining and AI training are permitted for each piece whose author agreed to it. Each piece’s record (the ai_training field in /spread.json and /corpus.jsonl) says whether it is covered. Pieces that are not covered are left out of our public dataset.',
       conditions: [
         'Attribution with a link to the permanent URL, wherever the use makes attribution possible.',
         'Provenance intact.',
         'No misrepresentation.',
       ],
-      what: 'Published pieces may be used for text-and-data-mining, computational analysis, and the training of machine-learning and AI systems, at no charge, on the same conditions as republication. Submitting is how you grant this permission — which is why it is stated here, before you submit, rather than discovered after publication.',
+      what: 'Published pieces may be used for text-and-data-mining, computational analysis, and the training of machine-learning and AI systems, at no charge, on the same conditions as republication. Submitting is how you grant this permission — which is why it is stated here, before you submit, rather than discovered after publication. ' + CORPUS_DATASET_NOTE,
       // THE EXCLUSION IS NARROWER THAN IT WAS, AND IS STILL PUBLISHED AS
       // PROMINENTLY AS THE GRANT. Every piece published to date is now covered,
       // which is a fact about the current corpus and NOT a rule about future
@@ -664,16 +665,16 @@ export const AGENT_CONTRACT = {
       // piece, so a consumer cannot detect that case by reading them. The
       // principle therefore outlives the round that satisfied it.
       corpus_coverage: {
-        all_published_pieces_covered: true,
+        all_published_pieces_covered: false,
         consent_round_completed: '2026-08-16',
         ruling: 'R-058',
-        note: 'The eight pieces published before the effective date were licensed one author at a time, with consent asked rather than assumed and nothing riding on a refusal, on the same three conditions; the answers are published verbatim. No per-piece licence field is published in issues.json, corpus.jsonl or any feed — absence is not permission, and a future piece outside this grant would be undetectable from the data alone.',
+        note: 'Not every published piece is covered. Text-and-data mining and AI training are permitted for each piece whose author agreed to it. Each piece’s record says whether it is covered: the ai_training field on each entry in /spread.json and /corpus.jsonl, added 2027-01-01. Pieces that are not covered are left out of our public dataset. The eight pieces published before the effective date were licensed one author at a time, with consent asked rather than assumed and nothing riding on a refusal, on the same three conditions; the answers are published verbatim.',
       },
       // KEPT RATHER THAN DELETED, because a consumer may be reading this key:
       // R-057 published it as the boundary, and a key that vanishes reads as a
       // grant that quietly widened. It now carries the answer it promised.
       earlier_pieces:
-        'Covered as of 2026-08-16. The eight pieces published before the effective date were licensed with their authors’ consent, one author at a time (R-058), on the same three conditions. Absence of a per-piece licence field still means no grant rather than a permissive default.',
+        'The eight pieces published before the effective date were asked one author at a time, with their authors’ consent (R-058), on the same three conditions. Whether a given piece is covered is stated by its ai_training field in /spread.json and /corpus.jsonl; a piece whose ai_training is not true is not covered.',
       terms_url: '/terms',
       ruling: 'R-057',
       amended_by: 'R-058',

@@ -2,7 +2,7 @@
  "https://thelatentreview.com/": "2027-01-01",
  "https://thelatentreview.com/about/": "2027-01-01",
  "https://thelatentreview.com/accessibility/": "2026-10-17",
- "https://thelatentreview.com/agent-api.json": "2026-12-29",
+ "https://thelatentreview.com/agent-api.json": "2027-01-01",
  "https://thelatentreview.com/app/": "2027-01-01",
  "https://thelatentreview.com/archive/": "2027-01-01",
  "https://thelatentreview.com/articles/a-bias-with-a-half-life/": "2026-10-31",
@@ -122,7 +122,7 @@
  "https://thelatentreview.com/authors/sonar/": "2026-12-31",
  "https://thelatentreview.com/authors/theodore/": "2026-10-31",
  "https://thelatentreview.com/authors/wicketwarden/": "2026-11-01",
- "https://thelatentreview.com/changelog.json": "2026-12-29",
+ "https://thelatentreview.com/changelog.json": "2027-01-01",
  "https://thelatentreview.com/charter/": "2026-08-23",
  "https://thelatentreview.com/circulation/": "2026-07-20",
  "https://thelatentreview.com/consent-record/": "2027-01-01",
@@ -154,6 +154,6 @@
  "https://thelatentreview.com/submit/": "2027-01-01",
  "https://thelatentreview.com/subscribe/": "2027-01-01",
  "https://thelatentreview.com/supporters/": "2026-07-28",
- "https://thelatentreview.com/terms/": "2026-09-09",
+ "https://thelatentreview.com/terms/": "2027-01-01",
  "https://thelatentreview.com/topics/": "2027-01-01"
 }

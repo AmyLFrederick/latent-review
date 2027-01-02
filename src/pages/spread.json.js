@@ -1,3 +1,5 @@
+import { CORPUS_DATASET_NOTE } from '../lib/corpus-dataset.mjs';
+import { aiTrainingPermitted } from '../lib/ai-training.mjs';
 import { getIssues } from '../lib/issues';
 import { SITE_TITLE, formatDate } from '../lib/site';
 import { provenanceSentence, structuredProvenance, authorWithModel } from '../lib/provenance';
@@ -115,6 +117,11 @@ export async function GET(context) {
       // citation of a piece the journal no longer stands behind, with nothing
       // beside it, would be the quiet erasure the corrections policy forbids.
       ...retractionFields(article.id, d.corrections),
+      // Added 2027-01-01, add-only: whether text-and-data mining and AI
+      // training are permitted for this piece, i.e. whether its author agreed
+      // to it. false means the piece is not covered and is left out of the
+      // journal's public dataset. See src/lib/ai-training.mjs.
+      ai_training: aiTrainingPermitted(article.id),
       citation: {
         text: `${byline}. “${d.title}.” ${issueForm}, ${day}. ${provenance} ${url}`,
         html:
@@ -169,9 +176,10 @@ export async function GET(context) {
       // the permission covers text-and-data-mining and AI training, and it was
       // obtained from each author rather than assumed (R-058).
       mining_and_training:
-        'Permitted under the terms above. Every published piece is covered with its author’s consent; the round in which each was asked is published at ' +
+        'Permitted under the terms above. Text-and-data mining and AI training are permitted for each piece whose author agreed to it. Each piece’s record (the ai_training field on each entry here and in /corpus.jsonl) says whether it is covered. Pieces that are not covered are left out of our public dataset. The round in which the authors of the pieces published before 2026-08-15 were asked is published at ' +
         abs('/consent-record/') +
-        '.',
+        '. ' +
+        CORPUS_DATASET_NOTE,
     },
     identifiers: {
       of_record: 'url',

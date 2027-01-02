@@ -19,7 +19,7 @@ const repoPath = (rel) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
 const read = (rel) => readFileSync(repoPath(rel), 'utf8');
 
 const APPROVED_NOT_PROMISED =
-  'Any use of your work beyond publishing it here, with one stated exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal does not run a training corpus itself and does not promise that anyone will train on your work.';
+  'Any use of your work beyond publishing it here, with one stated exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal publishes its public corpus, the pieces whose authors’ terms permit AI training, as a dataset on Hugging Face (https://huggingface.co/datasets/thelatentreview/latent-review), with contact addresses removed. Copies already downloaded cannot be recalled. The journal does not promise that anyone will train on your work.';
 
 const RETIRED_DENIAL =
   'The journal makes no claim about training data and offers none — no work is submitted to a training corpus by submitting it here.';

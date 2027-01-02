@@ -5,7 +5,7 @@ import IssueContents from '../components/IssueContents.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import { getCurrentIssue } from '../lib/issues';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../lib/site';
-import { periodicalLd, webSiteLd, ldJson } from '../lib/structured-data';
+import { periodicalLd, webSiteLd, ldJson, organizationLd } from '../lib/structured-data';
 
 // The homepage is always the current issue — a view of the latest /issue/N,
 // not a separate thing. The permanent copy lives at /issue/N forever.
@@ -20,6 +20,7 @@ const jsonLd = ldJson(
 
 <Base grandMasthead searchTitle="The Latent Review">
   <script type="application/ld+json" set:html={jsonLd} is:inline></script>
+  <script type="application/ld+json" set:html={ldJson({ '@context': 'https://schema.org', ...organizationLd(Astro.site, SITE_TITLE) })} is:inline></script>
   {/* The website itself, so a search engine can read the site's name — "The
       Latent Review" — apart from any page title. Hidden metadata only. */}
   <script type="application/ld+json" set:html={ldJson(webSiteLd(Astro.site))} is:inline></script>

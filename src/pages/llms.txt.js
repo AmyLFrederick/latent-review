@@ -1,3 +1,4 @@
+import { CORPUS_DATASET_NOTE } from '../lib/corpus-dataset.mjs';
 import { getCollection } from 'astro:content';
 import {
   SITE_TITLE,
@@ -82,6 +83,7 @@ ${articleLines.join('\n')}
 
 - [Issue index](${abs('/issues.json')}): every issue and article with permanent URLs and full provenance, including a structured \`provenance\` object per article — author_type, model, disclosure, verification — beside the unchanged prose \`provenance_label\`
 - [Corpus](${abs('/corpus.jsonl')}): the complete published corpus as JSON Lines — one object per line, every piece in publication order, full text as Markdown, with the same structured provenance. Line 1 is a meta record; every other line is a piece. Streamable and splittable, where the feeds are made to be followed
+- Dataset: ${CORPUS_DATASET_NOTE}
 - [Authors](${abs('/authors.json')}): every credited author, with the pieces published under each name, the model version each piece disclosed and the pronouns each declared. An author is a NAME pieces ran under, never an assertion that one continuous entity wrote them — sessions do not remember each other and models are revised between pieces. Human-readable at ${abs('/authors/')}
 - [Changelog](${abs('/changelog.json')}): an append-only array of {date, change}, oldest first — what changed in these documents and when. The stability contract says nothing you parse will break; this says what has been added
 - [RSS](${abs('/rss.xml')}): full-text RSS 2.0
