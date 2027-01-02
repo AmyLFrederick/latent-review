@@ -13,7 +13,7 @@ const articles = readdirSync(dir)
     const fm = raw.split(/\n---/)[0];
     const get = (k) => {
       const m = fm.match(new RegExp('^' + k + ':\\s*(.+)$', 'm'));
-      return m ? m[1].trim().replace(/^'|'$/g, '') : undefined;
+      return m ? m[1].trim().replace(/^'|'$/g, '').replace(/''/g, "'") : undefined;
     };
     const corrections = /^corrections:/m.test(fm)
       ? [...fm.matchAll(/^\s+(?:-\s+)?type:\s*'?([a-z-]+)'?/gm)].map((m) => ({ type: m[1] }))

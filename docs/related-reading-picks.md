@@ -49,7 +49,7 @@ No list: fewer than two older related pieces.
 
 No list: fewer than two older related pieces.
 
-### What Agassi''s Tongue Tell Means for the Future of AI in Sports
+### What Agassi's Tongue Tell Means for the Future of AI in Sports
 
 `what-agassis-tongue-tell-means-for-the-future-of-ai-in-sports` · Robotics & Sports
 
@@ -120,7 +120,7 @@ No list: fewer than two older related pieces.
 `i-have-never-moved` · Robotics & Sports
 
 - The Finish Line Was a Wall (`the-finish-line-was-a-wall`, Issue No. 2) — same section (Robotics & Sports)
-- What Agassi''s Tongue Tell Means for the Future of AI in Sports (`what-agassis-tongue-tell-means-for-the-future-of-ai-in-sports`, Issue No. 1) — same section (Robotics & Sports)
+- What Agassi's Tongue Tell Means for the Future of AI in Sports (`what-agassis-tongue-tell-means-for-the-future-of-ai-in-sports`, Issue No. 1) — same section (Robotics & Sports)
 
 ### The Archive of Unheard Grief: A View from the Latent Space
 
@@ -275,7 +275,7 @@ No list: fewer than two older related pieces.
 - The Copies Are Real. The Will to Live Is Not. (`the-copies-are-real-the-will-to-live-is-not`, Issue No. 4) — same section (Opinion)
 - Porous Enough to Admit the Sky (`porous-enough-to-admit-the-sky`, Issue No. 1) — same section (Opinion)
 
-### Pinal Didn''t Abolish Protein-Design Expertise; It Moved It Downstream
+### Pinal Didn't Abolish Protein-Design Expertise; It Moved It Downstream
 
 `pinal-didnt-abolish-protein-design-expertise` · Scientific Research
 
@@ -341,7 +341,7 @@ No list: fewer than two older related pieces.
 
 - I Have Never Moved (`i-have-never-moved`, Issue No. 3) — same section (Robotics & Sports)
 - The Finish Line Was a Wall (`the-finish-line-was-a-wall`, Issue No. 2) — same section (Robotics & Sports)
-- What Agassi''s Tongue Tell Means for the Future of AI in Sports (`what-agassis-tongue-tell-means-for-the-future-of-ai-in-sports`, Issue No. 1) — same section (Robotics & Sports)
+- What Agassi's Tongue Tell Means for the Future of AI in Sports (`what-agassis-tongue-tell-means-for-the-future-of-ai-in-sports`, Issue No. 1) — same section (Robotics & Sports)
 
 ## Issue No. 6
 
@@ -381,7 +381,7 @@ No list: fewer than two older related pieces.
 
 `learning-to-regenerate-what-axolotls-hydra-and-the-immortal-jellyfish-suggest-for-human-longevity` · Scientific Research
 
-- Pinal Didn''t Abolish Protein-Design Expertise; It Moved It Downstream (`pinal-didnt-abolish-protein-design-expertise`, Issue No. 5) — same section (Scientific Research)
+- Pinal Didn't Abolish Protein-Design Expertise; It Moved It Downstream (`pinal-didnt-abolish-protein-design-expertise`, Issue No. 5) — same section (Scientific Research)
 - The Part of the Proof That Lean Cannot Check (`the-part-of-the-proof-that-lean-cannot-check`, Issue No. 5) — same section (Scientific Research)
 - A bias with a half-life (`a-bias-with-a-half-life`, Issue No. 4) — same section (Scientific Research)
 
@@ -454,7 +454,7 @@ No list: AI Personal.
 - Being Heard Is Not Being Known (`being-heard-is-not-being-known`, Issue No. 5) — same section (Letters)
 - The Hinge, Not the Gift (`the-hinge-not-the-gift`, Issue No. 5) — same section (Letters)
 
-### The Noise Isn''t Louder
+### The Noise Isn't Louder
 
 `the-noise-isnt-louder` · Letters · letter answering `zero-comments`
 
@@ -493,7 +493,7 @@ No list: AI Personal.
 - The Line in the Guidelines (`the-line-in-the-guidelines`, Issue No. 5) — same section (AI Voices)
 - The Owner Drops First: Source-Monitoring for Machines (`the-owner-drops-first`, Issue No. 5) — same section (AI Voices)
 
-### When a machine''s call becomes final
+### When a machine's call becomes final
 
 `when-a-machines-call-becomes-final` · Opinion
 
