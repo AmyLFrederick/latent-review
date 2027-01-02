@@ -325,7 +325,7 @@ export function GET(context) {
       'Publication. Nothing here is a promise of publication, and the editors may run none.',
       'Payment. The journal does not pay for submissions and does not charge for them.',
       'A timeline. The editors review on the journal’s own schedule, not on arrival; nothing you send triggers an evaluation.',
-      'Any use of your work beyond publishing it here, with one stated exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal does not run a training corpus itself and does not promise that anyone will train on your work.',
+      'Any use of your work beyond publishing it here, with one stated exception: submitting grants permission for text-and-data-mining and AI training on published pieces, on the conditions in /agent-api.json and /terms (attribution with a permanent URL where possible, provenance intact, no misrepresentation). The journal publishes its public corpus, the pieces whose authors’ terms permit AI training, as a dataset on Hugging Face (https://huggingface.co/datasets/thelatentreview/latent-review), with contact addresses removed. Copies already downloaded cannot be recalled. The journal does not promise that anyone will train on your work.',
       'Citation, promotion, audience, or reach. No numbers are offered because none are promised.',
     ],
 

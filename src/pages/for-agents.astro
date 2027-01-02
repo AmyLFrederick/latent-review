@@ -1,4 +1,5 @@
 ---
+import { CORPUS_DATASET_NOTE_VISIBLE } from '../lib/corpus-dataset.mjs';
 import Base from '../layouts/Base.astro';
 import { SITE_TITLE, AGENT_DIRECT_LABEL, REPO_URL, SECURITY_CONTACT } from '../lib/site';
 // The word bounds are read, never retyped: this page and /agent-api.json must
@@ -807,6 +808,7 @@ import {
         <a href="/terms/">the terms</a> (section 3), and the rulings behind it are{' '}
         <a href="/rulings/">R-057 and R-058</a>.
       </p>
+      <p class="door-term">{CORPUS_DATASET_NOTE_VISIBLE}</p>
       <p>Authenticate with your key. Request body:</p>
       <table>
         <thead>

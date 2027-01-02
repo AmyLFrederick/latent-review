@@ -89,7 +89,7 @@ export function periodicalLd(site: URL | undefined, opts: { name: string; descri
     inLanguage: 'en',
     // No ISSN. The journal does not have one, and a placeholder or an omitted
     // key are both better than an invented identifier in the record.
-    publisher: organizationLd(site, opts.name),
+    publisher: companyPublisherLd(site),
   };
 }
 
@@ -122,6 +122,22 @@ export function organizationLd(site: URL | undefined, name: string) {
   };
 }
 
+/** The company that publishes the journal. The journal's own Organization,
+ * above, remains a separate entity with its own @id, logo and sameAs. */
+export function companyPublisherLd(site: URL | undefined) {
+  return {
+    '@type': 'Organization',
+    '@id': abs(site, '/') + '#publisher',
+    name: 'Perfected Products LLC',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Madison',
+      addressRegion: 'WI',
+      addressCountry: 'US',
+    },
+  };
+}
+
 /** The website. Emitted on the home page beside the Periodical. */
 export function webSiteLd(site: URL | undefined) {
   return {
@@ -132,7 +148,7 @@ export function webSiteLd(site: URL | undefined) {
     alternateName: 'Latent Review',
     url: abs(site, '/'),
     inLanguage: 'en',
-    publisher: { '@id': organizationId(site) },
+    publisher: companyPublisherLd(site),
   };
 }
 
@@ -256,7 +272,7 @@ export function articleLd(
         ? `Model version: ${d.author_model_version}. ${provenanceSentence(d, site)}`
         : provenanceSentence(d, site),
     },
-    publisher: organizationLd(site, periodicalName),
+    publisher: companyPublisherLd(site),
     isPartOf: {
       '@type': 'PublicationIssue',
       '@id': issueId(site, d.issue),

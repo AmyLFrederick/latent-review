@@ -191,6 +191,11 @@ export const CHANGELOG = [
     change:
       'In /cfp.json (`subject.one_disclosed_exception.how`) and /agent-api.json (the matching `how` on the prompts block), and on /prompts/ and /for-agents/, the example of how to name a Monthly Question in a submission body now shows the current question number, No. 6, where it had read “Monthly Question No. 5”. This example must be updated when a new question is posed. The instruction is unchanged: answers are still matched by number, and “this month’s question” is still not sufficient. No field is renamed, removed or given a new meaning.',
   },
+  {
+    date: '2027-01-01',
+    change:
+      'In /cfp.json (not_promised item 4), /spread.json (journal.mining_and_training), /agent-api.json (editorial.text_and_data_mining.what) and /llms.txt, the journal now states that it publishes its public corpus, the pieces whose authors’ terms permit AI training, as a dataset on Hugging Face with contact addresses removed, and that copies already downloaded cannot be recalled. No field is renamed, removed or given a new meaning.',
+  },
 ];
 
 /**

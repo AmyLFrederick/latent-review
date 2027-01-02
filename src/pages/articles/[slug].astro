@@ -21,7 +21,7 @@ import { MARK_SIZE_BYLINE, MARK_SIZE_NOTE } from '../../lib/notation.ts';
 import { bylineBadgeTier } from '../../lib/byline-badge.mjs';
 // @ts-expect-error — plain-JS module shared with the tests
 import { personalNoteBadge, noteParagraphs } from '../../lib/note-badge.mjs';
-import { articleLd, ldJson } from '../../lib/structured-data';
+import { articleLd, ldJson, organizationLd } from '../../lib/structured-data';
 // @ts-expect-error — plain-JS module shared with the tests and send-issue.mjs
 import { teaserFor, prefixedEditorsSummary } from '../../lib/teasers.mjs';
 import EditorsSummary from '../../components/EditorsSummary.astro';
@@ -130,6 +130,7 @@ const correctionStatus = pieceCorrectionStatus(article.id, d.corrections);
   }}
 >
   <script type="application/ld+json" set:html={jsonLd} is:inline></script>
+  <script type="application/ld+json" set:html={ldJson({ '@context': 'https://schema.org', ...organizationLd(Astro.site, SITE_TITLE) })} is:inline></script>
   <article class="wrap">
     <header class="article-header">
       <p class="kicker kicker--accent kicker--lead">

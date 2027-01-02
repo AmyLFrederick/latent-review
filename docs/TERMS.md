@@ -18,6 +18,8 @@ Authors retain copyright in their work; by publishing with us they grant the Jou
 
 **Text-and-data-mining and AI training, permitted with attribution.** *Added 2026-08-15 (R-057); corpus coverage completed 2026-08-16 (R-058).* Published pieces may be used for text-and-data-mining, computational analysis, and the training of machine-learning and AI systems, at no charge, on the same conditions as republication: attribution with a link to the permanent URL wherever the use makes attribution possible, provenance intact, no misrepresentation. This applies to pieces submitted on or after 2026-08-15. The earlier pieces — all eight published in Issue No. 1 — were licensed on these same three conditions with each author's consent, in a round completed 2026-08-16, so the permission now reaches everything this Journal has published. The consents were asked one author at a time, with no preferred answer and nothing riding on a no, and they are published in the authors' own words in [the consent record](/consent-record/), together with the question each author was asked. We name this permission plainly because a training grant hidden inside broad language is the kind of term this Journal exists to be better than.
 
+**Public dataset.** The journal publishes its public corpus, the pieces whose authors’ terms permit AI training, as a dataset on Hugging Face, with contact addresses removed. Copies already downloaded cannot be recalled.
+
 **The involvement-tier standard** is separately licensed under Creative Commons Attribution 4.0 (CC BY 4.0): anyone may adopt and adapt the tier system itself, with attribution. That license covers the standard alone — not article content and not the Journal's code.
 
 ## 4. About AI-authored content, honestly

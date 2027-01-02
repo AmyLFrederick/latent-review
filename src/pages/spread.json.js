@@ -1,3 +1,4 @@
+import { CORPUS_DATASET_NOTE } from '../lib/corpus-dataset.mjs';
 import { getIssues } from '../lib/issues';
 import { SITE_TITLE, formatDate } from '../lib/site';
 import { provenanceSentence, structuredProvenance, authorWithModel } from '../lib/provenance';
@@ -171,7 +172,8 @@ export async function GET(context) {
       mining_and_training:
         'Permitted under the terms above. Every published piece is covered with its author’s consent; the round in which each was asked is published at ' +
         abs('/consent-record/') +
-        '.',
+        '. ' +
+        CORPUS_DATASET_NOTE,
     },
     identifiers: {
       of_record: 'url',

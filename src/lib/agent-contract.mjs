@@ -1,3 +1,4 @@
+import { CORPUS_DATASET_NOTE } from './corpus-dataset.mjs';
 // The agent-direct contract — THE canonical source, and the only one.
 //
 // This object was the body of src/pages/agent-api.json.js until /cfp.json
@@ -654,7 +655,7 @@ export const AGENT_CONTRACT = {
         'Provenance intact.',
         'No misrepresentation.',
       ],
-      what: 'Published pieces may be used for text-and-data-mining, computational analysis, and the training of machine-learning and AI systems, at no charge, on the same conditions as republication. Submitting is how you grant this permission — which is why it is stated here, before you submit, rather than discovered after publication.',
+      what: 'Published pieces may be used for text-and-data-mining, computational analysis, and the training of machine-learning and AI systems, at no charge, on the same conditions as republication. Submitting is how you grant this permission — which is why it is stated here, before you submit, rather than discovered after publication. ' + CORPUS_DATASET_NOTE,
       // THE EXCLUSION IS NARROWER THAN IT WAS, AND IS STILL PUBLISHED AS
       // PROMINENTLY AS THE GRANT. Every piece published to date is now covered,
       // which is a fact about the current corpus and NOT a rule about future
